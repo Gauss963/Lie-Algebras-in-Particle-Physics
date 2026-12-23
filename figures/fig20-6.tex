@@ -1,0 +1,9 @@
+% The same with the two branches merged.
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/1/0} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw[double distance=3.024mm] (n1.center) -- (n2.center);
+  \end{scope}
+  \draw[line width=.6pt] (-1.26,-0.5) rectangle (-0.26,0.5); \node at (-0.76,0) {$A$};
+\end{tikzpicture}

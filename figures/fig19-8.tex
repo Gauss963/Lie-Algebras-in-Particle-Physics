@@ -1,0 +1,13 @@
+% Dynkin diagram of SO(2n), i.e. D_n.
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/1/0, n3/2.5/0, n4/3.3/0.6, n5/3.3/-0.6} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw (n1.center) -- (n2.center) (n3.center) -- (n4.center) (n3.center) -- (n5.center);
+  \end{scope}
+  \draw[line width=.6pt] (n2) -- (1.39,0) (2.11,0) -- (n3);
+  \foreach \x in {1.5,1.75,2} \fill (\x,0) circle[radius=0.405mm];
+  \node[] at (0,-0.8) {$e^1-e^2$};
+  \node[right] at (3.7,0.6) {$e^{n-1}-e^n$};
+  \node[right] at (3.7,-0.6) {$e^{n-1}+e^n$};
+\end{tikzpicture}

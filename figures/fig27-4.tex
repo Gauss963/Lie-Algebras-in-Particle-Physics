@@ -1,0 +1,7 @@
+% The octonion triangle: the digits stand on a regular heptagon (clockwise 1 2 4 5 6 3 7).
+\begin{tikzpicture}[oct/.style={line width=.8pt,dash pattern=on 2.6mm off 1.5mm,shorten <=4.6mm,shorten >=4.6mm}]
+  \foreach \n [count=\k from 0] in {1,2,4,5,6,3,7} {\coordinate (p\n) at ({90-360*\k/7}:3.4); \node[inner sep=0pt] at (p\n) {\n};}
+  \draw[oct] (p1) -- (p2);
+  \draw[oct] (p1) -- (p3);
+  \draw[oct] (p3) -- (p2);
+\end{tikzpicture}%

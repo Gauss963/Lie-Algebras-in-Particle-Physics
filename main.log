@@ -480,7 +480,11 @@ gs.code.tex
 (pgflibrarydecorations.markings.code.tex)) (tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
-(caption.sty
+(tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2021/05/15 v3.1.9a (3.1.9a)
+\pgf@layerbox@background=\box66
+\pgf@layerboxsaved@background=\box67
+) (caption.sty
 Package: caption 2022/03/01 v3.6b Customizing captions (AR)
  (caption3.sty
 Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
@@ -499,13 +503,14 @@ Package caption Info: Standard document class detected.
 ) (array.sty
 Package: array 2021/10/04 v2.5f Tabular extension package (FMi)
 \col@sep=\dimen294
-\ar@mcellbox=\box66
+\ar@mcellbox=\box68
 \extrarowheight=\dimen295
 \NC@list=\toks36
 \extratabsurround=\skip56
 \backup@length=\skip57
-\ar@cellbox=\box67
-) (booktabs.sty
+\ar@cellbox=\box69
+)
+(booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen296
 \lightrulewidth=\dimen297
@@ -529,16 +534,15 @@ Package: enumitem 2019/06/20 v3.9 Customized lists
 \labelindent=\skip58
 \enit@outerparindent=\dimen309
 \enit@toks=\toks37
-\enit@inbox=\box68
+\enit@inbox=\box70
 \enit@count@id=\count307
 \enitdp@description=\count308
-)
-(needspace.sty
+) (needspace.sty
 Package: needspace 2010/09/12 v1.3d reserve vertical space
 ) (multicol.sty
 Package: multicol 2021/10/28 v1.9b multicolumn formatting (FMi)
 \c@tracingmulticols=\count309
-\mult@box=\box69
+\mult@box=\box71
 \multicol@leftmargin=\dimen310
 \c@unbalance=\count310
 \c@collectmore=\count311
@@ -551,15 +555,13 @@ Package: multicol 2021/10/28 v1.9b multicolumn formatting (FMi)
 \postmulticols=\dimen314
 \multicolsep=\skip59
 \multicolbaselineskip=\skip60
-\partial@page=\box70
-\last@line=\box71
+\partial@page=\box72
+\last@line=\box73
 \maxbalancingoverflow=\dimen315
-\mult@rightbox=\box72
-\mult@grightbox=\box73
-\mult@firstbox=\box74
-\mult@gfirstbox=\box75
-\@tempa=\box76
-\@tempa=\box77
+\mult@rightbox=\box74
+\mult@grightbox=\box75
+\mult@firstbox=\box76
+\mult@gfirstbox=\box77
 \@tempa=\box78
 \@tempa=\box79
 \@tempa=\box80
@@ -594,14 +596,16 @@ Package: multicol 2021/10/28 v1.9b multicolumn formatting (FMi)
 \@tempa=\box109
 \@tempa=\box110
 \@tempa=\box111
+\@tempa=\box112
+\@tempa=\box113
 \c@minrows=\count315
 \c@columnbadness=\count316
 \c@finalcolumnbadness=\count317
 \last@try=\dimen316
 \multicolovershoot=\dimen317
 \multicolundershoot=\dimen318
-\mult@nat@firstbox=\box112
-\colbreak@box=\box113
+\mult@nat@firstbox=\box114
+\colbreak@box=\box115
 \mc@col@check@num=\count318
 ) (fancyhdr.sty
 Package: fancyhdr 2021/01/28 v4.0.1 Extensive control of page headers and foote
@@ -615,13 +619,13 @@ rs
 \f@nch@O@erf=\skip67
 \f@nch@O@olf=\skip68
 \f@nch@O@orf=\skip69
-) (hyperref.sty
+)
+(hyperref.sty
 Package: hyperref 2022-02-21 v7.00n Hypertext links for LaTeX
  (pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
-
-(infwarerr.sty
+ (infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
@@ -629,12 +633,12 @@ Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode not found.
 ) (kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (pdfescape.sty
+)
+(pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
 ) (hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(letltxmacro.sty
+) (letltxmacro.sty
 Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
 ) (auxhook.sty
 Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
@@ -644,14 +648,14 @@ Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
 \Hy@pagecounter=\count320
  (pd1enc.def
 File: pd1enc.def 2022-02-21 v7.00n Hyperref: PDFDocEncoding definition (HO)
-) (intcalc.sty
+)
+(intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 ) (etexcmds.sty
 Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
 )
 \Hy@SavedSpaceFactor=\count321
-
-(puenc.def
+ (puenc.def
 File: puenc.def 2022-02-21 v7.00n Hyperref: PDF Unicode definition (HO)
 )
 Package hyperref Info: Option `hypertexnames' set `false' on input line 4018.
@@ -696,26 +700,25 @@ package with kernel methods
 \c@Hfootnote=\count326
 )
 Package hyperref Info: Driver (autodetected): hxetex.
-
-(hxetex.def
+ (hxetex.def
 File: hxetex.def 2022-02-21 v7.00n Hyperref driver for XeTeX
  (stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\pdfm@box=\box114
+\pdfm@box=\box116
 \c@Hy@AnnotLevel=\count327
 \HyField@AnnotCount=\count328
 \Fld@listcount=\count329
 \c@bookmark@seq@number=\count330
  (rerunfilecheck.sty
 Package: rerunfilecheck 2019/12/05 v1.9 Rerun checks for auxiliary files (HO)
- (atveryend-ltx.sty
+
+(atveryend-ltx.sty
 Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
 kage
 with kernel methods
-)
-(uniquecounter.sty
+) (uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
@@ -730,38 +733,39 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 \l__color_backend_stack_int=\count332
 \g__color_backend_stack_int=\count333
 \g__graphics_track_int=\count334
-\l__pdf_internal_box=\box115
+\l__pdf_internal_box=\box117
 \g__pdf_backend_object_int=\count335
 \g__pdf_backend_annotation_int=\count336
 \g__pdf_backend_link_int=\count337
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 138.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 171.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
-38.
- (ts1cmr.fd
+71.
+
+(ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 138.
-LaTeX Font Info:    ... okay on input line 138.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 171.
+LaTeX Font Info:    ... okay on input line 171.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -797,11 +801,11 @@ LaTeX Font Info:    ... okay on input line 138.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 138.
-Package microtype Info: Applying patch `item' on input line 138.
-Package microtype Info: Applying patch `toc' on input line 138.
-Package microtype Info: Applying patch `eqnum' on input line 138.
-Package microtype Info: Applying patch `footnote' on input line 138.
+LaTeX Info: Redefining \microtypecontext on input line 171.
+Package microtype Info: Applying patch `item' on input line 171.
+Package microtype Info: Applying patch `toc' on input line 171.
+Package microtype Info: Applying patch `eqnum' on input line 171.
+Package microtype Info: Applying patch `footnote' on input line 171.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -813,7 +817,7 @@ File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 138.
+Package hyperref Info: Link coloring OFF on input line 171.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -823,15 +827,15 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count338
 )
-LaTeX Info: Redefining \ref on input line 138.
-LaTeX Info: Redefining \pageref on input line 138.
-LaTeX Info: Redefining \nameref on input line 138.
+LaTeX Info: Redefining \ref on input line 171.
+LaTeX Info: Redefining \pageref on input line 171.
+LaTeX Info: Redefining \nameref on input line 171.
  (main.out)
 (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 144.
+Package hyperref Info: Option `pageanchor' set `false' on input line 177.
 File: cover/lie-algebras-cover.pdf Graphic file (type pdf)
 <use cover/lie-algebras-cover.pdf>
  [1
@@ -840,45 +844,45 @@ File: cover/lie-algebras-cover.pdf Graphic file (type pdf)
 ] [2
 
 ]
-Package hyperref Info: Option `pageanchor' set `true' on input line 154.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-70.
+Package hyperref Info: Option `pageanchor' set `true' on input line 187.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2
+03.
  (ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-70.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
+03.
  (omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-170.
+203.
  (omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-170.
+203.
 
 (omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 170.
+(Font)              <10.95> on input line 203.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 170.
+(Font)              <8> on input line 203.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 170.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 170
+(Font)              <6> on input line 203.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 203
 .
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 170
+LaTeX Font Info:    Trying to load font information for U+msb on input line 203
 .
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -887,18 +891,25 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ) [1
 
 
-] [2] (main.toc
+] [2] (preface
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 3.
+(Font)              <12> on input line 7.
 )
-\tf@toc=\write5
-\openout5 = `main.toc'.
-
-
 [3
 
 
-] (introduction
+] (main.toc [4
+
+]
+
+LaTeX Font Warning: Font shape `T1/qtm/m/sl' in size <10.95> not available
+(Font)              Font shape `T1/qtm/m/it' tried instead on input line 81.
+
+[5] [6])
+\tf@toc=\write5
+\openout5 = `main.toc'.
+
+ [7] (introduction
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 7.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -914,21 +925,92 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <17.28> on input line 43.
 [2
 
-]
-
-LaTeX Font Warning: Font shape `T1/qtm/m/sl' in size <10.95> not available
-(Font)              Font shape `T1/qtm/m/it' tried instead on input line 109.
-
-[3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17] [18]
-[19] (figures/fig1-106) [20] [21] (figures/fig1-117) [22] (figures/fig1-120)
-[23] [24] (figures/fig1-126) (figures/fig1-127) (figures/fig1-130) [25]
-(figures/fig1-131) (figures/fig1-132) (figures/fig1-131) (figures/fig1-132)
-[26] [27] [28] [29] [30] [31] (figures/fig1-F)) (chapter2 [32]
+] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17]
+[18] [19] (figures/fig1-106) [20] [21] (figures/fig1-117) [22]
+(figures/fig1-120) [23] [24] (figures/fig1-126) (figures/fig1-127)
+(figures/fig1-130) [25] (figures/fig1-131) (figures/fig1-132) (figures/fig1-131
+) (figures/fig1-132) [26] [27] [28] [29] [30] [31] (figures/fig1-F)) (chapter2
+[32]
 Chapter 2.
 [33
 
-] [34] [35] [36] [37] [38] [39] [40] [41]) [42] (main.aux)
+] [34] [35] [36] [37] [38] [39] [40] [41]) (chapter3 [42]
+Chapter 3.
+[43
+
+] [44] [45] [46] [47] [48] [49] [50]) (chapter4 [51]
+Chapter 4.
+[52
+
+] [53] [54] [55] [56] [57] [58]) (chapter5 [59]
+Chapter 5.
+[60
+
+] [61] [62] [63] [64] [65] [66]) (chapter6 [67]
+Chapter 6.
+[68
+
+] [69] [70] [71] [72]) (chapter7 [73]
+Chapter 7.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <24.88> on input line 4.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <20.74> on input line 4.
+[74
+
+] (figures/fig7-11) [75] (figures/fig7-13) [76]) (chapter8 [77]
+Chapter 8.
+(figures/fig8-1) [78
+
+] (figures/fig8-3) [79] [80] (figures/fig8-21) [81]
+(figures/fig8-28) [82] [83] (figures/fig8-34) (figures/fig8-35) [84]
+(figures/fig8-G2) (figures/fig8-45) [85] (figures/fig8-46) [86]
+(figures/fig8-53) (figures/fig8-54) [87] (figures/fig8-55) (figures/fig8-56)
+(figures/fig8-57) (figures/fig8-58) [88] (figures/fig8-59) [89] [90]
+(figures/fig8-68) [91] (figures/fig8-71) [92] [93] (figures/fig8-C)) (chapter9
+[94]
+Chapter 9.
+(figures/fig9-p126) [95
+
+] (figures/fig9-4) (figures/fig9-5) (figures/fig9-7)
+(figures/fig9-10) [96] [97] [98] (figures/fig9-22) (figures/fig9-23) [99]
+(figures/fig9-25) [100] (figures/fig9-29) (figures/fig9-30) [101]
+(figures/fig9-31) (figures/fig9-32) (figures/fig9-31) (figures/fig9-32)
+[102] (figures/fig9-35) (figures/fig9-36) [103] [104]) (chapter10 [105]
+Chapter 10.
+[106
+
+] [107] [108] [109] [110] [111] (figures/fig10-44) (figures/fig10-45)
+[112] (figures/fig10-46) [113] (figures/fig10-47) [114] (figures/fig10-53)
+[115] [116] [117] [118] [119] [120] [121] [122] [123] [124] [125]) (chapter11
+[126]
+Chapter 11.
+[127
+
+] (figures/fig11-8) (figures/fig11-10) (figures/fig11-11) [128] [129]
+[130] [131] (figures/fig11-31) [132] (figures/fig11-36) (figures/fig11-40)
+[133] [134]) (chapter12 [135]
+Chapter 12.
+(figures/fig12-3) [136
+
+] (figures/fig12-5) (figures/fig12-7) (figures/fig12-8)
+[137] (figures/fig12-11) (figures/fig12-12) [138] [139] [140]) (chapter13
+[141]
+Chapter 13.
+[142
+
+] [143] (figures/fig13-13) [144] (figures/fig13-20) [145] [146]
+(figures/fig13-26) (figures/fig13-27) [147] (figures/fig13-35) [148])
+(chapter14 [149]
+Chapter 14.
+[150
+
+] [151] [152] [153]) (chapter15 [154]
+Chapter 15.
+[155
+
+] [156] [157] (figures/fig15-17) [158] [159] [160]) [161] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 63B10188029C281A7D36081FE56697D6;5494.
+(rerunfilecheck)             Checksum: 32FB90E8FBFB6E47D069E689ED28B38B;21147.
  )
-Output written on main.xdv (47 pages, 486104 bytes).
+Output written on main.xdv (170 pages, 2203336 bytes).

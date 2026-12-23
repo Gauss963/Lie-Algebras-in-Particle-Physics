@@ -1,0 +1,78 @@
+% The Pi-systems and the extended Pi-systems; shorter vectors are filled.
+\begin{tikzpicture}[x=5.6mm,y=5.6mm,
+    dy/.append style={minimum size=3mm}]
+  \foreach \n/\x/\y in {n1/-1.75/0, n2/-0.75/0, n3/0.75/0, n4/1.75/0, n5/5.8/0, n6/6.8/0, n7/8.8/0,
+    n8/9.8/0, n9/7.8/-1.5, n10/-2.25/-2.7, n11/-1.25/-2.7, n12/0.25/-2.7, n13/1.25/-2.7, n15/6.45/-2.7,
+    n16/7.95/-2.7, n17/8.95/-2.7, n19/5.65/-2.1, n20/5.65/-3.3, n25/2.25/-4.45, n26/5.05/-4.45, n31/10.55/-4.45,
+    n32/-1.65/-6.15, n33/-0.65/-6.15, n34/0.85/-6.15, n35/1.65/-5.55, n36/1.65/-6.75, n37/7.05/-6.15, n38/8.55/-6.15,
+    n39/6.25/-5.55, n40/6.25/-6.75, n41/9.35/-5.55, n42/9.35/-6.75, n44/0.5/-8.1, n46/7.8/-8.1, n47/8.8/-8.1,
+    n50/0.5/-9.7, n51/1.5/-9.7, n54/7.8/-9.7, n55/8.8/-9.7, n56/9.8/-9.7, n57/-2/-11.75, n58/-1/-11.75,
+    n59/0/-11.75, n60/1/-11.75, n61/2/-11.75, n62/0/-10.75, n63/6/-11.75, n64/7/-11.75, n65/8/-11.75,
+    n66/8.8/-11.15, n67/9.6/-10.55, n68/8.8/-12.35, n69/9.6/-12.95, n70/-2.5/-14.25, n71/-1.5/-14.25, n72/-0.5/-14.25,
+    n73/0.5/-14.25, n74/1.5/-14.25, n75/2.5/-14.25, n76/0.5/-13.25, n77/4.8/-14.25, n78/5.8/-14.25, n79/6.8/-14.25,
+    n80/7.8/-14.25, n81/8.8/-14.25, n82/9.8/-14.25, n83/10.8/-14.25, n84/7.8/-13.25, n85/-3/-16.1, n86/-2/-16.1,
+    n87/-1/-16.1, n88/0/-16.1, n89/1/-16.1, n90/2/-16.1, n91/3/-16.1, n92/1/-15.1, n93/4.3/-16.1,
+    n94/5.3/-16.1, n95/6.3/-16.1, n96/7.3/-16.1, n97/8.3/-16.1, n98/9.3/-16.1, n99/10.3/-16.1, n100/11.3/-16.1,
+    n101/9.3/-15.1} \node[dy] (\n) at (\x,\y) {};
+  \foreach \n/\x/\y in {n14/2.25/-2.7, n18/9.95/-2.7, n21/-2.25/-4.45, n22/-1.25/-4.45, n23/0.25/-4.45, n24/1.25/-4.45, n27/6.05/-4.45,
+    n28/7.05/-4.45, n29/8.55/-4.45, n30/9.55/-4.45, n43/-0.5/-8.1, n45/6.8/-8.1, n48/-1.5/-9.7, n49/-0.5/-9.7,
+    n52/5.8/-9.7, n53/6.8/-9.7} \node[dyfull] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw[double distance=2.28mm] (n43.center) -- (n44.center) (n45.center) -- (n46.center);
+    \draw[double distance=1.68mm] (n13.center) -- (n14.center) (n17.center) -- (n18.center) (n24.center) -- (n25.center) (n26.center) -- (n27.center) (n30.center) -- (n31.center) (n49.center) -- (n50.center) (n53.center) -- (n54.center);
+    \draw (n1.center) -- (n2.center) (n3.center) -- (n4.center) (n5.center) -- (n6.center) (n7.center) -- (n8.center);
+    \draw (n5.center) -- (n9.center) (n9.center) -- (n8.center) (n10.center) -- (n11.center) (n12.center) -- (n13.center);
+    \draw (n16.center) -- (n17.center) (n15.center) -- (n19.center) (n15.center) -- (n20.center) (n21.center) -- (n22.center);
+    \draw (n23.center) -- (n24.center) (n27.center) -- (n28.center) (n29.center) -- (n30.center) (n32.center) -- (n33.center);
+    \draw (n34.center) -- (n35.center) (n34.center) -- (n36.center) (n37.center) -- (n39.center) (n37.center) -- (n40.center);
+    \draw (n38.center) -- (n41.center) (n38.center) -- (n42.center) (n46.center) -- (n47.center) (n48.center) -- (n49.center);
+    \draw (n50.center) -- (n51.center) (n52.center) -- (n53.center) (n54.center) -- (n55.center) (n55.center) -- (n56.center);
+    \draw (n57.center) -- (n58.center) (n58.center) -- (n59.center) (n59.center) -- (n60.center) (n60.center) -- (n61.center);
+    \draw (n59.center) -- (n62.center) (n63.center) -- (n64.center) (n64.center) -- (n65.center) (n65.center) -- (n66.center);
+    \draw (n66.center) -- (n67.center) (n65.center) -- (n68.center) (n68.center) -- (n69.center) (n70.center) -- (n71.center);
+    \draw (n71.center) -- (n72.center) (n72.center) -- (n73.center) (n73.center) -- (n74.center) (n74.center) -- (n75.center);
+    \draw (n73.center) -- (n76.center) (n77.center) -- (n78.center) (n78.center) -- (n79.center) (n79.center) -- (n80.center);
+    \draw (n80.center) -- (n81.center) (n81.center) -- (n82.center) (n82.center) -- (n83.center) (n80.center) -- (n84.center);
+    \draw (n85.center) -- (n86.center) (n86.center) -- (n87.center) (n87.center) -- (n88.center) (n88.center) -- (n89.center);
+    \draw (n89.center) -- (n90.center) (n90.center) -- (n91.center) (n89.center) -- (n92.center) (n93.center) -- (n94.center);
+    \draw (n94.center) -- (n95.center) (n95.center) -- (n96.center) (n96.center) -- (n97.center) (n97.center) -- (n98.center);
+    \draw (n98.center) -- (n99.center) (n99.center) -- (n100.center) (n98.center) -- (n101.center) (n43.center) -- (n44.center);
+    \draw (n45.center) -- (n46.center);
+  \end{scope}
+  \node[] at (0,1.75) {diagram};
+  \node[] at (7.8,1.75) {extended diagram};
+  \draw[line width=.6pt] (n2) -- (-0.352,0) (0.352,0) -- (n3);
+  \foreach \x in {-0.25,0,0.25} \fill (\x,0) circle[radius=0.225mm];
+  \draw[line width=.6pt] (n6) -- (7.198,0) (8.402,0) -- (n7);
+  \foreach \x in {7.55,7.8,8.05} \fill (\x,0) circle[radius=0.225mm];
+  \node[right,inner sep=0pt] at (-5.3,0) {$A_n$};
+  \node[right,inner sep=0pt] at (12.7,0) {$A'_n$};
+  \draw[line width=.6pt] (n11) -- (-0.852,-2.7) (-0.148,-2.7) -- (n12);
+  \foreach \x in {-0.75,-0.5,-0.25} \fill (\x,-2.7) circle[radius=0.225mm];
+  \draw[line width=.6pt] (n15) -- (6.848,-2.7) (7.552,-2.7) -- (n16);
+  \foreach \x in {6.95,7.2,7.45} \fill (\x,-2.7) circle[radius=0.225mm];
+  \node[right,inner sep=0pt] at (-5.3,-2.7) {$B_n$};
+  \node[right,inner sep=0pt] at (12.7,-2.7) {$B'_n$};
+  \draw[line width=.6pt] (n22) -- (-0.852,-4.45) (-0.148,-4.45) -- (n23);
+  \foreach \x in {-0.75,-0.5,-0.25} \fill (\x,-4.45) circle[radius=0.225mm];
+  \draw[line width=.6pt] (n28) -- (7.448,-4.45) (8.152,-4.45) -- (n29);
+  \foreach \x in {7.55,7.8,8.05} \fill (\x,-4.45) circle[radius=0.225mm];
+  \node[right,inner sep=0pt] at (-5.3,-4.45) {$C_n$};
+  \node[right,inner sep=0pt] at (12.7,-4.45) {$C'_n$};
+  \draw[line width=.6pt] (n33) -- (-0.252,-6.15) (0.452,-6.15) -- (n34);
+  \foreach \x in {-0.15,0.1,0.35} \fill (\x,-6.15) circle[radius=0.225mm];
+  \draw[line width=.6pt] (n37) -- (7.448,-6.15) (8.152,-6.15) -- (n38);
+  \foreach \x in {7.55,7.8,8.05} \fill (\x,-6.15) circle[radius=0.225mm];
+  \node[right,inner sep=0pt] at (-5.3,-6.15) {$D_n$};
+  \node[right,inner sep=0pt] at (12.7,-6.15) {$D'_n$};
+  \node[right,inner sep=0pt] at (-5.3,-8.1) {$G_2$};
+  \node[right,inner sep=0pt] at (12.7,-8.1) {$G'_2$};
+  \node[right,inner sep=0pt] at (-5.3,-9.7) {$F_4$};
+  \node[right,inner sep=0pt] at (12.7,-9.7) {$F'_4$};
+  \node[right,inner sep=0pt] at (-5.3,-11.75) {$E_6$};
+  \node[right,inner sep=0pt] at (12.7,-11.75) {$E'_6$};
+  \node[right,inner sep=0pt] at (-5.3,-14.25) {$E_7$};
+  \node[right,inner sep=0pt] at (12.7,-14.25) {$E'_7$};
+  \node[right,inner sep=0pt] at (-5.3,-16.1) {$E_8$};
+  \node[right,inner sep=0pt] at (12.7,-16.1) {$E'_8$};
+\end{tikzpicture}

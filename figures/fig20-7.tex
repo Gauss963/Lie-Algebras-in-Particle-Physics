@@ -1,0 +1,11 @@
+% The diagram of (20.5) with labelled vectors.
+\begin{tikzpicture}[x=18.5mm,y=18.5mm,
+    dy/.append style={minimum size=9.6mm}]
+  \node[dy] (n1) at (0,0) {$\gamma$};
+  \node[dy] (n2) at (0.8,0.6) {$\alpha$};
+  \node[dy] (n3) at (0.8,-0.6) {$\beta$};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw (n1.center) -- (n2.center) (n1.center) -- (n3.center);
+  \end{scope}
+  \draw[line width=.6pt] (-1.259,-0.5) rectangle (-0.259,0.5); \node at (-0.759,0) {$A$};
+\end{tikzpicture}

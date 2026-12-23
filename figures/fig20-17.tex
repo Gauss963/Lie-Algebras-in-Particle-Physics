@@ -1,0 +1,8 @@
+% D_4.
+\begin{tikzpicture}[x=8.6mm,y=8.6mm,
+    dy/.append style={minimum size=4.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/1/0, n3/1.8/0.6, n4/1.8/-0.6} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw (n1.center) -- (n2.center) (n2.center) -- (n3.center) (n2.center) -- (n4.center);
+  \end{scope}
+\end{tikzpicture}

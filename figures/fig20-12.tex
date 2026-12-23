@@ -1,0 +1,8 @@
+% Four single lines from one circle.
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/0.8/0.6, n3/0.8/-0.6, n4/-0.8/0.6, n5/-0.8/-0.6} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw (n1.center) -- (n2.center) (n1.center) -- (n3.center) (n1.center) -- (n4.center) (n1.center) -- (n5.center);
+  \end{scope}
+\end{tikzpicture}

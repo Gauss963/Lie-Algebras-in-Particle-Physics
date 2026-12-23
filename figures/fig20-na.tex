@@ -1,0 +1,15 @@
+% Lemma 4 (a) with the coefficients mu_j.
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \node[dy] (n1) at (0,0) {1};
+  \node[dy] (n2) at (1,0) {2};
+  \node[dy] (n3) at (2,0) {3};
+  \node[dy] (n4) at (2.8,0.6) {2};
+  \node[dy] (n5) at (3.6,1.2) {1};
+  \node[dy] (n6) at (2.8,-0.6) {2};
+  \node[dy] (n7) at (3.6,-1.2) {1};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw (n1.center) -- (n2.center) (n2.center) -- (n3.center) (n3.center) -- (n4.center) (n4.center) -- (n5.center);
+    \draw (n3.center) -- (n6.center) (n6.center) -- (n7.center);
+  \end{scope}
+\end{tikzpicture}

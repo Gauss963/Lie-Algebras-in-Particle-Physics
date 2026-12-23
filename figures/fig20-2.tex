@@ -1,0 +1,14 @@
+% Three systems that are not linearly independent.
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/1/0, n3/2/0, n4/4/0, n5/5/0, n6/6/0, n7/2.5/-1.85,
+    n8/3.5/-1.85, n9/3/-0.984} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw[double distance=4.104mm] (n2.center) -- (n3.center);
+    \draw[double distance=3.024mm] (n4.center) -- (n5.center) (n5.center) -- (n6.center);
+    \draw (n1.center) -- (n2.center) (n7.center) -- (n8.center) (n7.center) -- (n9.center) (n9.center) -- (n8.center);
+    \draw (n2.center) -- (n3.center);
+  \end{scope}
+  \node[] at (3,0) {and};
+  \node[] at (1.5,-1.42) {and};
+\end{tikzpicture}

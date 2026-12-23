@@ -1,0 +1,13 @@
+% Dynkin diagram of Sp(2n), i.e. C_n.
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/1/0, n3/2.5/0, n4/3.5/0, n5/4.5/0} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw[double distance=3.024mm] (n4.center) -- (n5.center);
+    \draw (n1.center) -- (n2.center) (n3.center) -- (n4.center);
+  \end{scope}
+  \draw[line width=.6pt] (n2) -- (1.39,0) (2.11,0) -- (n3);
+  \foreach \x in {1.5,1.75,2} \fill (\x,0) circle[radius=0.405mm];
+  \node[] at (0,-0.88) {$\nu^1-\nu^2$};
+  \node[] at (4.5,-0.88) {$2\nu^n+\sqrt{\frac2n}\,\nu^{n+1}$};
+\end{tikzpicture}

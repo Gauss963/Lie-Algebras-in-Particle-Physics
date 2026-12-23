@@ -1,0 +1,9 @@
+% Lemma 4 (a).
+\begin{tikzpicture}[x=10.4mm,y=10.4mm,
+    dy/.append style={minimum size=5.4mm}]
+  \foreach \n/\x/\y in {n1/0/0, n2/1/0, n3/2/0, n4/2.8/0.6, n5/3.6/1.2, n6/2.8/-0.6, n7/3.6/-1.2} \node[dy] (\n) at (\x,\y) {};
+  \begin{scope}[on background layer,line width=.6pt]
+    \draw (n1.center) -- (n2.center) (n2.center) -- (n3.center) (n3.center) -- (n4.center) (n4.center) -- (n5.center);
+    \draw (n3.center) -- (n6.center) (n6.center) -- (n7.center);
+  \end{scope}
+\end{tikzpicture}

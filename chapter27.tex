@@ -1,0 +1,213 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 27 (book pages 302--310, source PDF 321--329)
+% Source PDF 321
+\chapter{Odds and Ends}
+\origpage{302}%
+
+\section{Exceptional algebras and octonians}
+
+The search for interesting unified theories, like the $SU(5)$ and $SO(10)$ theories, leads naturally to an interesting theory based on the algebra, $E_6$, one of the exceptional Lie algebras. The exceptional algebras are associated with the \textbf{octonians}, a peculiar set of objects of the form
+\begin{equation}
+a+b_\alpha i_\alpha
+\eqn{27.1}
+\end{equation}
+where $a$ and the $b_\alpha$ for $\alpha = 1$ to 7 are real numbers. The $i_\alpha$ are a set of seven ``imaginary units'' which are generalizations of $i$ and of the quaternions, $\vec\jmath$. The $i_\alpha$ have the following multiplication law:
+\begin{equation}
+i_\alpha i_\beta = -\delta_{\alpha\beta}+g_{\alpha\beta\gamma}\,i_\gamma
+\eqn{27.2}
+\end{equation}
+where $g_{\alpha\beta\gamma}$ is completely antisymmetric. In some basis, $g$ is
+\begin{equation}
+g_{123} = g_{247} = g_{451} = g_{562} = g_{634} = g_{375} = g_{716} = 1
+\eqn{27.3}
+\end{equation}
+with all other components either zero or obtainable from \er{27.3} by antisymmetrization. This multiplication law can be obtained from the following
+% Source PDF 322
+\origpage{303}%
+picture:
+\begin{equation}
+\diagram{fig27-4}
+\eqn{27.4}
+\end{equation}
+The seven sets $\{jk\ell\}$ for which $g_{jk\ell}$ is not zero are obtained by rotating the doted triangle, with the cyclic order of the indices maintained.
+
+The algebra \er{27.2} shares with the real numbers, the complex numbers and the quaternions a nice property that was discussed in chapter 19. It is a division algebra with an absolute value that obeys a product rule. The absolute value,
+\begin{equation}
+|a+b_\alpha i_\alpha|\equiv\left(a^2+b_\alpha^2\right)^{1/2}
+\eqn{27.5}
+\end{equation}
+is preserved under multiplication. If $A$ and $B$ are octonians, then
+\begin{equation}
+|AB| = |A||B|\,.
+\eqn{27.6}
+\end{equation}
+However, the octonian multiplication law is not associative! For example,
+\begin{equation}
+(i_1i_2)i_7 = i_3i_7 = i_5\,,\qquad i_1(i_2i_7) = i_1(-i_4) = -i_5\,.
+\eqn{27.7}
+\end{equation}
+Because of the lack of associativity, octonionic matrices do not generally form groups (whose multiplication laws must be associative). However, the octonians are connected with the exceptional algebras in less direct ways. For example, $G_2$ is the subgroup of $SO(7)$ that leaves the object $g_{\alpha\beta\gamma}$ appearing in \er{27.2} invariant.
+
+% Source PDF 323
+\origpage{304}%
+\section{\texorpdfstring{$E_6$}{E6} unification}
+
+Now back to $E_6$. Note first that to go from $E_8\to E_7\to E_6$, you remove one circle from the left branch of the Dynkin diagram, as shown below.
+\begin{equation}
+\diagram{fig27-8}
+\eqn{27.8}
+\end{equation}
+Continuing the same series, you see that $E_5 = SO(10)$ and $E_4 = SU(5)$. Because $E_4$ and $E_5$ both give sensible unified theories, $E_6$ is worth looking at. Of course, this argument is only suggestive, because it turns out that $E_7$ and $E_8$ are not useful for unification. But $E_6$ does turn out to be interesting.
+
+Let us begin by considering the root system and some of the fundamental representations. Label the roots as shown below:
+\begin{equation}
+\diagram{fig27-9}
+\eqn{27.9}
+\end{equation}
+The Cartan matrix is then
+\begin{equation}
+\begin{pmatrix}
+2&-1&0&0&0&0\\
+-1&2&-1&0&0&0\\
+0&-1&2&-1&0&-1\\
+0&0&-1&2&-1&0\\
+0&0&0&-1&2&0\\
+0&0&-1&0&0&2
+\end{pmatrix}
+\eqn{27.10}
+\end{equation}
+% Source PDF 324
+\origpage{305}%
+From this we can construct the weights of the representation $D^1$ using the Dynkin coefficients. The result (without all the lines --- there were too many to draw) looks like this:
+\begin{equation}
+\diagram{fig27-11}
+\eqn{27.11}
+\end{equation}
+There are 27 weights here. This looks a little complicated, but one thing is clear. This is a complex representation--- it is not symmetrical about the origin in weight space. To understand the structure of this object in terms of things we are more familiar with, let us see how this representation transforms under the two maximal regular subalgebras of $E_6$; $SU(3)\times SU(3)\times SU(3)$ and $SU(6)\times SU(2)$. We can do this by considering the extended Dynkin diagram and finding the Dynkin coefficients of the 27 under the subalgebras.
+
+The extended Dynkin diagram is given by
+\begin{equation}
+\diagram{fig27-12}
+\eqn{27.12}
+\end{equation}
+% Source PDF 325
+\origpage{306}%
+It follows from \er{20.15}-$(a)$ that
+\begin{equation}
+\alpha^0+\alpha^1+2\alpha^2+3\alpha^3+2\alpha^4+\alpha^5+2\alpha^6 = 0
+\eqn{27.13}
+\end{equation}
+Thus we can compute the Dynkin coefficient of the weight $\mu$ for the root $\alpha^0$,
+\begin{equation}
+\ell^0 = \frac{2\alpha^0\cdot\mu}{{\alpha^0}^2}
+\eqn{27.14}
+\end{equation}
+as linear combinations of the 6 coefficients:
+\begin{equation}
+\ell^0 = -\ell^1-2\ell^2-3\ell^3-2\ell^4-\ell^5-2\ell^6
+\eqn{27.15}
+\end{equation}
+The result is shown below where the last column is $\ell^0$.
+\begin{equation}
+\diagram{fig27-16}
+\eqn{27.16}
+\end{equation}
+
+If we now remove one of the roots to get a regular maximal subalgebra, we can simply remove the Dynkin coefficients corresponding to the removed weight from \er{27.16}, and what remains will be the Dynkin coefficients of the subalgebra. Below, we show the result of removing the root $\alpha^3$ to get $SU(3)\times SU(3)\times SU(3)$. We also write the remaining coefficients in the
+% Source PDF 326
+\origpage{307}%
+order 120654. We do this so that in each of the three $SU(3)$ factors, the two roots appear together and the root on the outside of the extended Dynkin diagram appears first.
+\begin{equation}
+\diagram{fig27-17}
+\eqn{27.17}
+\end{equation}
+These can be organized into three sets of nine weights:
+\begin{equation}
+\begin{gathered}
+\fbox{\{10,-11,0-1\}\{01,1-1,-10\}00}\;,\quad\fbox{\{01,1-1,-10\}00\{10,-11,0-1\}}\;,\\[.6ex]
+\text{and}\quad\fbox{00\{10-11,0-1\}\{01,1-1,-10\}}
+\end{gathered}
+\eqn{27.18}
+\end{equation}
+In the set $\{10,-11,0-1\}$, we recognize the Dynkin coefficients of the 3 of $SU(3)$. The set \{01,1-1,-10\} is the $\overline3$. Thus the 27 transforms as
+\begin{equation}
+27\sim(3,\overline3,1)\oplus(1,3,\overline3)\oplus(\overline3,1,3)
+\eqn{27.19}
+\end{equation}
+
+An analogous argument, removing the root $\alpha^6$, shows that the 27 transforms under the $SU(6)\times SU(2)$ subgroup as
+\begin{equation}
+27\sim(6,2)\oplus(\overline{15},1)
+\eqn{27.20}
+\end{equation}
+% Source PDF 327
+\origpage{308}%
+where the $\overline{15}$ is the fundamental representation $D^4$, antisymmetric in 4 upper (or two lower) indices.
+
+Note that $SO(10)$ and $SU(5)$ are regular but not maximal subalgebras of $E_6$. You can probably guess how the 27 transforms under $SO(10)$ and $SU(5)$ from what we have already seen. But it is easy to check by removing the first Dynkin coefficient from \er{27.11} that the transformation law under $SO(10)$ is
+\begin{equation}
+27\sim16\oplus10\oplus1
+\eqn{27.21}
+\end{equation}
+where the 16 is $D^5$ and the transformation law under $SU(5)$ is
+\begin{equation}
+27\sim5\oplus\overline{10}\oplus1\oplus5\oplus\overline5\oplus1
+\eqn{27.22}
+\end{equation}
+
+From equations \er{27.21} and \er{27.22}, you can see that $E_6$ unification can be related to $SO(10)$ much as $SO(10)$ is related to $SU(5)$. In addition to the complex $SO(10)$ representation, 16, the 27 of $E_6$ contains real representations which can be given a large mass by the symmetry breaking.
+
+\section{Breaking \texorpdfstring{$E_6$}{E6}}
+
+One of the features of $E_6$ unification is that the 27, in which the matter particles live, also contains $SU(2)$ doublets, living in the 10 of $SO(10)$, that could be responsible for the breaking of $SU(2)\times U(1)$ at low energy. One might ask the following group theory question. Can one break the $E_6$ symmetry down to the low energy $SU(3)\times SU(2)\times U(1)$ entirely with Higgs transforming like 27s. The answer is no. You can see this from \er{27.22}. If there are 27s with vacuum values in the two $SU(5)$ singlet directions, that breaks the symmetry down to $SU(5)$. But there are no other $SU(3)\times SU(2)\times U(1)$ singlet components in the 27, because there are none in the $SU(5)$ 10, 5 or $\overline5$. Thus anything in the 27 that preserves $SU(3)\times SU(2)\times U(1)$ also preserves $SU(5)$. Something else is needed. Here we will simply state without proof that the additional breaking can be provided by a Higgs transforming like the 78 dimensional adjoint representation.
+
+\section{\texorpdfstring{$SU(3)\times SU(3)\times SU(3)$}{SU(3) x SU(3) x SU(3)} unification}
+
+In passing, it is worth noting that the $SU(3)\times SU(2)\times U(1)$ symmetry is actually completely contained in the $SU(3)\times SU(3)\times SU(3)$ subgroup of $E_6$. Observe further that the transformation properties of the 27 of $E_6$, from \er{27.19}, are invariant under cyclic permutations of the three $SU(3)$ factors. This cyclic symmetry is an \textbf{inner} automorphism of the $E_6$ algebra, and thus a
+% Source PDF 328
+\origpage{309}%
+discrete subgroup of $E_6$. It is related to the symmetry of the extended Dynkin diagram of $E_6$, \er{27.12}. But it is an inner, rather than an outer automorphism, because it is not a symmetry of the Dynkin diagram.
+
+While $SU(3)\times SU(3)\times SU(3)$ is not simple, if it is supplemented by the cyclic discrete symmetry, it shares many of the properties of a unified theory. The 27 is irreducible under the combination of the continuous and discrete symmetry. In this model, one can do the symmetry breaking entirely with Higgs transforming like the 27.
+
+\section{Anomalies}
+
+There is a peculiar constraint on unified theories that follows from the structure of quantum field theory, the mathematical language in which all these theories are formulated. The constraint is that if the creation operators for all the right-handed spin 1/2 particles transform according to a representation generated by matrices $T_a^R$, then $T_a^R$ must satisfy
+\begin{equation}
+\Tr\!\Big(\{T_a^R,T_b^R\}\,T_c^R\Big) = 0\,.
+\eqn{27.23}
+\end{equation}
+
+You can show that this symmetric trace of three generators vanishes for all simple Lie algebras except $SU(N)$ for $N\geq3$ (and $SO(6)$ which is equivalent to $SU(4)$). In $SU(N)$, suppose that $T_a^D$ generate the representation $D$ of $SU(N)$. Then define the invariant tensor $d^{abc}$ as follows:
+\begin{equation}
+\Tr\!\Big(\{T_a^{D^1},T_b^{D^1}\}\,T_c^{D^1}\Big)\equiv d^{abc}
+\eqn{27.24}
+\end{equation}
+for the defining representation $D^1$. Then, for any representation, you can show that
+\begin{equation}
+\Tr\!\Big(\{T_a^D,T_b^D\}\,T_c^D\Big) = A(D)\,d^{abc}\,,
+\eqn{27.25}
+\end{equation}
+where $A(D)$ is an integer, which is called the \textbf{anomaly} of the representation $D$. Thus \er{27.23} is the statement that the creation operators for the right-handed particles transform according to an anomaly free representation of the unifying group.
+
+You can easily derive the following properties of $A(D)$ (see problem 27.C):
+\begin{gather}
+A(\overline D) = -A(D)
+\eqn{27.26}\\
+A(D_1\oplus D_2) = A(D_1)+A(D_2)
+\eqn{27.27}\\
+A(D_1\otimes D_2) = \dim(D_1)\,A(D_2)+\dim(D_2)\,A(D_1)
+\eqn{27.28}
+\end{gather}
+
+% Source PDF 329
+\origpage{310}%
+For $SU(5)$, or $SU(2)\times U(1)$, the anomaly of the 10 is the same as the anomaly of the 5 (see problem 27.B), thus $5\oplus\overline{10}$ is anomaly free. This in turn implies that the representation \er{18.12} of a family of right-handed particles under $SU(2)\times U(1)$ is anomaly free, because the generators of $SU(2)\times U(1)$ in this representation are just a subset of the generators of $SU(5)$ in the $5\oplus\overline{10}$.
+
+\problems
+
+\problem{27.A} Find $A(D)$ for the 6, and 10 of $SU(3)$.
+
+\problem{27.B} You can find the anomaly of the fundamental representations of $SU(n)$ by calculating the anomaly of the $SU(3)$ subalgebra of $SU(n)$ under which the $n$ transforms like a single 3 and $n-3$ singlets. Use this to show that the anomaly of the 10 is the same as the anomaly of the 5 in $SU(5)$.
+
+\problem{27.C} Prove \er{27.27} and \er{27.28}.
