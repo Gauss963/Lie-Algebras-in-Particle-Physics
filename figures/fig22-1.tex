@@ -1,0 +1,9 @@
+% D_{n+1}: the Dynkin diagram of SO(2n+2).
+\begin{tikzpicture}[dn/.style={dy,minimum size=4.3mm},line width=.6pt]
+  \node[dn] (a) at (0,0) {}; \node[dn] (b) at (.86,0) {}; \node[dn] (c) at (2.14,0) {};
+  \node[dn] (d) at (2.82,.53) {}; \node[dn] (e) at (2.82,-.53) {};
+  \draw (a) -- (b) (c) -- (d) (c) -- (e) (b.east) -- ++(.12,0) (c.west) -- ++(-.12,0);
+  \foreach \x in {1.31,1.50,1.69} \fill (\x,0) circle (.6pt);
+  \foreach \x/\t in {0/1,.86/2} \node[anchor=base,inner sep=0pt] at (\x,-1.03) {$\alpha^{\t}$};
+  \node[right=2.5mm,inner sep=0pt] at (d.east) {$\alpha^n$}; \node[right=2.5mm,inner sep=0pt] at (e.east) {$\alpha^{n+1}$};
+\end{tikzpicture}

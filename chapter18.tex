@@ -1,0 +1,307 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 18 (book pages 225--236, source PDF 244--255)
+% Source PDF 244
+\chapter{Unified Theories and \texorpdfstring{$SU(5)$}{SU(5)}}
+\origpage{225}%
+
+The forces of the standard model of Elementary Particle Physics are shown in the table below:
+\begin{center}
+``Known'' Forces\par\nopagebreak\vspace{.6ex}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c||c|c|c|p{2mm}|c|}
+\cline{1-4}\cline{6-6}
+force&E\&M&weak&strong&&gravity\\
+\cline{1-4}\cline{6-6}
+range&$\infty$&$10^{-16}$ cm&$10^{-13}$ cm&&$\infty$\\
+\cline{1-4}\cline{6-6}
+strength&$\frac1{137}$&$\approx\frac1{30}$&$\approx1$&&$\approx10^{-38}\,\frac{E^2}{m_P^2}$\rule[-1.7ex]{0pt}{4.6ex}\\
+\cline{1-4}\cline{6-6}
+particle&photon&$W$ and $Z$&gluons&&graviton?\\
+\cline{1-4}\cline{6-6}
+mass&0&$\approx100m_P$&0 or $\approx m_P$&&0\\
+\cline{1-4}\cline{6-6}
+\end{tabular}
+\end{center}
+Gravity is separate, because if we were only interested in the physics of individual particles, we wouldn't know about it at all. It is only because we have some experience with huge collections of particles put together into planets and stars that we know about gravity.
+
+\section{Grand unification}
+
+Each of the other forces is associated with a Lie Algebra. This suggests that it may be possible to unify all the particle interactions as different aspects of a single underlying interaction, based on a single simple Lie algebra.
+
+We will see in this chapter that all the particle interactions fit very neatly into the simple Lie algebra $SU(5)$. We will also discuss other embeddings, based on larger algebras. These theories are called \textbf{Grand Unified theories}, where the term ``grand'' is added for obscure historical reasons. We will not be able to discuss the full structure of these theories without the language of
+% Source PDF 245
+\origpage{226}%
+quantum field theory. But we can, at least, exhibit the Lie algebraic structure of grand unified theories in some detail. I hope that this will whet your appetite for a more complete study of the physics behind the group theory.\fn{See H. Georgi and S. L. Glashow, Phys. Rev. Lett. \textbf{32} (1974) 438.}
+
+We have already discussed the color $SU(3)$ theory of the strong interactions. The $SU(2)\times U(1)$ theory of the electroweak interactions is slightly more complicated. We will give only a superficial introduction here.
+
+\section{Parity violation, helicity and handedness}
+
+One of the salient features of the weak interactions is that they violate parity. Parity is the symmetry in which the signs of all space coordinates are changed. It is equivalent (up to a rotation) to reflection in a mirror. Spin 1/2 particles like electrons and quarks, if they are moving, can be characterized by their \textbf{helicity}, the component of the spin in the direction of motion. For a spin 1/2 particle, the helicity is $\pm1/2$. Particles with helicity $1/2$ are said to be \textbf{right-handed}. Those with helicity $-1/2$ are said to be \textbf{left-handed}. For reasons that are not obvious, but which follow from basic principles of quantum field theory, the antiparticle of a right-handed particle is left-handed, and the antiparticle of a left-handed particle is right-handed. Helicity (or handedness) is not invariant under a parity transformation because a mirror interchanges left and right. Thus if some interaction acts differently on the right-handed and left-handed components of a particle, the interaction is parity violating. That is what the weak interactions do. A massive particle (at least if it carries a conserved particle number) must have both left-handed and right-handed components, because the helicity of a massive particle is not relativistically invariant. It changes sign depending on the reference frame. Thus electrons and their heavier cousins, muons and taus, and all the quarks have both left- and right-handed parts. But a massless particle need not have both components. Neutrinos are known to be very light, and for our purposes, we can treat them as massless.\fn{There are a number of experimental indications of tiny neutrino masses. Note also that a neutrino could have a small mass that violates particle number.} Thus far, only left-handed neutrinos and their antiparticles, right-handed antineutrinos, have been observed.
+
+For reasons which will become clear, it is useful to describe the symmetry properties of the creations and annihilation operators, rather than those of the states. We will restrict ourselves to the interactions of the lightest particle, the $u$ and $d$ quarks and the electron and its neutrino. The heavier particles all seem to be copies of one of these.
+
+% Source PDF 246
+\origpage{227}%
+The Glashow-Weinberg-Salam theory of the weak and electromagnetic interactions treats the creation and annihilation operators as tensor operators under an $SU(2)\times U(1)$ Lie algebra. We will call the $SU(2)$ generators $R_a$ and the $U(1)$ generator $S$. Consider the creation operators for the right-handed particles:
+\begin{equation}
+u^\dagger\,,\quad d^\dagger\,,\quad e^\dagger\,,\quad\overline u^\dagger\,,\quad\overline d^\dagger\,,\quad\overline e^\dagger\,,\quad\overline\nu^\dagger\,,
+\eqn{18.1}
+\end{equation}
+which create, respectively, right-handed $u$ quarks, $d$ quarks, electrons, $\overline u$ antiquarks, $\overline d$ antiquarks, positrons, and antineutrinos. The color index of the quark and antiquark operators is suppressed for now because it plays no role in the weak interactions. We will come back to it later. Color $SU(3)$ commutes with the electroweak $SU(2)\times U(1)$. Under the $SU(2)$ algebra, the positron and the antineutrino form a doublet, transforming according to the spin 1/2 representation. Like the proton and neutron creation operators under isospin, these two creation operators can be regarded as the 1 and 2 components of a tensor operator:
+\begin{equation}
+\overline\ell_1^\dagger = \overline e^\dagger\,,\qquad\overline\ell_2^\dagger = \overline\nu^\dagger\,.
+\eqn{18.2}
+\end{equation}
+
+Likewise, the $\overline d$ and $\overline u$ antiquarks transform like a doublet under $SU(2)$ and we can write them as components of a tensor operator:
+\begin{equation}
+\overline\psi_1^\dagger = \overline d^\dagger\,,\qquad\overline\psi_2^\dagger = \overline u^\dagger\,.
+\eqn{18.3}
+\end{equation}
+The $\overline\psi$ field is also a tensor operator under color $SU(3)$, transforming like a $\overline3$, but for now, we have not written the $SU(3)$ index explicitly.
+
+Then the commutation relations of these creation operators with the $SU(2)$ and $U(1)$ generators are the following:
+\begin{equation}
+\begin{aligned}
+\left[R_a,u^\dagger\right]&= 0\,,&\left[S,u^\dagger\right]&= 2u^\dagger/3\,;\\
+\left[R_a,d^\dagger\right]&= 0\,,&\left[S,d^\dagger\right]&= -d^\dagger/3\,;\\
+\left[R_a,e^\dagger\right]&= 0\,,&\left[S,e^\dagger\right]&= -e^\dagger\,;\\
+\left[R_a,\overline\psi_r^\dagger\right]&= \overline\psi_s^\dagger\,[\sigma^a]_{sr}/2\,,&\quad\left[S,\overline\psi_r^\dagger\right]&= -\overline\psi_r^\dagger/6\,;\\
+\left[R_a,\overline\ell_r^\dagger\right]&= \overline\ell_s^\dagger\,[\sigma^a]_{sr}/2\,,&\left[S,\overline\ell_r^\dagger\right]&= \overline\ell_r^\dagger/2\,.
+\end{aligned}
+\eqn{18.4}
+\end{equation}
+Thus all the fields are tensor operators, with $\overline\psi^\dagger$ and $\overline\ell^\dagger$ transforming like doublets under the $SU(2)$, and the rest transforming like singlets.
+
+% Source PDF 247
+\origpage{228}%
+The annihilation operators for the right-handed particles are just the adjoints of \er{18.1}. They transform under the complex conjugate representation. In particular, all the $S$ values change sign. The creation operators for the left-handed particles transform like the annihilation operators for their right-handed antiparticles. Thus, for example, the creation operator for a left-handed $u$ quark transforms like the annihilation operator from a right-handed $\overline u$ antiquark.
+
+The $S$ values in \er{18.4} have been constructed so that the electric charge operator, $Q$, is
+\begin{equation}
+Q = R_3+S\,.
+\eqn{18.5}
+\end{equation}
+You can check that
+\begin{equation}
+\begin{aligned}
+\left[Q,u^\dagger\right]&= 2u^\dagger/3\,,&\quad\left[Q,d^\dagger\right]&= -d^\dagger/3\,,\\
+\left[Q,e^\dagger\right]&= -e^\dagger\,,\\
+\left[Q,\overline u^\dagger\right]&= -2\overline u^\dagger/3\,,&\left[Q,\overline d^\dagger\right]&= \overline d^\dagger/3\,,\\
+\left[Q,\overline e^\dagger\right]&= \overline e^\dagger\,,&\left[Q,\overline\nu^\dagger\right]&= 0\,.
+\end{aligned}
+\eqn{18.6}
+\end{equation}
+
+Now the idea of the electroweak standard model is that as in QCD, each of the generators of the Lie algebra is associated with a force particle. The $R_a$ with three $W_a$s, and the $S$ with $X$. One linear combination of $W_3$ and X is the photon which couples to the electric charge, $Q$. Thus electromagnetism is contained within this larger theory. The other particles, the $W^\pm$ (corresponding to the complex combinations $W_1\pm iW_2$) and the $Z$ (the combination of $W_3$ and $X$ orthogonal to the photon) are responsible for the weak interactions.
+
+\section{Spontaneously broken symmetry}
+
+There is something peculiar going on here. The $SU(2)\times U(1)$ cannot really be a symmetry. If it were, the weak interactions would have long range, like the electromagnetic interactions. Instead, the weak interactions have very short range and their force particles, the $W$ and $Z$, are massive. Furthermore, if the $SU(2)\times U(1)$ symmetry remained unbroken, the quarks and the electron would have to be massless particles, because the weak interactions treat their left-handed and right-handed helicity components differently, which is consistent with relativity only for massless particles. Some new physics gives mass to the quarks and leptons, and to all but one linear combination (the photon) of $R_3$ and $X$, without destroying the consistency of the theory. What is this physics?
+
+% Source PDF 248
+\origpage{229}%
+The answer is the structure of the vacuum state. The $SU(2)\times U(1)$ generators commute with the Hamiltonian, but the vacuum state of the world is not an $SU(2)\times U(1)$ singlet. Hence, $SU(2)\times U(1)$ is not a good symmetry on the states of the physical Hilbert space, all of which are built on the asymmetric vacuum state. The quarks and leptons and the $W^\pm$ and $Z$ are not degenerate with the massless photon in our vacuum.
+
+This situation is called \textbf{spontaneous symmetry breaking}. The $SU(2)\times U(1)$ symmetry is said to be spontaneously broken down to the $U(1)$ of electromagnetism, because only the linear combination $Q = R_3+S$ treats the vacuum state of our world as a singlet. The resulting theory gives a very good description of the weak and electromagnetic interactions.
+
+\section{Physics of spontaneous symmetry breaking}
+
+It would be logical to explain, at this point, what new physics it is that produces spontaneous symmetry breaking. Alas, we still do not know what this new physics is. There is, however, a model of the process that is easy to explain and worth understanding. This is the hypothesis of the Higgs field. A \textbf{field} is a quantity defined at each point in space and time, like the electric and magnetic fields of electromagnetism. The electric and magnetic fields have several components that transform nontrivially under rotations and Lorentz transformations. But imagine that there exists a \textbf{scalar} field, which is invariant under rotations and Lorentz transformations. Such a field can have a non-zero value in the vacuum state without breaking rotation symmetry or Lorentz invariance. If the field transforms nontrivially under $SU(2)\times U(1)$, a non-zero vacuum value breaks the $SU(2)\times U(1)$ symmetry spontaneously.
+
+In the $SU(2)\times U(1)$ electroweak theory, a Higgs field transforming like a doublet of $SU(2)$ and with $S = 1/2$ does the trick. Such a field (call it $\phi$) transforms as
+\begin{equation}
+\left[R_a,\phi_r^\dagger\right] = \phi_s^\dagger\,[\sigma^a]_{sr}/2\,,\qquad\left[S,\phi_r^\dagger\right] = \phi_r^\dagger/2\,.
+\eqn{18.7}
+\end{equation}
+If such a field exists, its self interactions can be described by a potential, $V(\phi)$ which is just the energy stored in a constant $\phi$ field. $V(\phi)$ is actually only a function of $\phi^\dagger\phi$ because it is invariant under $SU(2)\times U(1)$. Now the lowest energy state corresponds to the minimum value of $V(\phi)$. But it may be that $\phi$ is not zero at the minimum of $V(\phi)$. A simple example of a potential with a non-zero value of $\phi$ at its minimum is
+\begin{equation}
+V(\phi) = \lambda\left(\phi^\dagger\phi-v^2\right)^2
+\eqn{18.8}
+\end{equation}
+% Source PDF 249
+\origpage{230}%
+for $\lambda>0$. This is minimized when $\phi^\dagger\phi = v^2$. Then, for example, we can take the vacuum value of $\phi$ to be
+\begin{equation}
+\phi_1 = 0\,,\qquad\qquad\phi_2 = v\,.
+\eqn{18.9}
+\end{equation}
+Notice that \er{18.7} implies that the combination $R_3+S$ acting on the vacuum value of $\phi$, \er{18.9}, gives zero, so that this particular subgroup of $SU(2)\times U(1)$, associated with electromagnetism, is not broken by the Higgs field. But any other linear combination of $SU(2)\times U(1)$ generators acting on the vacuum value of $\phi$ gives a non-zero result, which means that these generators are spontaneously broken --- they correspond to rotations from the physical vacuum to an unphysical vacuum state. The precise form of the unbroken combination depends on the particular choice, \er{18.9}, for the vacuum value of $\phi$. However, any other choice with $\phi^\dagger\phi = v^2$ gives the same physics because it is related to \er{18.9} by an $SU(2)\times U(1)$ transformation. Thus it does no harm to make the choice \er{18.9} which leads to a simple form for the unbroken $U(1)$ generator, $Q = R_3+S$.
+
+The Higgs field also allows the electron and quarks to get mass. The rule is that a Higgs field can produce a mass for a spin 1/2 particle if the tensor product of the representation of the right-handed particle and the representation of the corresponding antiparticle contains the representation of the Higgs field or its complex conjugate.\fn{In quantum field theory, this makes it possible to write an $SU(3)\times SU(2)\times U(1)$ invariant interaction terms involving the Higgs field and the particle creation and annihilation operators that becomes a mass term when the Higgs field is replaced by its vacuum value.} You can check that this is the case for the electron and quark fields.
+
+\section{Is the Higgs real?}
+
+There is overwhelming evidence that the $SU(3)\times SU(2)\times U(1)$ model of the strong and electroweak interactions, with the $SU(2)\times U(1)$ symmetry spontaneously broken down to the $U(1)$ of electromagnetism, is an excellent description of the interactions of elementary particles down to distances of the order of $10^{-16}$cm. It is important to point out, however, that we do not yet know whether the Higgs field actually exists. It is quite possible that it is simply a mathematical metaphor for some other dynamics \textbf{with the same symmetry properties}. As of this writing, we do not know whether the Higgs is physics or mathematics. But we do know that if the Higgs is not real, there is some other new physics that does the symmetry breaking. One of the most important goals for particle physicists today is to either see the Higgs field directly, or to find the physics that replaces it.
+
+% Source PDF 250
+\section{Unification and \texorpdfstring{$SU(5)$}{SU(5)}}
+\origpage{231}%
+
+The $SU(2)\times U(1)$ symmetry of \er{18.4} is a partial unification of the weak and electromagnetic interactions. It leaves many striking features of the physics of our world unexplained. One of these is the quantization of electric charge. The hydrogen atom is known to be electrically neutral to extraordinary accuracy. This implies that there is a relation between the charges of the quarks and that charge of the electron. However, \er{18.5}, while it can describe the charges we see, does not explain them. The problem is the $S$ generator. The values of $R_3$ are quantized because of the non-Abelian nature of the $SU(2)$ algebra. However, the values of $S$ are completely arbitrary. They are chosen to describe the quantized charges we see, but if we could embed both $R_3$ and $S$ into a simple group, then the values of $S$, like those of $R_3$, would be constrained by the structure of the algebra.
+
+This idea was a major motivating factor in the search for unified theories in the early 70s. At first, we searched for a simple group that unified only the $SU(2)\times U(1)$ electroweak theory. This search proved fruitless. It was only when color $SU(3)$ was included as well that interesting unifications could be obtained.
+
+Thus we ask, is it possible to include the color $SU(3)$ of the strong interactions and further unify $SU(3)$ and $SU(2)\times U(1)$ into a larger algebra, $G$, which is spontaneously broken down to $SU(3)\times SU(2)\times U(1)$?
+
+We will say that a set of creation operators, $a_{xr}^\dagger$, transforms according to the representation $(D,d)_s$ of $SU(3)\times SU(2)\times U(1)$ if it satisfies
+\begin{equation}
+\begin{aligned}
+\left[T_a,a_{xr}^\dagger\right]&= a_{yr}^\dagger\,[T_a^D]_{yx}\,,\\
+\left[R_a,a_{xr}^\dagger\right]&= a_{xt}^\dagger\,[R_a^d]_{tr}\,,\\
+\left[S,a_{xr}^\dagger\right]&= s\,a_{xr}^\dagger\,.
+\end{aligned}
+\eqn{18.10}
+\end{equation}
+Thus $x$ is a color $SU(3)$ index, associated with the $SU(3)$ representation $D$. The $r$ is an $SU(2)$ index, associated with the $SU(2)$ representation $d$. The $s$ is the $S$ quantum number. \er{18.10} and \er{18.5} imply that $s$ must be simply the average electromagnetic charge of the representation, because for each representation,
+\begin{equation}
+\Tr Q = \Tr R_3+\Tr S = \Tr S
+\eqn{18.11}
+\end{equation}
+(the trace of $R_3$ always vanishes because of theorem \tr{8.9}, or equivalently, because $SU(2)$ representations are symmetrical about $R_3 = 0$).
+
+We know the color $SU(3)$ transformation properties of all the particles, so we can read off the representations of the creation operators for the right-%
+% Source PDF 251
+\origpage{232}%
+handed particles from \er{18.4}:
+\begin{equation}
+\begin{gathered}
+u^\dagger:\ (3,1)_{2/3}\,,\qquad\qquad d^\dagger:\ (3,1)_{-1/3}\,,\qquad\qquad e^\dagger:\ (1,1)_{-1}\,,\\
+\overline\psi^\dagger:\ (\overline3,2)_{-1/6}\,,\qquad\qquad\overline\ell^\dagger:\ (1,2)_{1/2}\,.
+\end{gathered}
+\eqn{18.12}
+\end{equation}
+where we have indicated the $SU(2)$ representations by their dimensions. The full $SU(3)\times SU(2)\times U(1)$ representation of the creation operators for the right-handed particles is thus,
+\begin{equation}
+(3,1)_{2/3}\oplus(3,1)_{-1/3}\oplus(1,1)_{-1}\oplus(\overline3,2)_{-1/6}\oplus(1,2)_{1/2}\,.
+\eqn{18.13}
+\end{equation}
+The creation operators for the left-handed fields transform like the complex conjugate of the representation \er{18.13}:
+\begin{equation}
+(\overline3,1)_{-2/3}\oplus(\overline3,1)_{1/3}\oplus(1,1)_1\oplus(3,2)_{1/6}\oplus(1,2)_{-1/2}\,.
+\eqn{18.14}
+\end{equation}
+where we have used the fact that the $SU(2)$ representation is real, $\overline2 = 2$. Notice that \er{18.13} and \er{18.14} are not the same, and thus the representation is complex because of the parity violating habits of the electroweak $SU(2)\times U(1)$.
+
+\er{18.13} is the starting point in the search for unifying algebras. We want to find an algebra $G$ which contains $SU(3)\times SU(2)\times U(1)$ as a subgroup, and which has a representation transforming like \er{18.13} under this subgroup. The rank of $G$ must be at least four if it is to contain the four commuting generators, $T_3$, $T_8$, $R_3$ and $S$. The simplest possibility is to try the rank four algebra, $SU(5)$. We will see later that the other simple rank 4 algebras could not possibly work because they do not have complex representations, and so there is no way they could describe the complex representation, \er{18.13}.
+
+$SU(5)$ has a five dimensional representation of course. It actually has two, because the 5 is complex, and thus the 5 and $\overline5$ (or [1] and [4]) are not equivalent. Can we find an $SU(2)\times U(1)$ subgroup of $SU(5)$ such that the 5 transforms like some five dimensional subset of the creation operators? The only possible such subset is
+\begin{equation}
+(3,1)_{-1/3}\oplus(1,2)_{1/2}\,.
+\eqn{18.15}
+\end{equation}
+The five dimensional subset,
+\begin{equation}
+(3,1)_{2/3}\oplus(1,2)_{1/2}\,,
+\eqn{18.16}
+\end{equation}
+cannot work because the generator $S$ is not traceless on it. Thus by theorem \tr{8.9}, $S$ could not possibly be an $SU(5)$ generator for this choice.
+
+% Source PDF 252
+\origpage{233}%
+It is straightforward to embed $SU(3)\times SU(2)\times U(1)$ in $SU(5)$ to obtain \er{18.15}. Take the $SU(3)$ generators to be traceless matrices acting on only the first three indices in the 5,
+\begin{equation}
+\begin{pmatrix}T_a&0\\0&0\end{pmatrix}\,,
+\eqn{18.17}
+\end{equation}
+and the $SU(2)$ generators to be the traceless matrices acting on the last two,
+\begin{equation}
+\begin{pmatrix}0&0\\0&R_a\end{pmatrix}
+\eqn{18.18}
+\end{equation}
+Then $S$ is the generator that commutes with both \er{18.17} and \er{18.18},
+\begin{equation}
+\begin{pmatrix}-I/3&0\\0&I/2\end{pmatrix}
+\eqn{18.19}
+\end{equation}
+Thus we can put the $d^\dagger$ and $\overline\ell^\dagger$ creation operators into an $SU(5)$ 5 , $\lambda_j^\dagger$, as follows:
+\begin{equation}
+\begin{aligned}
+\lambda_x^\dagger&= {d_x}^\dagger\,,\text{ for }x = 1\text{ to }3\,;\\
+\lambda_4^\dagger&= \overline\ell_1^\dagger = \overline e^\dagger\,,\\
+\lambda_5^\dagger&= \overline\ell_2^\dagger = \overline\nu^{,\dagger}\,,
+\end{aligned}
+\eqn{18.20}
+\end{equation}
+
+What about the rest of \er{18.13}. What remains is $u^\dagger$, $e^\dagger$, and $\overline\psi^\dagger$ which transforms as
+\begin{equation}
+(3,1)_{2/3}\oplus(1,1)_{-1}\oplus(\overline3,2)_{-1/6}\,.
+\eqn{18.21}
+\end{equation}
+This representation is 10 dimensional. $SU(5)$ has a 10 and a $\overline{10}$, the [2] and [3] representations. The 10 is an antisymmetric tensor product of two 5's, so we can determine how it transforms under the $SU(3)\times SU(2)\times U(1)$ subgroup by taking the antisymmetric product of \er{18.15} with itself (you can easily check that this is equivalent to using the general rule described in chapter 13). The $SU(3)$ and $SU(2)$ representations compose in the standard way. The $S$ quantum number simply add. Thus,
+\begin{equation}
+\begin{gathered}
+\left[(3,1)_{-1/3}\oplus(1,2)_{1/2}\right]\otimes\left[(3,1)_{-1/3}\oplus(1,2)_{1/2}\right]_{AS}\\
+= \left[(\overline3,1)_{-2/3}\oplus(1,1)_1\oplus(3,2)_{1/6}\right]\,.
+\end{gathered}
+\eqn{18.22}
+\end{equation}
+This is just the complex conjugate of the representation \er{18.21}. Thus what we actually want is the $\overline{10}$ representation, and then we can write the remaining
+% Source PDF 253
+\origpage{234}%
+right-handed fermion creation operators in an $SU(5)$ representation antisymmetric in two upper indices, $\xi^{jk\,\dagger} = -\xi^{kj\,\dagger}$, with\ednote{With the $SU(2)$ doublet convention of (18.3) and (18.4) and the generators (18.17)--(18.19), the upper indices 4 and 5 transform like $\overline\psi_2$ and $-\overline\psi_1$, so the third line of (18.23) should read $\xi^{a5\,\dagger} = -\overline\psi_1^{\,a\,\dagger} = -\overline d^{\,a\,\dagger}$ (or the sign of the second line should be changed instead). Neither the charges nor the $SU(3)\times SU(2)\times U(1)$ content of the $\overline{10}$ depend on this relative sign. (The comma in the exponent of $\overline\nu^\dagger$ in (18.20) is a stray one in the book.)}
+\begin{equation}
+\begin{aligned}
+\xi^{ab\,\dagger}&= \epsilon^{abc}\,u_c^\dagger\ \text{ for }a,b,c = 1\text{ to }3\,,\\
+\xi^{a4\,\dagger}&= \overline\psi_2^{\,a\,\dagger} = \overline u^{\,a\,\dagger}\ \text{ for }a = 1\text{ to }3\,,\\
+\xi^{a5\,\dagger}&= \overline\psi_1^{\,a\,\dagger} = \overline d^{\,a\,\dagger}\ \text{ for }a = 1\text{ to }3\,,\\
+\xi^{45\,\dagger}&= e^\dagger\,.
+\end{aligned}
+\eqn{18.23}
+\end{equation}
+
+This is the standard $SU(5)$ model, with the creation operators for the right- handed particles transforming like $5\oplus\overline{10}$, or equivalently, with the creation operators for the left-handed particles transforming like $\overline5\oplus10$. The most interesting thing about it is the way that everything fits.
+
+\section{Breaking \texorpdfstring{$SU(5)$}{SU(5)}}
+
+There are two issues that must be addressed in discussing the spontaneous breaking of $SU(5)$ symmetry.
+\begin{enumerate}
+\item How is the symmetry broken down from $SU(5)$ to $SU(3)\times SU(2)\times U(1)$?
+\item How do the quarks and leptons get mass?
+\end{enumerate}
+Let us answer these in the Higgs field language.
+
+There is a very simple solution to the problem of breaking $SU(5)$ down to $SU(3)\times SU(2)\times U(1)$, which in fact is very much analogous to Gell-Mann's solution to the problem of breaking $SU(3)$ down to the $SU(2)\times U(1)$ of isospin and hypercharge. The $S$ generator in the adjoint representation has all the desired properties for the vacuum value of a Higgs field. Just as the hypercharge generator in the adjoint representation of $SU(3)$ commutes with isospin and hypercharge, so the $U(1)$ generator, $S$, in the adjoint of $SU(5)$ commutes with $SU(3)\times SU(2)\times U(1)$. Thus the 24 representation with a vacuum value in the $S$ direction\fn{Unlike the situation in the Higgs doublet breaking $SU(2)\times U(1)$, there are physically inequivalent directions in the adjoint of $SU(5)$. One can show that the $S$ direction is a possible vacuum value.} is a good choice for the Higgs field that breaks $SU(5)$ down to $SU(3)\times SU(2)\times U(1)$.
+
+Two conditions must be satisfied in order for a Higgs field to give mass directly to the fermions in an $SU(5)$ theory.\fn{More complicated, indirect mechanisms involving quantum mechanical ``loop'' effects are also possible, but we will not discuss these.} The Higgs representation (or its
+% Source PDF 254
+\origpage{235}%
+complex conjugate) must appear in the tensor product of the $SU(5)$ representations in which the fermion and its antifermion appear. And the Higgs representation must have a component that transforms under $SU(3)\times SU(2)\times U(1)$ like the Higgs field of the $SU(3)\times SU(2)\times U(1)$ model or its complex conjugate.
+
+The right-handed positron ($\overline e$) and $d$ quark fields are in the 5, while their antiparticles, the electron and $\overline d$ fields are in the $\overline{10}$. In $SU(5)$, $5\otimes\overline{10}$ is $[1]\otimes[3] = [4]\oplus[3,1]$, or $\overline5\oplus\overline{45}$ (see problem 13.B).
+
+From \er{18.15}, you can check that the 5 contains a component that transforms like the $SU(3)\times SU(2)\times U(1)$ Higgs field --- the $(1,2)_{1/2}$. You can check (see problem 18.E) that the 45 has the desired component as well.
+
+Thus the electron and $d$ quark masses can come from either of the two Higgs representations, 5 or 45.
+
+The right-handed $u$ and $\overline u$ are both in the $\overline{10}$, and
+\begin{equation}
+[3]\otimes[3] = [1]+[4,2]+[3,3] = 5+45+50
+\eqn{18.24}
+\end{equation}
+We already know that both the 5 and 45 of $SU(5)$ Higgs fields have the appropriate component to act as the $SU(3)\times SU(2)\times U(1)$ Higgs field, thus they can give mass to the $u$ quark. The 50, however, does not have any component transforming like $(1,2)_{\pm1/2}$ under $SU(3)\times SU(2)\times U(1)$ (see problem 18.E). Thus this representation is not useful for giving mass to the $u$ quark.
+
+\section{Proton decay}
+
+Another fascinating thing about the $SU(5)$ theory is that quarks, antiquarks and the electron all appear in the same irreducible representation. Because of this, some of the $SU(5)$ interactions do not conserve baryon number. Thus $SU(5)$ unification leads to proton decay. The proton is known to be extremely long-lived. But if the vacuum value of the 24 Higgs field is extremely large, then the interactions that cause proton decay are short range and the probability of two quarks inside the proton interacting to cause the proton to decay is very small. It turns out that we know approximately what the vacuum value of the 24 must be in order to explain the observed differences between the color $SU(3)$, electroweak $SU(2)$ and $U(1)$ forces.\fn{This is not something that can be understood using group theory alone. It involves the dynamics.} Thus the rate of proton decay can actually be predicted in a given $SU(5)$ model. Since $SU(5)$ was first found theoretically, experimenters have looked for proton decay with
+% Source PDF 255
+\origpage{236}%
+more and more sensitive experiments, so far without success. In fact, the simplest version of the $SU(5)$ unified theory is fairly convincingly ruled out by these experiments. But slightly elaborated versions of the $SU(5)$ theory, particularly supersymmetric versions, are still extremely promising.
+
+\problems
+
+\problem{18.A} Check explicitly that mass terms for the electron and the $u$ and $d$ quarks are allowed in the $SU(2)\times U(1)$ model in which the symmetry is broken by the Higgs field of \er{18.7}. \textbf{Hint:}\enspace see the discussion on page \hyperlink{original.230}{230}.
+
+\problem{18.B} Find the symmetric tensor product of \er{18.15} with itself.
+
+\problem{18.C} Do the same for \er{18.21}.
+
+\problem{18.D} Consider the operator
+\[
+O = \overline e^\dagger\,\epsilon^{abc}\,u_au_bd_c
+\]
+where $u$ and $d$ are quark annihilation operators. Show that if the operator $O$ appears in the Hamiltonian, it has the right charge and color properties to allow a proton to decay into a $\pi^0$ and a positron.
+
+\problem{18.E} How do the 45 ([4,2]) and 50 ([3,3]) of $SU(5)$ transform under the $SU(3)\times SU(2)\times U(1)$ subgroup? Hint: it may be easier to answer the question for the complex conjugate representations and then complex conjugate.

@@ -1,0 +1,5 @@
+% Dynkin diagram of SU(4).
+\begin{tikzpicture}[x=1.1pt,y=1.1pt,dy/.append style={minimum size=15.4pt}]
+  \foreach \i in {1,2,3} {\node[dy] (a\i) at (28*\i,0) {}; \node at (28*\i,-22) {$\alpha^\i$};}
+  \dlink{a1}{a2}{1} \dlink{a2}{a3}{1}
+\end{tikzpicture}

@@ -1,0 +1,266 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 20 (book pages 244--254, source PDF 263--273)
+% Source PDF 263
+\chapter{The Classification Theorem}
+\origpage{244}%
+
+We will now classify all of the simple Lie algebras following the argument of Dynkin. We will do this with simple analytical geometrical arguments based on the master formula, \er{6.36}. It may be that mathematicians can visualize the meaning of the arguments in multidimensional space. I can't do that. But the analytical arguments are simple enough.
+
+\section{\texorpdfstring{$\Pi$-systems}{Pi-systems}}
+
+We know that the simple roots of any simple Lie algebra have the following properties:
+\begin{enumerate}[label=\textbf{\Alph*.},wide,labelindent=0pt,itemsep=1.2ex]
+\item They are linearly independent vectors.
+\item If $\alpha$ and $\beta$ are distinct simple roots, $2\alpha\cdot\beta/\alpha^2$ is a non-positive integer.
+\end{enumerate}
+To ensure that a system of roots satisfying \textbf{A} and \textbf{B} yields a simple Lie algebra, we need one additional condition:
+\begin{enumerate}[resume*]
+\item The simple root system is \textbf{indecomposable}.
+\end{enumerate}
+A system of roots is \textbf{decomposable} if it can be split into two mutually orthogonal subsystems. A system is \textbf{indecomposable} if it is not decomposable.
+
+It is easy to see that for decomposable simple-root systems, the simple roots in the two orthogonal subsystems commute ($p$ and $q$ are zero for all pairs), and the entire system of roots splits into two commuting subsets. Each subsystem, along with the Cartan generators associated with the subspace it spans, forms an invariant subalgebra. The group associated with a decomposable root system is not simple. However, it is \textbf{semi-simple}, which means
+% Source PDF 264
+\origpage{245}%
+that is has no Abelian invariant subalgebra. Because the subalgebras commute, the groups they generate also commute. A group of this kind that is built out of two commuting subgroups, $G_1$ and $G_2$, is called a \textbf{direct product} of the two subgroups, $G=G_1\times G_2$. An elementary example is the algebra you studied in problem 8.B, in which the Dynkin diagram consisted of two disconnected circles, associated with the group $SU(2)\times SU(2)$. All the semisimple Lie groups are direct products of simple Lie groups.
+
+Dynkin calls a system of vectors satisfying \textbf{A}, \textbf{B} and \textbf{C} a $\Pi$-system. All we need do to classify the simple Lie algebras is to classify the possible $\Pi$-systems. This is just geometry. We know that the system of vectors can be constructed (up to a conventional normalization) from the Dynkin diagram, and we will use the term $\Pi$-system to refer interchangeably to the system of vectors or the Dynkin diagram that represents it. In terms of Dynkin diagrams, \textbf{B} is just automatic, because the diagram just determines the integers; \textbf{C} is the condition that the diagram cannot be taken apart into two diagrams without cutting any lines; and \textbf{A} is equivalent to the condition that all the simple roots are positive, from which we showed that linear independence followed if \textbf{B} is satisfied.
+
+Let us now do some geometry.
+
+\textbf{lemma 1.} The only $\Pi$-systems of three vectors are
+\begin{equation}
+\diagram{fig20-1}
+\eqn{20.1}
+\end{equation}
+This follows from the simple fact that the sum of the angles between any three linearly independent vectors is less than $360^\circ$. The only possible angles in a $\Pi$-system are $90^\circ$, $120^\circ$, $135^\circ$ and $150^\circ$ and only one $90^\circ$ degree angle is allowed by indecomposability, so these are the only possibilities. We will later see that there are three important systems that satisfy \textbf{B} and \textbf{C}, but not \textbf{A}:
+\begin{equation}
+\diagram{fig20-2}
+\eqn{20.2}
+\end{equation}
+
+These do not satisfy \textbf{A} because the sum of the angles is $360^\circ$ so the three vectors are coplanar and thus not linearly independent.
+
+In fact, \textbf{lemma 1} is an incredibly strong constraint, because if we take from any Dynkin diagram a connected subset of circles, the result is another Dynkin diagram. This is true because the lengths and angles are unchanged and (because of \textbf{B}) the subset of vectors must also be linearly independent.
+% Source PDF 265
+\origpage{246}%
+Thus any indecomposable subsystem of a $\Pi$-system is also a $\Pi$-system. Thus any three connected vectors in any $\Pi$-system must be in one of the two forms in \er{20.1}.
+
+A very simple corollary of this is that no triple line can appear in a $\Pi$-system of three or more vectors. Thus the only $\Pi$-system containing a triple line is
+\begin{equation}
+\diagram{fig20-3}
+\eqn{20.3}
+\end{equation}
+corresponding to the algebra $G_2$.
+
+\textbf{lemma 2.} If a $\Pi$-system contains two vectors connected by a single line, the diagram obtained by shrinking the line away and merging the two vectors into a single circle is another $\Pi$-system.
+
+Let $\alpha$ and $\beta$ be the two vectors and $\Gamma$ the set of all the other vectors in the $\Pi$-system. Because of \textbf{lemma 1}, we know that $\Gamma$ contains no vector connected to both $\alpha$ and $\beta$. Thus if a vector $\gamma$ is connected to $\alpha$, then $\gamma\cdot\beta=0$, and if $\gamma$ is connected to $\beta$, then $\gamma\cdot\alpha=0$. We also know that $\alpha+\beta$ has the same length as $\alpha$ and $\beta$. Therefore
+\begin{equation}
+\begin{aligned}
+&\text{if $\gamma\in\Gamma$ is a vector connected to $\alpha$,}\\
+&\;\text{then }\gamma\cdot(\alpha+\beta) = \gamma\cdot\alpha\\
+&\text{if $\gamma'\in\Gamma$ is a vector connected to $\beta$,}\\
+&\;\text{then }\gamma'\cdot(\alpha+\beta) = \gamma'\cdot\beta
+\end{aligned}
+\eqn{20.4}
+\end{equation}
+So the set $\alpha+\beta$ and $\Gamma$ is the shrunken $\Pi$-system.
+
+\textbf{Lemma 2} has two important corollaries. \textbf{a.}~No $\Pi$-system has more than one double line; and \textbf{b.}~no $\Pi$-system contains a closed loop. Either configuration could be shrunk into conflict with \textbf{lemma 1.}
+
+\textbf{lemma 3.} If the configuration
+\begin{equation}
+\diagram{fig20-5}
+\eqn{20.5}
+\end{equation}
+is a $\Pi$-system for some subdiagram, $A$, then
+\begin{equation}
+\diagram{fig20-6}
+\eqn{20.6}
+\end{equation}
+is also a $\Pi$-system.
+
+% Source PDF 266
+\origpage{247}%
+To see this, label the vectors as follows:
+\begin{equation}
+\diagram{fig20-7}
+\eqn{20.7}
+\end{equation}
+We know that $\alpha\cdot\beta=0$ and
+\begin{equation}
+\begin{aligned}
+&\frac{2\alpha\cdot\gamma}{\alpha^2} = \frac{2\alpha\cdot\gamma}{\gamma^2}\\
+&{=}\ \frac{2\beta\cdot\gamma}{\beta^2} = \frac{2\beta\cdot\gamma}{\gamma^2} = -1
+\end{aligned}
+\eqn{20.8}
+\end{equation}
+from which it follows that
+\begin{equation}
+\begin{aligned}
+&\frac{2\gamma\cdot(\alpha+\beta)}{\gamma^2} = -2\\
+&\frac{2\gamma\cdot(\alpha+\beta)}{(\alpha+\beta)^2} = -1
+\end{aligned}
+\eqn{20.9}
+\end{equation}
+Thus the following is the Dynkin diagram for the shrunken $\Pi$-system:
+\begin{equation}
+\diagram{fig20-10}
+\eqn{20.10}
+\end{equation}
+
+A corollary is that the only branches in a $\Pi$-system have the form of three single lines coming from a central circle, like
+\begin{equation}
+\diagram{fig20-11}
+\eqn{20.11}
+\end{equation}
+because anything with more branches, such as
+\begin{equation}
+\diagram{fig20-12}
+\eqn{20.12}
+\end{equation}
+or a double line such as
+\begin{equation}
+\diagram{fig20-13}
+\eqn{20.13}
+\end{equation}
+% Source PDF 267
+\origpage{248}%
+can be shrunk to
+\begin{equation}
+\diagram{fig20-14}
+\eqn{20.14}
+\end{equation}
+which is not a $\Pi$-system because of \textbf{lemma 1.}
+
+Similarly, no $\Pi$-system contains two branches.
+
+This is as far as we can go with general theorems. We must now consider some peculiar special cases, associated, as we will see, with what are called the exceptional groups (meaning that they don't fall into any of the infinite families discussed in the previous chapter).
+
+\textbf{lemma 4.} No $\Pi$-system contains any of the following diagrams:
+\begin{gather}
+\diagram{fig20-a} \tag{$a$}\\
+\diagram{fig20-b} \tag{$b$}\\
+\diagram{fig20-c} \tag{$c$}\\
+\diagram{fig20-d} \tag{$d$}
+\end{gather}
+
+All of these fail the test of linear independence, because we can find a set of numbers $\mu_j$ such that, if the vectors in the diagram are $\alpha^j$, the sum
+\begin{equation}
+\Biggl(\sum_j\mu_j\,\alpha^j\Biggr)^{\!2} = 0
+\eqn{20.15}
+\end{equation}
+
+The appropriate values of $\mu_j$ are indicated inside the corresponding circles below:
+\begin{gather}
+\diagram{fig20-na} \tag{$a$}\\
+% Source PDF 268
+\origpage{249}%
+\diagram{fig20-nb} \tag{$b$}\\
+\diagram{fig20-nc} \tag{$c$}
+\end{gather}
+
+In $(d)$, the vectors do not all have the same length. The two on the right may be either longer or shorter than the others by a factor of $\sqrt2$. If they are longer, use
+\begin{equation}
+\diagram{fig20-nd1} \tag{$d$}
+\end{equation}
+
+If they are shorter, use
+\begin{equation}
+\diagram{fig20-nd2} \tag{$d$}
+\end{equation}
+
+We will see later that all these diagrams \emph{can} be constructed with linearly dependent vectors.
+
+We now have enough information to complete the classification theorem. All $\Pi$ systems must belong to one of 4 infinite families, or be one of 5 exceptional diagrams. All these are shown below, with shorter vectors indicated by filled circles.
+% Source PDF 269
+\origpage{250}%
+\begin{equation}
+\diagram{fig20-16}
+\eqn{20.16}
+\end{equation}
+
+Nothing else is allowed. Everything else runs afoul of one of the geometrical constraints we have derived. There are no other infinite families. Adding more circles beyond the double line in $B_n$ or $C_n$ runs into $(d)$, except for $F_4$. Continuing beyond the branch in $D_n$ runs into $(a)$, $(b)$ or $(c)$, except for the $E_j$ exceptionals. And we already knew that $G_2$ is the unique diagram with a triple line.
+
+Note some equivalences between the algebras. $A_1$, $B_1$ and $C_1$ all consist of a single circle, and thus all describe the algebra of $SU(2)$. In addition, $B_2=C_2$. The $D_n$ family is a bit odd. As you go down in $n$ you keep removing circles from the left. $D_4$ looks like
+\begin{equation}
+\diagram{fig20-17}
+\eqn{20.17}
+\end{equation}
+and $D_3$ degenerates into
+\begin{equation}
+\diagram{fig20-18}
+\eqn{20.18}
+\end{equation}
+% Source PDF 270
+\origpage{251}%
+and thus $D_3=A_3$. Note, further, that if we remove one more circle from $D_3$ to get $D_2$, it falls apart into two disconnected circles (the middle one must be removed to stay in the $D_n$ family). Thus $D_2$ is not simple. This is the statement (an important one) that the algebra of $SO(4)$ is the same as the algebra of $SU(2)\times SU(2)$ (problem 8.B).
+
+That is the complete list of such coincidences. All the others are distinct algebras.
+
+\section{Regular subalgebras}
+
+A \textbf{regular subalgebra}, $R$, of a simple Lie algebra, $A$, is a subalgebra such that the roots of $R$ are a subset of the roots of $A$ and the generators of the Cartan subalgebra are linear combinations of the Cartan generators of $A$. A regular subalgebra is called \textbf{maximal} if the rank of $R$ is the same as the rank of $A$ (in which case the Cartan subalgebras are identical).
+
+If we leave a circle out of a Dynkin diagram, the result is a diagram or two disconnected diagrams. These are associated with a regular subalgebra of the original algebra, associated with a subset of the original simple roots. Thus for example, the $SU(n)\times SU(m)$ subgroup of $SU(n+m)$ is obtained in this way. We can repeat the procedure and find other regular subgroups. However, these subalgebras have lower rank than the starting group. The Cartan generators that have been left out generate $U(1)$ factors of the subalgebra. There are also non-maximal but regular subalgebras which cannot be obtained by leaving out a circle, but instead are obtained by the merging procedure that we used to establish the classification theorem.
+
+To find the semisimple maximal regular subalgebras, we can use the following trick. Add to the system of simple roots, $\alpha^j$ for $j=1$ to $n$, the lowest root, $\alpha^0$. Because $\alpha^0$ is the lowest root, $\alpha^0-\alpha^j$ is not a root, and therefore, by the usual argument,
+\begin{equation}
+\frac{2\alpha^0\cdot\alpha^j}{{\alpha^0}^2} \quad\text{and}\quad \frac{2\alpha^0\cdot\alpha^j}{{\alpha^j}^2}
+\eqn{20.19}
+\end{equation}
+are non-positive integers. Therefore, this system of vectors satisfies the conditions for a $\Pi$-system except that there is one linear relation among the vectors. This is called an extended $\Pi$-system or an extended Dynkin diagram.
+
+If we remove any vector from an extended $\Pi$-system, the remaining vectors are linearly independent. They still satisfy the master formula. They are therefore the simple roots of a regular, maximal subalgebra of the original algebra. However, the system may not be indecomposable, so the subalgebra may be semi-simple.
+
+% Source PDF 271
+\origpage{252}%
+There is a unique extended $\Pi$-system for each $\Pi$-system, because given a Dynkin diagram, we can find the lowest root explicitly. In fact, we have already discussed all of the extended $\Pi$-systems in the discussion of the classification theorem, because they are just the systems that failed the test of linear independence, but were otherwise OK. Here they are:
+\begin{equation}
+\diagram{fig20-20}
+\eqn{20.20}
+\end{equation}
+
+There are some exceptions for small $n$. $A_1=B_1=C_1=SU(2)$ and $D_2=SU(2)\times SU(2)$ cannot be extended without changing notation because the highest and lowest roots of $SU(2)$ are negatives on one another, and we have not included a notation for $180^\circ$ in our definition of Dynkin diagrams. It should probably be
+\begin{equation}
+\diagram{fig20-21}
+\eqn{20.21}
+\end{equation}
+
+The other exceptions are $B_2$ and $D_3$, for which the indicated extensions do not exist because there are not enough open circles to allow for branching. The corresponding extended $\Pi$-systems are actually $C'_2$, and $A'_3$.
+
+Let's work out some other examples.
+
+The first thing to notice is that $A_n$ doesn't have any semi-simple regular maximal subalgebras. Removing any circle from $A'_n$ just takes you back to $A_n$ again.
+
+For the $B_n$s, removing an open circle from the left end of $B'_n$ gives you back $B_n$ again. But removing the filled circle from the right end of $B'_n$ gives
+% Source PDF 272
+\origpage{253}%
+$D_n$. This corresponds to the fact that $SO(2n+1)$ has an $SO(2n)$ subgroup. If instead we remove a circle from the middle of $B'_n$ (for large enough $n$ that the middle exists), the diagram falls apart into a $B_k$ and a $D_{n-k}$, corresponding to the $SO(2k)\times SO(2n-2k+1)$\ednote{This is $D_k\times B_{n-k}$. The product $B_k\times D_{n-k}$ of the preceding words is $SO(2k+1)\times SO(2n-2k)$; the two forms differ by the exchange of $k$ and $n-k$.} subgroup. Each of these can be further broken down, as well. In general, to enumerate all the semisimple regular maximal subalgebras, you must continue breaking things up into subgroups until you get to subalgebras that cannot be further broken down.
+
+For the $C_n$, removing an open circle from either end just gives you back $C_n$. Removing a filled circle from the middle breaks up $C_n$ into $C_k$ and $C_{n-k}$. Finally, removing the first of last filled circle gives $A_1\times C_{n-1}$. This is really the same thing again, because $A_1=SU(2)$ is the same algebra as $C_1=Sp(2)$, so this is just a degenerate special case of the same analysis.
+
+For $D_n$, removing a circle from either end gives back $D_n$, so all we can do is to remove a circle from the middle to get $D_k\times D_{n-k}$, corresponding to $SO(2k)\times SO(2n-2k)$.
+
+$G_2$ is small enough that it is easy to enumerate all the possibilities. Removing the open circle from the right of $G'_2$ gives back $G_2$. Removing the filled circle from the left gives $A_2=SU(3)$. Removing the middle circle gives $SU(2)\times SU(2)$.
+
+$F_4$ has a $B_4$ subgroup, obtained by removing the filled circle from the left. It has an $A_1\times A_3$ subgroup obtained by removing the second filled circle. It has an $A_2\times A_2$ subgroup obtained by removing the left-most open circle. And it have a $C_3\times A_1$ subgroup obtained by removing the penultimate open circle.
+
+I'll stop here to leave some questions to ask on problem sets and exams.
+
+\section{Other Subalgebras}
+
+The general subject of the subalgebras of an algebra is quite complicated. But the principle is a simple one. For each algebra, there is a simplest representation, out of which all the other representations can be built. If you know how this representation transforms under a subalgebra, you can determine how any representation transforms. Conversely, each possible transformation of the simplest representation is associated with a different subalgebra.
+
+We will come back to this notion several times in the following chapters.
+
+% Source PDF 273
+\origpage{254}%
+\problems
+
+\problem{20.A} Prove that decomposable $\Pi$-systems yield decomposable root systems.
+
+\problem{20.B} Find the regular maximal subalgebras of $E_6$.
+
+\problem{20.C} Find the regular maximal subalgebras of $SO(12)$. To find them all, you will have to apply the extended Dynkin diagram algorithm several times, because some of the regular maximal subalgebras themselves have nontrivial regular maximal subalgebras.

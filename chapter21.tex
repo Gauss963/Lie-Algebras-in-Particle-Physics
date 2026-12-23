@@ -1,0 +1,423 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 21 (book pages 255--264, source PDF 274--283)
+% Source PDF 274
+\chapter{\texorpdfstring{$SO(2n+1)$}{SO(2n+1)} and Spinors}
+\origpage{255}%
+
+The $SO(N)$ algebras have a fascinating property which is worth exploring --- spinor representations.
+
+\section{Fundamental weights of \texorpdfstring{$SO(2n+1)$}{SO(2n+1)}}
+
+Label the generators of $SO(2n+1)$ as
+\begin{equation}
+M_{ab} = -M_{ba}\enspace\text{for $a,b=1$ to $2n+1$}
+\eqn{21.1}
+\end{equation}
+In the $2n+1$ dimensional defining representation
+\begin{equation}
+[M_{ab}]_{xy} = -i\,\Bigl(\delta_{ax}\,\delta_{by}-\delta_{bx}\,\delta_{ay}\Bigr)
+\eqn{21.2}
+\end{equation}
+It is easy to find the commutation relations
+\begin{equation}
+\begin{aligned}
+&[M_{ab},M_{cd}]\\
+&= -i\,\Bigl(\delta_{bc}\,M_{ad}-\delta_{ac}\,M_{bd}-\delta_{bd}\,M_{ac}+\delta_{ad}\,M_{bc}\Bigr)
+\end{aligned}
+\eqn{21.3}
+\end{equation}
+This is the standard form for rotation generators in a real vector space. The commuting generators in the Cartan sub-algebra we took to be
+\begin{equation}
+H_j = M_{2j-1,2j}\enspace\text{for $j=1$ to $n$}
+\eqn{21.4}
+\end{equation}
+We can take the roots to be
+\begin{equation}
+\begin{aligned}
+&E_{\eta e^j} = \frac1{\sqrt2}(M_{2j-1,2n+1}+i\,\eta\,M_{2j,2n+1})\\
+&E_{\eta e^j+\eta'e^k} = \tfrac12(M_{2j-1,2k-1}+i\,\eta\,M_{2j,2k-1}\\
+&{+}i\,\eta'\,M_{2j-1,2k}-\eta\,\eta'\,M_{2j,2k})
+\end{aligned}
+\eqn{21.5}
+\end{equation}
+% Source PDF 275
+\origpage{256}%
+where $\eta$, $\eta'=\pm1$. These satisfy
+\begin{equation}
+\Bigl[H_j,E_{\eta e^k}\Bigr] = \eta\,[e^k]_j\,E_{\eta e^k} = \eta\,\delta_{jk}\,E_{\eta e^k}
+\eqn{21.6}
+\end{equation}
+so that the simple roots are
+\begin{equation}
+\begin{aligned}
+&\alpha^j = e^j-e^{j+1}\enspace\text{for $j=1$ to $n-1$}\\
+&\alpha^n = e^n
+\end{aligned}
+\eqn{21.7}
+\end{equation}
+corresponding to the diagram
+\begin{equation}
+\diagram{fig21-8}
+\eqn{21.8}
+\end{equation}
+
+The fundamental weights are
+\begin{equation}
+\begin{aligned}
+&\mu^j = \sum_{k=1}^j\,e^k\enspace\text{for $j=1$ to $n-1$}\\
+&\mu^n = \frac12\sum_{k=1}^n\,e^k
+\end{aligned}
+\eqn{21.9}
+\end{equation}
+The last one is different because of the different normalization of $\alpha^n$. This last representation is the \textbf{spinor}. By Weyl reflections in the roots $e^j$, we get from $\mu^n$ the set of weights
+\begin{equation}
+\frac12(\pm e^1\pm e^2\cdots\pm e^n)
+\eqn{21.10}
+\end{equation}
+All of these are unique, because they are equivalent by reflection to the highest weight state. Furthermore, each could be the highest weight for some other definition of positivity, thus there are no other weights and the representation is $2^n$ dimensional. It is convenient to treat the $2^n$ dimensional space as a tensor product of $n$ two dimensional spaces. Then an arbitrary matrix in the space can be built as a tensor product of Pauli matrices. Call the Pauli matrices for the $j$th space $\sigma^j_a$, so that
+\begin{equation}
+\begin{aligned}
+&\ket{{\pm}e^1/2\pm e^2/2\cdots\pm e^n/2}\\
+&\equiv\ket{{\pm}e^1/2}\otimes\ket{{\pm}e^2/2}\otimes\cdots\otimes\ket{{\pm}e^n/2}\\
+&\sigma^j_a\,\ket{x\,e^j} = \ket{x'\,e^j}\,[\sigma_a]_{x'x}
+\end{aligned}
+\eqn{21.11}
+\end{equation}
+% Source PDF 276
+\origpage{257}%
+where $x,x'=\pm1/2$.
+
+In this notation, the Cartan generators are
+\begin{equation}
+H_j = \frac12\sigma^j_3
+\eqn{21.12}
+\end{equation}
+These all satisfy
+\begin{equation}
+H_j^2 = \frac14
+\eqn{21.13}
+\end{equation}
+We could have chosen any $M_{ab}$ to be a Cartan generator, so it is clear that
+\begin{equation}
+{M_{ab}}^2 = \frac14
+\eqn{21.14}
+\end{equation}
+in this representation for any $a\neq b$. Now consider the roots
+\begin{equation}
+E_{e^j} = \frac1{\sqrt2}\Bigl(M_{2j-1,2n+1}+iM_{2j,2n+1}\Bigr)
+\eqn{21.15}
+\end{equation}
+Because we can only raise a state in the representation at most once, we must have
+\begin{equation}
+(E_{e^j})^2 = 0
+\eqn{21.16}
+\end{equation}
+Expanding out $(E_{e^j})^2$, you can see that this implies
+\begin{equation}
+\{M_{2j-1,2n+1},M_{2j,2n+1}\} = 0
+\eqn{21.17}
+\end{equation}
+Again, the particular choice of axes is arbitrary, so we must have
+\begin{equation}
+\{M_{j\ell},M_{k\ell}\} = 0\quad\text{for}\quad j\neq k\neq\ell\neq j
+\eqn{21.18}
+\end{equation}
+
+Let us now construct the $E$s explicitly. Because $E_{e^1}$ is a raising operator, we know that
+\begin{equation}
+\begin{aligned}
+&E_{e^1}\ket{{-}e^1/2+x_2e^2+\cdots x_ne^n}\\
+&= f(x_2,\cdots,x_n)\,\ket{e^1/2+x_2e^2+\cdots x_ne^n}\\
+&E_{-e^1}\ket{{-}e^1/2+x_2e^2+\cdots x_ne^n} = 0
+\end{aligned}
+\eqn{21.19}
+\end{equation}
+for some function, $f$. We can compute the norm of $f$ using standard tricks.
+\begin{equation}
+\begin{aligned}
+&|f(x_2,\cdots,x_n)|^2 = \bra{{-}e^1/2+x_2e^2+\cdots x_ne^n}\\
+&E_{-e^1}E_{e^1}\ket{{-}e^1/2+x_2e^2+\cdots x_ne^n}\\
+&= \bra{{-}e^1/2+\cdots}\,\{E_{-e^1},E_{e^1}\}\,\ket{{-}e^1/2+\cdots}
+\end{aligned}
+\eqn{21.20}
+\end{equation}
+% Source PDF 277
+\origpage{258}%
+but using \er{21.14} and \er{21.17} we see that\fn{We could equally well use the fact that $[E_{\alpha^1},E_{-\alpha^1}]=\vec\alpha^1\cdot\vec H$.}\ednote{In footnote 1 the root meant is $e^1$, not the simple root $\alpha^1=e^1-e^2$ of \er{21.7}: $[E_{e^1},E_{-e^1}]=e^1\cdot\vec H=H_1$.}
+\begin{equation}
+\{E_{-e^1},E_{e^1}\} = \frac12
+\eqn{21.21}
+\end{equation}
+and thus
+\begin{equation}
+|f(x_2,\cdots,x_n)|^2 = \frac12
+\eqn{21.22}
+\end{equation}
+Now for each $x_2,\cdots,x_n$, we can choose the relative phase of the states so that $f$ is positive. We can do this by adjusting the phases of the states with $x_1=-1/2$. Then
+\begin{equation}
+f(x_2,\cdots,x_n) = \frac1{\sqrt2}
+\eqn{21.23}
+\end{equation}
+independent of $x$. Comparing with our definition of $\sigma^1_a$, we can write
+\begin{equation}
+E_{\pm e^1} = \frac12\sigma^1_\pm
+\eqn{21.24}
+\end{equation}
+
+Let us now apply the same argument to $E_{\pm e^2}$.
+\begin{equation}
+\begin{aligned}
+&E_{e^2}\ket{x_1e^1-e^2/2+\cdots x_ne^n}\\
+&= f_2(x_1,x_3,\cdots,x_n)\,\ket{x_1e^1+e^2/2+\cdots x_ne^n}\\
+&\text{where}\quad|f_2(x_1,x_3,\cdots,x_n)|^2 = \frac12
+\end{aligned}
+\eqn{21.25}
+\end{equation}
+for some function, $f_2$. For $x_1=1/2$, we can choose the relative phases of the states to make $f_2=1/\sqrt2$, as before so that
+\begin{equation}
+E_{e^2}\ket{e^1/2-e^2/2+\cdots} = \frac1{\sqrt2}\ket{e^1/2+e^2/2+\cdots}
+\eqn{21.26}
+\end{equation}
+
+But now we cannot change the phases of the $x_1=-1/2$ states, because we have already fixed them in the previous argument. In particular, we know that $\{E_{\pm e^1},E_{\pm e^2}\}=0$, and therefore we can do the following computation
+\begin{equation}
+\begin{aligned}
+&E_{e^2}\ket{{-}e^1/2-e^2/2+\cdots}\\
+&= \sqrt2\,E_{e^2}\,E_{-e^1}\ket{e^1/2-e^2/2+\cdots}\\
+&= -\sqrt2\,E_{-e^1}\,E_{e^2}\ket{e^1/2-e^2/2+\cdots}\\
+&= -E_{-e^1}\ket{e^1/2+e^2/2+\cdots}\\
+&= -\frac1{\sqrt2}\ket{{-}e^1/2+e^2/2+\cdots}
+\end{aligned}
+\eqn{21.27}
+\end{equation}
+% Source PDF 278
+\origpage{259}%
+That is we need an extra minus sign for the $-e^1/2$ state. Or in terms of $\sigma^j_a$ matrices,
+\begin{equation}
+E_{\pm e^2} = \frac12\,\sigma^1_3\,\sigma^2_\pm
+\eqn{21.28}
+\end{equation}
+where the tensor product is understood, as usual.
+
+This is easy to understand. The $\sigma^1_3$ is there to ensure that $E_{\pm e^1}$ and $E_{\pm e^2}$ anticommute. Since $E_{\pm e^1}$ is built out of $\sigma^1_1$ and $\sigma^1_2$, $E_{\pm e^2}$ must be proportional to $\sigma^1_3$.
+
+Continuing in exactly the same way, we find
+\begin{equation}
+\begin{gathered}
+E_{\pm e^3} = \frac12\,\sigma^1_3\,\sigma^2_3\,\sigma^3_\pm\\
+\cdots\\
+E_{\pm e^j} = \frac12\,\sigma^1_3\,\cdots\,\sigma^{j-1}_3\,\sigma^j_\pm
+\end{gathered}
+\eqn{21.29}
+\end{equation}
+For the hermitian generators, we can then write
+\begin{equation}
+\begin{aligned}
+&M_{2j-1,2n+1} = \frac12\,\sigma^1_3\,\cdots\,\sigma^{j-1}_3\,\sigma^j_1\\
+&M_{2j,2n+1} = \frac12\,\sigma^1_3\,\cdots\,\sigma^{j-1}_3\,\sigma^j_2
+\end{aligned}
+\eqn{21.30}
+\end{equation}
+
+Now we know everything, because we can constuct all the other generators by commutation:
+\begin{equation}
+M_{ab} = -i\,[M_{a,2n+1},M_{b,2n+1}]
+\eqn{21.31}
+\end{equation}
+for $a,b\neq2n+1$. Each $M_{ab}$ is just $\pm1/2$ times a product of Pauli matrices.
+
+This representation is called the \textbf{spinor} representation of $SO(2n+1)$. As you see, it is a generalization of the spin 1/2 representation of $SO(3)$ (or $SU(2)$).
+
+\section{Real and pseudo-real}
+
+From \er{21.10}, we can see that the spinor representation, $\mu^n$, is equivalent to its complex conjugate. Nevertheless, the spinor representations have interesting properties under complex conjugation. Before discussing this specifically, we will address the problem more generally.
+
+Suppose that $T_a$ generates a real irreducible unitary representation of a simple Lie algebra, so that
+\begin{equation}
+T_a = -R\,T_a^*\,R^{-1} = -R\,T_a^T\,R^{-1}
+\eqn{21.32}
+\end{equation}
+% Source PDF 279
+\origpage{260}%
+We can prove that $R$ is unique up to a trivial scale factor. For suppose that there is another non-singular matrix, $Q$, that also satisfies
+\begin{equation}
+T_a = -Q\,T_a^*\,Q^{-1}
+\eqn{21.33}
+\end{equation}
+Then
+\begin{equation}
+T_a^* = -Q^{-1}\,T_a\,Q
+\eqn{21.34}
+\end{equation}
+and thus
+\begin{equation}
+T_a = R\,Q^{-1}\,T_a\,Q\,R^{-1}
+\eqn{21.35}
+\end{equation}
+or
+\begin{equation}
+\Bigl[T_a,R\,Q^{-1}\Bigr] = 0
+\eqn{21.36}
+\end{equation}
+for all $a$. But if a matrix commutes with all the generators of an irreducible representation, Schur's Lemma implies that it is a multiple of the identity, and thus
+\begin{equation}
+R\,Q^{-1} = \lambda\,I\qquad R = \lambda\,Q
+\eqn{21.37}
+\end{equation}
+and thus $R$ is essentially unique.
+
+Now let us use this result to show that $R$ must be either symmetric or antisymmetric. Because the $T_a$ are hermitian, we can write
+\begin{equation}
+\begin{aligned}
+&T_a = -R\,T_a^T\,R^{-1}\,,\qquad T_a^T = -{R^{-1}}^T\,T_a\,R^T\\
+&\Rightarrow T_a = R\,{R^{-1}}^T\,T_a\,R^T\,R^{-1}\\
+&\Rightarrow\Bigl[T_a,R^T\,R^{-1}\Bigr] = 0
+\end{aligned}
+\eqn{21.38}
+\end{equation}
+Therefore, using Schur's Lemma again, we conclude that $R^T\,R^{-1}=\lambda I$ or
+\begin{equation}
+R^T = \lambda\,R
+\eqn{21.39}
+\end{equation}
+But since transposing twice gets us back to where we started, we must have $\lambda^2=1$, or $\lambda=\pm1$, which is the desired result. Either
+\begin{equation}
+R = A = -A^T\qquad\text{or}\qquad R = S = S^T
+\eqn{21.40}
+\end{equation}
+Thus there can be two kinds of real representations. If $R=S$, the representation is called \textbf{real-positive}, or just \textbf{real}. If $R=A$, the representation is called \textbf{real-negative}, or \textbf{pseudo-real}.
+
+% Source PDF 280
+\origpage{261}%
+\section{Real representations}
+
+To see what this difference means in practice, suppose that $T_a$ is equivalent to a representation consisting of purely imaginary antisymmetric matrices,
+\begin{equation}
+T'_a = U^{-1}\,T_a\,U\,,\qquad T'_a = -{T'_a}^*
+\eqn{21.41}
+\end{equation}
+The corresponding group representation is completely real, since it has the form
+\begin{equation}
+e^{i\epsilon_aT'_a}
+\eqn{21.42}
+\end{equation}
+In this case, we can compute the matrix $R$ ---
+\begin{equation}
+\begin{aligned}
+&T'_a = -{T'_a}^T = -U^T\,{T_a}^T\,{U^{-1}}^T = U^{-1}\,T_a\,U\\
+&\Rightarrow T_a = -U\,U^T\,T_a^*\,(U\,U^T)^{-1}
+\end{aligned}
+\eqn{21.43}
+\end{equation}
+Thus the matrix $R$ is the symmetric matrix $U\,U^T$.
+
+The converse is also true. Any irreducible representation of a simple Lie algebra with a symmetric $R$ is equivalent to a representation that is pure imaginary. Let's see how this argument goes. All the irreducible representations are equivalent to unitary representations, so we will assume that the generators are hermitian. Then it is easy to see that $R$ is proportional to a unitary matrix. We can write the equivalence condition as
+\begin{equation}
+-T_a^T = R^{-1}\,T_a\,R = R^\dagger\,T_a\,R^{-1\dagger}
+\eqn{21.44}
+\end{equation}
+where the second equality follows from Hermitivity. But then
+\begin{equation}
+R\,R^\dagger\,T_a = T_a\,R\,R^\dagger
+\eqn{21.45}
+\end{equation}
+and $R\,R^\dagger\propto I$ by Schur's Lemma. The overall constant just cancels out in the similarity transformation, so we may as well take $R$ to be unitary. Now suppose that it is also symmetric. It is a linear algebra fact that we can write a symmetric unitary matrix as a product of unitary matrix and its transpose\fn{If $R$ is symmetric and unitary, then $R\,R^*=R^*R=I$, and therefore the real and imaginary parts of $R$ commute. Thus they can be simultaneously diagonalized by an orthogonal transformation. The reader should be able to take it from there.}
+\begin{equation}
+R = V\,V^T
+\eqn{21.46}
+\end{equation}
+But then the generators
+\begin{equation}
+T'_a = V^{-1}\,T_a\,V
+\eqn{21.47}
+\end{equation}
+are antisymmetric --- for example, we can multiply the reality condition \er{21.44} on the left by $V^T$ and on the right by $V^{-1T}$ to obtain
+\begin{equation}
+-V^T\,T_a^T\,V^{-1T} = V^{-1}\,T_a\,V\,.
+\eqn{21.48}
+\end{equation}
+
+% Source PDF 281
+\origpage{262}%
+\section{Pseudo-real representations}
+
+The pseudo-real representations, in contrast, cannot be transformed into purely imaginary matrices, even though they are equivalent to their complex conjugates. The simplest example of a pseudo-real representation is the spin 1/2 representation of $SU(2)$ generated by the Pauli matrices, $T_a=\sigma_a/2$. Obviously, there is no way to generate this representation with antisymmetric imaginary $2\times2$ matrices, because there is only one such matrix and there are three generators. But still, the representation is equivalent to its complex conjugate because
+\begin{equation}
+\sigma_a = -\sigma_2\,\sigma_a^*\,\sigma_2
+\eqn{21.49}
+\end{equation}
+And indeed, the transformation matrix, $\sigma_2$, is antisymmetric, so the representation is pseudo-real.
+
+\section{\texorpdfstring{$R$}{R} is an invariant tensor}
+
+There is another very useful way of thinking about the matrix $R$. It is an invariant tensor. To see this, note that if the representation is unitary, as we always assume, we can rewrite \er{21.32} as
+\begin{equation}
+T_a\,R = -R\,T_a^*\Rightarrow T_a\,R+R\,T_a^T = 0\,.
+\eqn{21.50}
+\end{equation}
+In terms of explicit indices, this can be written
+\begin{equation}
+[T_a]^x_z\,R^{zy}+[T_a]^y_z\,R^{xz} = 0
+\eqn{21.51}
+\end{equation}
+which implies that $R$ is an invariant tensor in the tensor product space $D\otimes D$ where $D$ is generated by the $T_a$. For any real representation, $D\otimes D$ contains the trivial representation, 1, only once because $R$ is unique. If $D$ is real-positive, the coefficient of the representation 1 in $D\otimes D$, which is precisely the invariant tensor $R$, is symmetric in the exchange of the two equivalent $D$s. If $D$ is real-negative (pseudo-real), the coefficient $R$ is antisymmetric.
+
+\section{The explicit form for \texorpdfstring{$R$}{R}}
+
+To find the matrix $R$ for the spinor representation of $SO(2n+1)$, it is enough to satisfy \er{21.32} for the generators
+\begin{equation}
+\begin{aligned}
+&M_{2j-1,2n+1} = \frac12\,\sigma^1_3\,\cdots\,\sigma^{j-1}_3\,\sigma^j_1\\
+&M_{2j,2n+1} = \frac12\,\sigma^1_3\,\cdots\,\sigma^{j-1}_3\,\sigma^j_2
+\end{aligned}
+\eqn{21.52}
+\end{equation}
+% Source PDF 282
+\origpage{263}%
+for all $j$, because the rest can be obtained by commutation of these, and if \er{21.32} is satisfied for the generators \er{21.52}, it is satisfied for any commutator of two of them. We can now build up $R$ as a tensor product of $2\times2$ matrices in the various subspaces,
+\begin{equation}
+R\equiv\prod_j\,r^j
+\eqn{21.53}
+\end{equation}
+We must have
+\begin{equation}
+\begin{aligned}
+&{-}r^1\,{\sigma^1_{1,2}}^*\,{r^1}^{-1} = \sigma^1_{1,2}\\
+&{-}r^1\,{\sigma^1_3}^*\,{r^1}^{-1}\cdot r^2\,{\sigma^2_{1,2}}^*\,{r^2}^{-1} = \sigma^1_3\,\sigma^2_{1,2}\\
+&{-}\left(\prod_{k=1}^{j-1}\,r^k\,{\sigma^k_3}^*\,{r^k}^{-1}\right)\cdot r^j\,{\sigma^j_{1,2}}^*\,{r^j}^{-1}\\
+&\qquad= \left(\prod_{k=1}^{j-1}\,\sigma^k_3\right)\,\sigma^j_{1,2}
+\end{aligned}
+\eqn{21.54}
+\end{equation}
+Now we can determine the $r^j$ one at a time. $r^1$ must anticommute with $\sigma^1_1$ and commute with $\sigma^1_2$. Thus we can take $r^1=\sigma^1_2$. Then from the next condition, $r^2$ must commute with $\sigma^2_1$ and anticommute with $\sigma^2_2$. Thus we can take $r^2=\sigma^2_1$. And so on --- the $\sigma_2$s and $\sigma_1$s alternate.
+
+Thus we can take the matrix $R$ to be
+\begin{equation}
+R = \prod_{\substack{j\\\text{odd}}}\,\sigma^j_2\,\prod_{\substack{k\\\text{even}}}\,\sigma^k_1
+\eqn{21.55}
+\end{equation}
+Note that
+\begin{equation}
+R^2 = 1\,,\quad\text{or}\quad R = R^{-1}\qquad\text{and}\qquad R^T = (-1)^{n(n+1)/2}\,R
+\eqn{21.56}
+\end{equation}
+
+So for $n=1$ and 2, $R$ is antisymmetric; for $n=3$ and 4, $R$ is symmetric; for $n=5$ and 6, $R$ is antisymmetric; etc. Thus
+\begin{equation}
+\begin{array}{c@{\qquad\quad}c}
+\text{Algebra} & \text{Spinors}\\[1.2ex]
+SO(8k+3) & \text{pseudo-real}\\
+SO(8k+5) & \text{pseudo-real}\\
+SO(8k+7) & \text{real}\\
+SO(8k+1) & \text{real}
+\end{array}
+\eqn{21.57}
+\end{equation}
+
+% Source PDF 283
+\origpage{264}%
+\problems
+
+\problem{21.A} Show that the set of 10 matrices, $\frac12\vec\sigma$, $\frac12\vec\sigma\tau_1$, $\frac12\vec\sigma\tau_3$, and $\frac12\tau_2$ generate the spinor representation of $SO(5)$. Find the matrix $R=R^{-1}$ such that $T_a=-R\,T_a^*\,R$ for this representation.
+
+\problem{21.B} Identify any convenient $SO(2n-1)$ subalgebra of $SO(2n+1)$ and determine how the spinor representation of $SO(2n+1)$ transforms under the subalgebra.

@@ -1,0 +1,9 @@
+% Extended Dynkin diagram of SO(8).
+\begin{tikzpicture}[x=1.1pt,y=1.1pt,dy/.append style={minimum size=15.4pt}]
+  \node[dy] (a2) at (0,0) {};
+  \node[dy] (a1) at (-22,17) {}; \node[dy] (a0) at (-22,-17) {};
+  \node[dy] (a3) at (22,17) {}; \node[dy] (a4) at (22,-17) {};
+  \foreach \i in {0,1,3,4} {\dlink{a\i}{a2}{1}}
+  \node at (-42,17) {$\alpha^1$}; \node at (-42,-17) {$\alpha^0$}; \node at (0,18.5) {$\alpha^2$};
+  \node at (42,17) {$\alpha^3$}; \node at (42,-17) {$\alpha^4$};
+\end{tikzpicture}

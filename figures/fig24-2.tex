@@ -1,0 +1,10 @@
+% Extended Dynkin diagram of SO(10); the circle to be removed carries a cross.
+\begin{tikzpicture}[x=1.1pt,y=1.1pt,dy/.append style={minimum size=22pt}]
+  \node[dy] (a2) at (0,0) {}; \node[dy] (a3) at (42,0) {$\times$};
+  \node[dy] (a1) at (-33,24.5) {}; \node[dy] (a0) at (-33,-24.5) {};
+  \node[dy] (a4) at (75,24.5) {}; \node[dy] (a5) at (75,-24.5) {};
+  \dlink{a1}{a2}{1} \dlink{a0}{a2}{1} \dlink{a2}{a3}{1} \dlink{a3}{a4}{1} \dlink{a3}{a5}{1}
+  \node at (-58,24.5) {$\alpha^1$}; \node at (-58,-24.5) {$\alpha^0$};
+  \node at (0,24.5) {$\alpha^2$}; \node at (42,24.5) {$\alpha^3$};
+  \node at (100,24.5) {$\alpha^4$}; \node at (100,-24.5) {$\alpha^5$};
+\end{tikzpicture}

@@ -1,0 +1,210 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 25 (book pages 291--296, source PDF 310--315)
+% Source PDF 310
+\chapter{Automorphisms}
+\origpage{291}%
+
+An \textbf{automorphism} $A$ of a group $G$ is a mapping of the group onto itself which preserves the group multiplication rule:
+\begin{equation}
+A(g_1g_2) = A(g_1)\,A(g_2)
+\eqn{25.1}
+\end{equation}
+For a Lie group, an automorphism of the group induces a mapping of the Lie algebra onto itself which preserves the commutation relations. Under an automorphism, the generators are mapped into linear combinations of generators
+\begin{equation}
+T_a\to A_{ab}\,T_b
+\eqn{25.2}
+\end{equation}
+such that
+\begin{equation}
+[T_a,T_b] = i\,f_{abc}\,T_c
+\eqn{25.3}
+\end{equation}
+implies
+\begin{equation}
+[A_{aa'}T_{a'}\,,A_{bb'}T_{b'}] = i\,f_{abc}\,A_{cc'}T_{c'}
+\eqn{25.4}
+\end{equation}
+
+\section{Outer automorphisms}
+
+Some automorphisms are trivial in the sense that the mapping they induce on the generators is an equivalence:
+\begin{equation}
+A_{ab}\,T_b = R\,T_a\,R^{-1}
+\eqn{25.5}
+\end{equation}
+where $R=e^{i\theta_aT_a}$ is a group element. This is called an \textbf{inner automorphism}. But some of the Lie algebras have non-trivial or \textbf{outer automorphisms}.
+
+For example, consider complex conjugation. If $T_a$ are the generators of some representation, the mapping
+\begin{equation}
+T_a\to-T_a^*
+\eqn{25.6}
+\end{equation}
+% Source PDF 311
+\origpage{292}%
+is an automorphism in which generators corresponding to imaginary antisymmetric matrices are unchanged, while generators corresponding to real symmetric matrices change sign (note that we can always choose the generators to be either antisymmetric or symmetric in the highest weight construction). Thus, an algebra can have complex representations only if it has some nontrivial automorphism.
+
+We can identify the nontrivial automorphisms by looking at the symmetries of the Dynkin diagram. For example, consider $SU(4)$ with Dynkin diagram
+\begin{equation}
+\diagram{fig25-7}
+\eqn{25.7}
+\end{equation}
+Since $\alpha^1$ and $\alpha^3$ appear symmetrically, the diagram with $\alpha^1$ and $\alpha^3$ interchanged has all the same lengths and angles and thus generates the same algebra. So there is an automorphism of $SU(4)$ in which the corresponding generators are interchanged,\ednote{The comma after the arrow in \er{25.8} is as printed; it does not belong there.}
+\begin{equation}
+E_{\alpha^1}\leftrightarrow\,,E_{\alpha^3}
+\eqn{25.8}
+\end{equation}
+along with all the other changes this induces in the explicit construction of the algebra from the diagram. This automorphism is nontrivial, since it interchanges the fundamental representations $D^1$ and $D^3$, which are inequivalent. In fact, since these representations are complex conjugates of one another, this is just the automorphism induced by complex conjugation, up to some trivial equivalence. All of the complex conjugation automorphisms are obtained in this way, associated with reflection symmetries of the Dynkin diagram.
+
+But not all reflection symmetries correspond to complex conjugation. For example, the $SO(4n)$ groups have only real representations. Thus the reflection symmetries of their Dynkin diagrams correspond to nontrivial automorphisms that are not complex conjugations. The most interesting (and bizarre) example of this is the group $SO(8)$, with Dynkin diagram
+\begin{equation}
+\diagram{fig25-9}
+\eqn{25.9}
+\end{equation}
+Here there is a separate automorphism for each permutation for $\alpha^1$, $\alpha^3$ and $\alpha^4$.
+
+% Source PDF 312
+\origpage{293}%
+\section{Fun with \texorpdfstring{$SO(8)$}{SO(8)}}
+
+The roots of the $SO(8)$ Dynkin diagram are
+\begin{equation}
+\alpha^j = e^j-e^{j+1}\ \text{ for }j=1\text{ to }3\,,\quad\alpha^4 = e^3+e^4
+\eqn{25.10}
+\end{equation}
+The fundamental representations $D^1$, $D^3$, and $D^4$, with highest weights $\mu^1$, $\mu^3$, and $\mu^4$, are each 8 dimensional. $D^1$ is the defining representation, an 8-vector. $D^3$ and $D^4$ are the two real spinor representations. The automorphisms map these three representations into one another in all possible ways.
+
+First consider the mapping between $D^3$ and $D^4$. This corresponds to the symmetry of the Dynkin diagram that interchanges $\alpha^3$ and $\alpha^4$ with $\alpha^1$ and $\alpha^2$ held fixed. This is implemented by changing the sign of $e^4$. That means
+\begin{equation}
+H_4\to-H_4\quad\text{or}\quad M_{78}\to-M_{78}
+\eqn{25.11}
+\end{equation}
+and
+\begin{equation}
+E_{\eta e^j+e^4}\leftrightarrow E_{\eta e^j-e^4}\quad\text{or}\quad M_{j8}\to-M_{j8}
+\eqn{25.12}
+\end{equation}
+This, of course, is what we found when we explicitly constructed these representations. $M_{jk}$ for $j,k=1$ to 7 were the same for both representations, while
+\begin{equation}
+H_4 = M_{78} = \left\{\begin{array}{r@{\quad}l}
+-\dfrac12\,\sigma^1_3\,\sigma^2_3\,\sigma^3_3&\text{for }D^3\\[1.6ex]
+\dfrac12\,\sigma^1_3\,\sigma^2_3\,\sigma^3_3&\text{for }D^4
+\end{array}\right.
+\eqn{25.13}
+\end{equation}
+The rest follow from commutation. Of course in this case, we got the result just from the symmetry of the Dynkin diagram, without constructing the representation explicitly.
+
+Now consider the automorphism that interchanges $\alpha^1$ and $\alpha^3$ with $\alpha^2$ and $\alpha^4$ held fixed. This is rather weird, because it interchanges the vector representation $D^1$, generated by the antisymmetric matrices with only two non-zero elements with the spinor representation $D^3$, generated by products of Pauli matrices, whose square is proportional to the identity. The relevant mapping in terms of the weights is
+\begin{equation}
+\begin{gathered}
+e^1-e^2\leftrightarrow e^3-e^4\\[.8ex]
+e^2-e^3\to e^2-e^3\\[.8ex]
+e^3+e^4\to e^3+e^4
+\end{gathered}
+\eqn{25.14}
+\end{equation}
+% Source PDF 313
+\origpage{294}%
+Solving this for the $e^j$s we find
+\begin{equation}
+\begin{aligned}
+e^1&\to\frac12\Bigl(e^1+e^2+e^3-e^4\Bigr)\\
+e^2&\to\frac12\Bigl(e^1+e^2-e^3+e^4\Bigr)\\
+e^3&\to\frac12\Bigl(e^1-e^2+e^3+e^4\Bigr)\\
+e^4&\to\frac12\Bigl({-}e^1+e^2+e^3+e^4\Bigr)
+\end{aligned}
+\eqn{25.15}
+\end{equation}
+so the Cartan generators get mapped in the same way
+\begin{equation}
+\begin{aligned}
+H_1&\to\frac12\Bigl(H_1+H_2+H_3-H_4\Bigr)\\
+H_2&\to\frac12\Bigl(H_1+H_2-H_3+H_4\Bigr)\\
+H_3&\to\frac12\Bigl(H_1-H_2+H_3+H_4\Bigr)\\
+H_4&\to\frac12\Bigl({-}H_1+H_2+H_3+H_4\Bigr)
+\end{aligned}
+\eqn{25.16}
+\end{equation}
+or
+\begin{equation}
+\begin{aligned}
+M_{12}&\to\frac12\Bigl(M_{12}+M_{34}+M_{56}-M_{78}\Bigr)\\
+M_{34}&\to\frac12\Bigl(M_{12}+M_{34}-M_{56}+M_{78}\Bigr)\\
+M_{56}&\to\frac12\Bigl(M_{12}-M_{34}+M_{56}+M_{78}\Bigr)\\
+M_{78}&\to\frac12\Bigl({-}M_{12}+M_{34}+M_{56}+M_{78}\Bigr)
+\end{aligned}
+\eqn{25.17}
+\end{equation}
+Note how cleverly the theory has solved the mapping problem. The antisymmetric generators, $M_{2j-1,2j}$ of the vector representation get mapped into matrices of the form
+\begin{equation}
+\frac12\begin{pmatrix}\pm\sigma_2&0&0&0\\0&\pm\sigma_2&0&0\\0&0&\pm\sigma_2&0\\0&0&0&\pm\sigma_2\end{pmatrix}
+\eqn{25.18}
+\end{equation}
+whose square is 1/4.
+
+The way the rest of the mappings go is this. The other generators break up into 6 sets of 4, each of which mix up among themselves like the four $M_{12}$, $M_{34}$, $M_{56}$ and $M_{78}$ that we just dealt with.
+
+% Source PDF 314
+\origpage{295}%
+$SO(8)$ has a very interesting subgroup --- $SU(2)\times SU(2)\times SU(2)\times SU(2)$. It is easy to see that this is a maximal subalgebra. It is just $SO(4)\times SO(4)$. But the way the automorphism works on the different $SU(2)$ factors is instructive. Let us look at the extended Dynkin diagram. It is
+\begin{equation}
+\diagram{fig25-19}
+\eqn{25.19}
+\end{equation}
+where the lowest root, $\alpha^0$ is $-e^1-e^2$. Evidently, we get the $SU(2)\times SU(2)\times SU(2)\times SU(2)$ subalgebra by removing $\alpha^2$. The four $SU(2)$s are associated with the four mutually orthogonal roots,
+\begin{equation}
+\begin{gathered}
+\alpha^0 = -e^1-e^2\qquad\alpha^1 = e^1-e^2\\[.8ex]
+\alpha^3 = e^3-e^4\qquad\alpha^4 = e^3+e^4
+\end{gathered}
+\eqn{25.20}
+\end{equation}
+Now consider the action of this subalgebra on the spinor representation $D^3$, with weights
+\begin{equation}
+\eta_je^j/2\qquad\text{for}\qquad\prod_j\eta_j = -1
+\eqn{25.21}
+\end{equation}
+These break up into two sets transforming irreducibly under the subalgebra. The set
+\begin{equation}
+\begin{aligned}
+&\frac12\Bigl(e^1+e^2+e^3-e^4\Bigr)\,,&\quad&\frac12\Bigl(e^1+e^2-e^3+e^4\Bigr)\,,\\
+&\frac12\Bigl({-}e^1-e^2+e^3-e^4\Bigr)\,,&\quad&\frac12\Bigl({-}e^1-e^2-e^3+e^4\Bigr)
+\end{aligned}
+\eqn{25.22}
+\end{equation}
+is orthogonal to $\alpha^1$ and $\alpha^4$, and thus transform trivially, like singlets under the two $SU(2)$ associated with $\alpha^1$ and $\alpha^4$. But each weight is a component of doublet under the $SU(2)$ associated with $\alpha^0$ and $\alpha^3$. Similarly, the set
+\begin{equation}
+\begin{aligned}
+&\frac12\Bigl(e^1-e^2+e^3+e^4\Bigr)\,,&\quad&\frac12\Bigl(e^1-e^2-e^3-e^4\Bigr)\,,\\
+&\frac12\Bigl({-}e^1+e^2+e^3+e^4\Bigr)\,,&\quad&\frac12\Bigl({-}e^1+e^2-e^3-e^4\Bigr)
+\end{aligned}
+\eqn{25.23}
+\end{equation}
+is orthogonal to $\alpha^0$ and $\alpha^3$, and thus transform trivially, under these two $SU(2)$, and are components of doublet under the $SU(2)$ associated with $\alpha^1$ and $\alpha^4$. Thus we say that under the
+\begin{equation}
+SU(2)^0\times SU(2)^1\times SU(2)^3\times SU(2)^4
+\eqn{25.24}
+\end{equation}
+% Source PDF 315
+\origpage{296}%
+subgroup, the spinor representation $D^3$ transforms as
+\begin{equation}
+(2,1,2,1)\oplus(1,2,1,2)
+\eqn{25.25}
+\end{equation}
+
+There are two other similar possibilities for the tranformation property of an 8:
+\begin{equation}
+\begin{aligned}
+&\qquad(2,2,1,1)\oplus(1,1,2,2)\\[.4ex]
+&\text{and}\\[.4ex]
+&\qquad(2,1,1,2)\oplus(1,2,2,1)
+\end{aligned}
+\eqn{25.26}
+\end{equation}
+These correspond to $D^1$ and $D^4$ respectively. How do we know which is which?
+
+\problems
+
+\problem{25.A} Carry through the argument discussed at the end of the chapter and determine which representation in the last equation in the chapter is $D^1$ and which is $D^4$.
+
+\problem{25.B} Does $SO(8)$ have an $SO(5)$ subgroup under which one spinor ($D^4$, say) transforms like two $SO(5)$ spinors while the other spinor ($D^3$) transforms like an $SO(5)$ vector and three singlets? Explain.

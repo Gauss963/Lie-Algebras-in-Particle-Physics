@@ -1,0 +1,151 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 16 (book pages 214--220, source PDF 233--239)
+% Source PDF 233
+\chapter{Color}
+\origpage{214}%
+
+There are some things wrong with the simple quark model discussed in the previous chapter. The first is that the connection between spin and statistics is wrong for these quarks. The quarks must have spin 1/2 in order to produce the spin 1/2 and 3/2 baryons. Thus we would expect them to obey Fermi-Dirac statistics, and we would expect the ground state of the three quark system to be an $s$-wave, completely symmetric under the exchange of the position labels of the three quarks. This would lead to an $SU(6)$ representation completely \textbf{anti}symmetric in the $SU(6)$ indices of the three quarks --- which is a [3] or a 20 which transforms under $SU(3)\times SU(2)$ as $([2,1],[2,1])\oplus([3],[1,1,1])$ or $(8,2)\oplus(1,4)$ which is not what we want.
+
+The second difficulty is that we need some explanation of why only the $\overline qq$ and $qqq$ combinations seem to exist. This would certainly not be explained by any simple attractive force between quarks.
+
+Finally, there is now a tremendous amount of evidence from studies of high energy QCD that the quarks carry an attribute which we call \textbf{color}. Quarks come in three colors, and the colors interact with a set of 8 gluons in an $SU(3)$ symmetric way. The $SU(3)$ associated with the color interaction is called color $SU(3)$. It has \textbf{nothing to do with Gell-Mann's $SU(3)$,} except, of course, that it provides the force that binds the light quarks into Gell-Mann's representations.
+
+\section{Colored quarks}
+
+The quark states transform like a 3 --- they have a single color $SU(3)$ index which I will let run from 1 to 3. The quark wave functions are tensors
+\begin{equation}
+q^i\quad\text{ for }i = 1\text{ to }3\,.
+\eqn{16.1}
+\end{equation}
+% Source PDF 234
+\origpage{215}%
+They also carry labels for Gell-Mann's $SU(3)$ (flavor), spin and position. The idea is that the color interaction binds three quarks into a color singlet baryon state, which is then described by contracting the color wave functions of the quarks with an $\epsilon$~---
+\begin{equation}
+\epsilon_{ijk}\,q^i\,q^j\,q^k
+\eqn{16.2}
+\end{equation}
+Then, because the $\epsilon$ is completely antisymmetric, the baryon state is symmetric under the exchange of all the other labels.
+
+It is this binding of three quarks into an $SU(3)$ singlet baryon that suggested the name ``color'' for the color $SU(3)$ indices. The metaphor is based on the fact that colorless light can be produced by combining beams of the three primary colors, red, green and blue. In the same way, a \textbf{colorless} (that is color $SU(3)$ singlet) baryon state can be made out of three colored quarks. Thus the color $SU(3)$ indices are sometimes referred to as red, green and blue, rather than 1, 2 and 3.
+
+I think that it was the use of the term color that gave rise, in turn, to the name \textbf{flavor} for the label, $u$, $d$, $s$, etc, that distinguishes one type of quark from another. Gell-Mann's $SU(3)$ is sometimes referred to as flavor $SU(3)$ because it transforms the light flavors into one another. Flavor is a completely independent attribute. The quarks carry both color and flavor (and also spin).
+
+Antiquarks transform like $\overline3$s under color $SU(3)$, because color charges, at least those in the Cartan subgroup that can be diagonalized, are quantum numbers like electric charge and baryon number, and like electric charge and baryon number, they change sign in going from a particle to its antiparticle. If the Cartan charges change sign, that means that the weights change sign, and that means going from the 3 representation to its complex conjugate, the $\overline3$.
+
+We can make a color singlet state from three antiquarks by contracting with an $\epsilon$~---
+\begin{equation}
+\epsilon^{ijk}\,\overline q_i\,\overline q_j\,\overline q_k
+\eqn{16.3}
+\end{equation}
+This describes an antibaryon. Or we can make color singlet states out of one quark and one antiquark~---
+\begin{equation}
+q^i\,\overline q_i
+\eqn{16.4}
+\end{equation}
+These are the mesons. They include the pseudoscalar meson octet, the pseudoscalar singlet $\eta'$ and also an octet plus singlet of spin 1 \textbf{vector mesons},
+% Source PDF 235
+\origpage{216}%
+shown below
+\begin{equation}
+\diagram{fig16-5}
+\eqn{16.5}
+\end{equation}
+
+Why does the color force bind these states? A partial answer is that it behaves like the electromagnetic force. The gluons couple to \textbf{color charges}, that is the color $SU(3)$ generators, just as the photon, the particle of light, couples to electric charge (the generator of a $U(1)$ symmetry). The electromagnetic force between two objects is attractive when the product of their electric charges is negative. This is why the electromagnetic force tends to bind charged particles into neutral atoms and molecules. One difference with color is that there are 8 gluons, instead of one photon, and the color interaction between two colored particles is proportional to the sum of the products of their color charges. If this is negative, the force is attractive.
+
+Specifically, consider a state of two particles, $A$ and $B$, transforming according to some representations of color $SU(3)$:
+\begin{equation}
+\begin{aligned}
+&T_a^A\ket{r,A} = \ket{s,A}\,[T_a^A]_{sr}\\[.8ex]
+&T_a^B\ket{x,B} = \ket{y,B}\,[T_a^B]_{yx}
+\end{aligned}
+\eqn{16.6}
+\end{equation}
+where $r$, $s$ $(x,y)$ are the color indices for the $A$ $(B)$ representation. The two particle state is then a tensor product
+\begin{equation}
+\ket{v,A,B} = v_{rx}\ket{r,A}\ket{x,B}
+\eqn{16.7}
+\end{equation}
+% Source PDF 236
+\origpage{217}%
+Now the color interaction is proportional to the product of the charges,
+\begin{equation}
+T_a^A\,T_a^B
+\eqn{16.8}
+\end{equation}
+summed over $a$, in the usual sense of the tensor product space. This is invariant under $SU(3)$ because the generator on the tensor product space is
+\begin{equation}
+T_a = T_a^A+T_a^B
+\eqn{16.9}
+\end{equation}
+which commutes with \er{16.8} because
+\begin{equation}
+\begin{aligned}
+&\left[T_a^A+T_a^B,T_b^A\,T_b^B\right]\\[.6ex]
+&= \left[T_a^A,T_b^A\right]T_b^B+T_b^A\left[T_a^B,T_b^B\right]\\[.6ex]
+&= i\,f_{abc}\,(T_c^A\,T_b^B+T_b^A\,T_c^B) = 0
+\end{aligned}
+\eqn{16.10}
+\end{equation}
+
+The eigenstates of \er{16.8} are irreducible representations of color $SU(3)$ because of Schur's lemma. To compute the eigenvalues, it is convenient to write
+\begin{equation}
+T_a^A\,T_a^B = \frac12(T_a^2-{T_a^A}^2-{T_a^B}^2)
+\eqn{16.11}
+\end{equation}
+The object $T_a^2$ (summed over $a$) is called a \textbf{Casimir operator} (it is the analog of $\vec J^{\,2}$ in angular momentum $SU(2)$). It is easy to see that it commutes with the $SU(3)$ generators and is therefore a number on each irreducible representation. Note that ${T_a^A}^2$ and ${T_a^B}^2$ are fixed because they are properties of the particles involved, but $T_a^2$ depends on how the $A$ and $B$ states are combined into a state with definite color --- that is, it depends on how the particular linear combination of tensor product states we are looking at transforms under $SU(3)$, and it has definite values on states that transform under an irreducible representation. Loosely speaking, $T_a^2$ measures the size of the color representation. The smaller $T_a^2$, the less ``colorful'' the state. Thus the color force is most attractive in the least colorful states, and therefore it tends to bind quarks and antiquarks into the least colorful states possible. This is a step in the right direction.
+
+In a $q\overline q$ state, the most attractive state will be an $SU(3)$ singlet (with $T_a^2 = 0$). In a three quark state, we can consider each pair of quarks in turn. If the colors of a quark pair are combined symmetrically, the $qq$ state is a 6. If they are combined antisymmetrically, the state is a $\overline3$. $T_a^2$ is 4/3 for the $\overline3$ and 10/3 for the 6, thus the antisymmetric combination is the most attractive. Thus the most favored state is one that is antisymmetric in the colors of each quark pair, which is the color singlet, completely antisymmetric state.
+
+% Source PDF 237
+\section{Quantum Chromodynamics}
+\origpage{218}%
+
+There is much more to color. The quantum theory of the color interaction of quarks and gluons is called \textbf{QCD}, \textbf{Quantum Chromodynamics}, in analogy with the quantum theory of the electromagnetic interactions of electrons and photons, \textbf{QED}, \textbf{Quantum Electrodynamics}. There is a dimensional parameter built into the QCD theory, $\Lambda_{\mathrm{QCD}}$, a few hundred MeV. The QCD interaction is rather weak for distances smaller than $1/\Lambda_{\mathrm{QCD}}$, however, it gets strong for distances larger than $1/\Lambda_{\mathrm{QCD}}$. We now believe that the quarks are permanently confined by the strong long-distance QCD interactions inside colorless hadrons, so that we can never completely isolate a colored quark from its hadronic surrounding. This doesn't mean that we cannot see quarks. In fact, we see quarks and gluons rather directly in scattering experiments at energies and momenta much larger than $\Lambda_{\mathrm{QCD}}$. But it does mean that quarks do not show up directly in the low energy spectrum.
+
+With this picture of the strong interactions, we can understand \textbf{why} Gell-Mann's $SU(3)$ is a useful symmetry. The interaction of the gluons is the same for each of the quarks. The only thing that distinguishes between quarks (in the strong interactions) is their mass. A mass term in the $QCD$ Hamiltonian looks like
+\begin{equation}
+m_u\,\overline u\,u+m_d\,\overline d\,d+m_s\,\overline s\,s
+\eqn{16.12}
+\end{equation}
+where $u$, $d$, $s$ ($\overline u$, $\overline d$, $\overline s$) are annihilation (creation) operators for the $u$, $d$ and $s$ quarks. This can be rewritten
+\begin{gather}
+(m_u+m_d+m_s)\,(\overline u\,u+\overline d\,d+\overline s\,s)/3\tag{$a$}\\
+{+}(m_u-m_d)\,(\overline u\,u-\overline d\,d)/2\tag{$b$}\\
+{+}(2m_s-m_u-m_d)\,(2\,\overline s\,s-\overline u\,u-\overline d\,d)/6\tag{$c$}
+\end{gather}
+$(a)$ is an $SU(3)$ invariant. $(b)$ breaks isospin symmetry, which is one reason that we think that the $u$-$d$ mass difference is very small, a few MeV. This term is a small perturbation that you can ignore unless you are interested in isospin breaking. It happens to have effects roughly the same size as the electromagnetic interactions, even though it probably has nothing to do with electromagnetism. $(c)$ is the term that is responsible for most of the breaking of Gell-Mann's $SU(3)$. It is fairly small, because the $s-u$ and $s-d$ quark mass differences, as measured, for example by the mass splittings within $SU(3)$ representations, are not large compared to $\Lambda_{\mathrm{QCD}}$. Notice that $(c)$ is a tensor operator, the 8 component of an octet. This is why Gell-Mann's original guess about the transformation law of the medium strong term in the Hamiltonian actually worked. We no longer have to guess because we have some understanding of the dynamics.
+
+% Source PDF 238
+\section{Heavy quarks}
+\origpage{219}%
+
+As you probably know, there are other quarks besides the $u$, $d$ and $s$ quarks. The $c$ (for charm) quark, the $b$ (for bottom or beauty) quark and the $t$ (for top or truth) quark have all been seen in high energy collisions. They are all unstable, decaying back into the lighter quarks very quickly. But the $c$ and $b$ quarks last long enough to bind into hadrons just as the lighter quarks do. So there is now a rich phenomenology of particles containing $c$ and $b$ quarks. These particle had not been seen, and were barely even imagined when Gell-Mann first explored the consequences of $SU(3)$ symmetry.
+
+How do these states transform under Gell-Mann's $SU(3)$? You should be able to guess what these states look like. There are meson states and baryon states. Meson states with a heavy $b$ or $c$ antiquark and a light $u$, $d$ or $s$ quark transform like the 3, because the light quarks are a 3. Meson states with a heavy $b$ or $c$ quark and a light $u$, $d$ or $s$ antiquark transform like the $\overline3$, because the light antiquarks are a $\overline3$. Meson states in which both the quark and the antiquark are heavy are $SU(3)$ singlets. They transform trivially under Gell-Mann's $SU(3)$ because the heavy quarks do not carry any $SU(3)$ properties at all. The baryons containing a single heavy quark and two light quarks transform like the 6 and the $\overline3$ of $SU(3)$. And so on.
+
+\section{Flavor \texorpdfstring{$SU(4)$}{SU(4)} is useless!}
+
+Every so often, someone gets the deceptively attractive idea of enlarging Gell-Mann's flavor $SU(3)$ symmetry to an $SU(4)$ or an $SU(5)$ including the $c$ or the $c$ and $b$ quark. Alas, this seemingly obvious extension is quite useless. The trouble is that the masses of the $c$ and $b$ quarks are so much larger than the light quark masses, and so different from each other, that mass differences involving these quarks are \textbf{much larger than} $\Lambda_{\mathrm{QCD}}$. The perturbative description of the breaking of $SU(3)$ that makes Gell-Mann's $SU(3)$ useful is not appropriate in the extensions to $SU(4)$ or $SU(5)$. Don't be fooled.
+
+\problems
+
+\problem{16.A} Find a relation between the sum of the products of the color charges in the $q\overline q$ state in a meson and a the $qq$ pair in a baryon.
+
+\problem{16.B} Suppose that a ``quix'', $Q$, a particle transforming like a 6 under color $SU(3)$ exists. What kinds of bound states would you expect with one
+% Source PDF 239
+\origpage{220}%
+quix and additional quarks or antiquarks? How do these states transform under Gell-Mann's $SU(3)$? \textbf{Hints:}\enspace The quix is a flavor singlet, because Gell-Mann's $SU(3)$ just transforms the light quarks. Also, you should only include states whose wave functions cannot be factored into two independent color singlets. For example, thinking just about the light quarks, you would not include a $\overline qqqqq$ state, because you can show that every wave function you can write down factors into a color singlet $\overline qq$ and a color singlet $qqq$. The corresponding state would presumably fall apart into a meson and a baryon.
+
+\problem{16.C} Here is a convenient way to calculate the Casimir operators, $C(D)$ ($= T_a^2$) for small representations, $D$. Note that
+\[
+\Tr T_a^2 = \dim(D)\,C(D) = \sum_a\Tr(T_aT_a) = \sum_ak_D = 8k_D
+\]
+where $k_D$ is defined in \er{6.2} and $\dim(D)$ is the dimension of the representation $D$. $k_D = 1/2$ for $D = 3$ (or $\overline3$) so $C(D) = 4/3$. But $k_D$ behaves in a simple way under $\oplus$ and $\otimes$:
+\[
+\begin{aligned}
+&(a)\quad k_{D_1\oplus D_2} = k_{D_1}+k_{D_2}\\[1.2ex]
+&(b)\quad k_{D_1\otimes D_2} = \dim(D_1)\,k_{D_2}+\dim(D_2)\,k_{D_1}
+\end{aligned}
+\]
+Prove $(a)$ and $(b)$ and use them to calculate $C(8)$, $C(10)$, and $C(6)$.

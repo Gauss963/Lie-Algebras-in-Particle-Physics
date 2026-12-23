@@ -1,0 +1,12 @@
+% B_n: the Dynkin diagram of SO(2n+1).
+\begin{tikzpicture}[dn/.style={dy,minimum size=5.4mm},line width=.6pt]
+  \node[dn] (a) at (0,0) {}; \node[dn] (b) at (1.08,0) {}; \node[dn] (c) at (2.70,0) {};
+  \node[dn] (d) at (3.78,0) {}; \node[dn] (e) at (4.86,0) {};
+  \draw (a) -- (b) (c) -- (d) (b.east) -- ++(.17,0) (c.west) -- ++(-.17,0);
+  \foreach \x in {1.65,1.89,2.13} \fill (\x,0) circle (.6pt);
+  \begin{scope}[on background layer]
+    \foreach \s in {-.155,.155} \draw (3.78,\s) -- (4.86,\s);
+  \end{scope}
+  \foreach \x/\t in {0/1,1.08/2,3.78/n-1,4.86/n} \node[anchor=base,inner sep=0pt] at (\x,-1.22) {$\alpha^{\t}$};
+  \foreach \x in {1.65,1.89,2.13} \fill (\x,-1.16) circle (.6pt);
+\end{tikzpicture}

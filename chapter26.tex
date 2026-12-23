@@ -1,0 +1,187 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 26 (book pages 297--301, source PDF 316--320)
+% Source PDF 316
+\chapter{\texorpdfstring{$Sp(2n)$}{Sp(2n)}}
+\origpage{297}%
+
+One reason that I want to discuss $Sp(2n)$ in more detail is that it is a good excuse to introduce another notation for $SU(n)$ which is often easier to work with.
+
+\section{Weights of \texorpdfstring{$SU(n)$}{SU(n)}}
+
+The weights of the defining representation of $SU(n)$, $\nu^i$ for $i=1$ to $n$, have the following properties
+\begin{equation}
+\nu^j\cdot\nu^k = \frac12\delta_{jk}-\frac1{2n}\,,\qquad\sum_{j=1}^n\nu^j = 0
+\eqn{26.1}
+\end{equation}
+The condition on the sum follows from the tracelessness of the generators. The $n$ $\nu^j$ span an $n{-}1$ dimensional space, but we can make things much more obvious by embedding the $\nu^j$'s in an $n$ dimensional space, as follows:
+\begin{equation}
+\nu^j = \frac1{\sqrt2}\Bigl(e^j-\Sigma/n\Bigr)
+\eqn{26.2}
+\end{equation}
+where the $e^j$ are an orthonormal basis and the vector $\Sigma$ is
+\begin{equation}
+\Sigma\equiv\sum_{k=1}^ne^k
+\eqn{26.3}
+\end{equation}
+In this notation, the simple roots of $SU(n)$ take the form
+\begin{equation}
+\alpha^j = \nu^j-\nu^{j+1} = \frac1{\sqrt2}\Bigl(e^j-e^{j+1}\Bigr)\,,\text{ for }j=1\text{ to }n-1
+\eqn{26.4}
+\end{equation}
+% Source PDF 317
+\origpage{298}%
+These are also the first $n{-}1$ simple roots of $Sp(2n)$. The last simple root is
+\begin{equation}
+\alpha^n = 2\nu^n+\sqrt{\frac2n}\,\nu^{n+1}
+\eqn{26.5}
+\end{equation}
+where $\nu^{n+1}$ is a unit vector orthogonal to $e^j$ for $j=1$ to $n$.\ednote{As printed; it should read ``orthogonal to $\nu^j$ for $j=1$ to $n$''. The vector $\nu^{n+1}$ of \er{26.6} is orthogonal to the weights $\nu^j$ of \er{26.2}, but $\nu^{n+1}\cdot e^j=1/\sqrt n$.} Now the point is that we can take
+\begin{equation}
+\nu^{n+1} = \frac1{\sqrt n}\,\Sigma
+\eqn{26.6}
+\end{equation}
+Then
+\begin{equation}
+\alpha^n = \sqrt2\,e^n
+\eqn{26.7}
+\end{equation}
+We could have guessed this from the Dynkin diagram by comparing with our form for the roots of $SO(2n+1)$. The only difference here is overall normalization of the roots and that the last root is longer than the others, rather than shorter. But you should now see the connection with the previous, somewhat cumbersome notation.
+
+So the roots are
+\begin{equation}
+\frac{\pm e^j\pm e^k}{\sqrt2}\ \text{ for }\,j\neq k\quad\text{and}\quad\pm\sqrt2\,e^j
+\eqn{26.8}
+\end{equation}
+or equivalently
+\begin{equation}
+\frac{\pm e^j\pm e^k}{\sqrt2}\ \text{ for all }j,k
+\eqn{26.9}
+\end{equation}
+
+The weights of the $2n$ dimensional representation are
+\begin{equation}
+\pm e^j/\sqrt2
+\eqn{26.10}
+\end{equation}
+so $D^1$ has highest weight
+\begin{equation}
+\mu^1 = e^1/\sqrt2
+\eqn{26.11}
+\end{equation}
+
+It is easy to see that the other fundamental representations have highest weight
+\begin{equation}
+\mu^j = \sum_{k=1}^je^k/\sqrt2
+\eqn{26.12}
+\end{equation}
+which is related to the antisymmetric tensor product of $j$ $D^1$s.
+
+% Source PDF 318
+\origpage{299}%
+\section{Tensors for \texorpdfstring{$Sp(2n)$}{Sp(2n)}}
+
+If we invent a tensor language in which the states of $D^1$ have a lower index (as in $SU(n)$), the tensor coefficients have upper indices and transform in the usual way
+\begin{equation}
+(T_a\,u)^\alpha = [T_a]^\alpha_\beta\,u^\beta
+\eqn{26.13}
+\end{equation}
+where $\alpha$ and $\beta$ run from 1 to $2n$. It is most convenient to write these in the tensor product notation we introduced in which $\alpha=(j,x)$ where $j$ runs from 1 to $n$ and $x$ from 1 to 2. Then $T_a$ are the generators of the defining representation, with the form
+\begin{equation}
+\epsilon_a\,[T_a]^{jx}_{ky} = \left(\vec S^j_k\;\vec\sigma^x_y+A^j_k\;\delta^x_y\right)
+\eqn{26.14}
+\end{equation}
+An arbitrary linear combination of $Sp(2n)$ generators has this form where the $\vec S$ are three independent real symmetric $n\times n$ matrices and $A$ is an antisymmetric $n\times n$ matrix. For example we could denote the generators as follows:
+\begin{equation}
+\begin{aligned}
+&[T_{\mu jj}]^{kx}_{\ell y} = \frac1{\sqrt2}\,\delta_{jk}\delta_{j\ell}\,[\sigma_\mu]_{xy}\ \text{ for }\mu=1\text{ to }3\\
+&[T_{\mu ij}]^{kx}_{\ell y} = \frac12\,\Bigl(\delta_{ik}\delta_{j\ell}+\delta_{jk}\delta_{i\ell}\Bigr)\,[\sigma_\mu]_{xy}\\
+&\hspace{6em}\text{for }\mu=1\text{ to }3\,,i\neq j\\
+&[T_{0ij}]^{kx}_{\ell y} = \frac i2\,\Bigl(\delta_{ik}\delta_{j\ell}-\delta_{jk}\delta_{i\ell}\Bigr)\,\delta_{xy}
+\end{aligned}
+\eqn{26.15}
+\end{equation}
+
+The complex conjugate representation, with a lower index transforms as
+\begin{equation}
+(T_a\,u)_\alpha = -[T_a]^\beta_\alpha\,u_\beta = -[T_a^*]^\alpha_\beta\,u_\beta
+\eqn{26.16}
+\end{equation}
+But this representation is pseudoreal, because
+\begin{equation}
+-[R]^{\alpha\alpha'}\,[T_a^*]^{\beta'}_{\alpha'}\,[R^{-1}]_{\beta'\beta} = [T_a]^\alpha_\beta
+\eqn{26.17}
+\end{equation}
+where
+\begin{equation}
+R^{jxky} = \delta_{jk}\,[\sigma_2]_{xy}
+\eqn{26.18}
+\end{equation}
+$R$ is antisymmetric, so the representation is pseudoreal. As we saw with the orthogonal groups, $R$ is an invariant tensor with two upper indices and $R^{-1}$ is an invariant tensor with two lower indices (they happen to have equal matrix elements in this case). Thus we need never consider tensors with lower indices, because we can always raise the lower indices and obtain tensors with the same information.
+
+% Source PDF 319
+\origpage{300}%
+Now we can use this tensor notation to analyze the irreducible representations as tensor products of the defining representation. The point is that tensor analysis looks very much like that in $SU(2n)$, except that the existence of the invariant tensors $R$ and $R^{-1}$ allows us to get rid of lower indices and to reduce antisymmetric combinations. For example, consider the tensor product $D^1\otimes D^1$, which explicitly looks like
+\begin{equation}
+u^\alpha\,v^\beta
+\eqn{26.19}
+\end{equation}
+The symmetric combination
+\begin{equation}
+S^{\alpha\beta}\equiv u^\alpha\,v^\beta+u^\beta\,v^\alpha
+\eqn{26.20}
+\end{equation}
+is irreducible because we cannot use $R$ to decompose it further. This has highest weight $2\nu^1$,\ednote{As printed; in the notation of this chapter the highest weight is $2\mu^1=\sqrt2\,e^1$, the highest of the roots \er{26.8}. Here $\nu^1$ is the $SU(n)$ weight of \er{26.2}.} so this is that adjoint representation. Note that the number of components is right:
+\begin{equation}
+\frac{2n(2n+1)}2 = 3\times\frac{n(n+1)}2+\frac{n(n-1)}2
+\eqn{26.21}
+\end{equation}
+But the antisymmetric combination
+\begin{equation}
+u^\alpha\,v^\beta-u^\beta\,v^\alpha
+\eqn{26.22}
+\end{equation}
+can be reduced, because the combination
+\begin{equation}
+O\equiv[R^{-1}]_{\beta\alpha}\,u^\alpha\,v^\beta
+\eqn{26.23}
+\end{equation}
+is a non-zero singlet. The combination
+\begin{equation}
+A^{\alpha\beta}\equiv u^\alpha\,v^\beta-u^\beta\,v^\alpha-\frac1n\,[R]^{\alpha\beta}\,[R^{-1}]_{\beta'\alpha'}\,u^{\alpha'}\,v^{\beta'}
+\eqn{26.24}
+\end{equation}
+satisfies
+\begin{equation}
+[R^{-1}]_{\beta\alpha}\,A^{\alpha\beta} = 0
+\eqn{26.25}
+\end{equation}
+because
+\begin{equation}
+[R^{-1}]_{\beta\alpha}\,R^{\alpha\beta} = \Tr\Bigl(R^{-1}R\Bigr) = 2n
+\eqn{26.26}
+\end{equation}
+Therefore $A^{\alpha\beta}$ is the irreducible representation $D^2$ and we can write the product in terms of irreducible combination as\ednote{The coefficient $1/n$ of the last term of \er{26.27} is as printed; it should be $1/(2n)$. Half of the subtraction in \er{26.24} is $R^{\alpha\beta}\,O/(2n)$, and contracting \er{26.27} with $[R^{-1}]_{\beta\alpha}$ must give back $O$. This was also checked numerically.}
+\begin{equation}
+u^\alpha\,v^\beta = \frac12\,S^{\alpha\beta}+\frac12\,A^{\alpha\beta}+\frac1n\,R^{\alpha\beta}\,O
+\eqn{26.27}
+\end{equation}
+
+% Source PDF 320
+\origpage{301}%
+It is sometimes useful to see all this explicitly in the tensor product notation. Here the discussion should remind you of our treatment of symmetry and antisymmetry in the spinor representations of the orthogonal groups. The point is that the matrix generators of $D^1$ provide an invariant tensor that describes how the adjoint representation appears in $D^1\otimes\overline{D^1}$. However, this tensor has one upper and one lower index. To find the invariant tensor in $D^1\otimes D^1$, we must raise the lower index with $R$. That is, if we multiply the generators on the right by $R$ which in the tensor product notation is just $\sigma_2$, we should get symmetric matrices with two upper indices. And this is right, because
+\begin{equation}
+\left(\vec S\cdot\vec\sigma+A\right)\sigma_2
+\eqn{26.28}
+\end{equation}
+is symmetric because in each term the factors in the two spaces have the same symmetry. In the same notation, one sees that $\sigma_2$ itself is the singlet in $D^1\otimes\overline{D^1}$,\ednote{The bar is as printed; with two upper indices, $\sigma_2$ is the singlet in $D^1\otimes D^1$. The singlet in $D^1\otimes\overline{D^1}$ is the unit matrix.} and that $D^2$ has the form
+\begin{equation}
+\left(\vec A'\cdot\vec\sigma+S'\right)\sigma_2
+\eqn{26.29}
+\end{equation}
+where $S'$ is constrained to be traceless.
+
+\problems
+
+\problem{26.A} Find a set of Cartan generators for $\vec\sigma\cdot\vec S+A$ that makes it obvious that this defining representation is the fundamental representation $\mu^1$.
+
+\problem{26.B} Find $D^1\otimes D^2$ in $Sp(6)$ using tensor methods. Find the dimensions of each of the irreducible representations that appear in the tensor product.

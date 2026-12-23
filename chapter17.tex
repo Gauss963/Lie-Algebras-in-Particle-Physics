@@ -1,0 +1,56 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 17 (book pages 221--224, source PDF 240--243)
+% Source PDF 240
+\chapter{Constituent Quarks}
+\origpage{221}%
+
+The color $SU(3)$ theory of hadrons is a genuinely strongly interacting theory. There is no obvious small parameter that we can use to express QCD predictions in a perturbation series. At present, first principles QCD calculations can be done only by large-scale computer evaluations of the functional integral. While such calculations have yielded important evidence that QCD can explain the spectrum of light hadrons, the analysis is far from complete. Given this complexity, it is remarkable that a simple non-relativistic quark-model gives a reasonable qualitative picture of light hadron masses. In this section, we will go over this picture briefly.
+
+\section{The nonrelativistic limit}
+
+If all the quarks had masses very large compared to the QCD parameter, $\Lambda$, we could justify the nonrelativistic quark model in a simple way. In that case, the QCD interaction would behave rather like ordinary electrodynamics, except for a few peculiarities associated with the non-Abelian behavior of the Gluons, as we discussed in the previous chapter. The baryons would simply be nonrelativistic bound states. We would be able to organize a calculation of the bound-state energies in an expansion in inverse powers of the large quark masses. The leading contribution would be simply the sum of the quark masses. In next order, there would be a contribution from the color interaction depending on the space wave function but independent of the quark spins. In the limit that the $u$, $d$ and $s$ are degenerate, we would have an approximate $SU(6)$ symmetry like that discussed in Chapter 15. The leading $SU(6)$-breaking spin dependent interactions would be suppressed by inverse powers of the masses, because they are all relativistic effects of color magnetism. The
+% Source PDF 241
+\origpage{222}%
+most important such effect for the ground state (which should be primarily an $\ell = 0$ state) would be the color magnetic moment interactions between the constituent quark spins.
+
+This picture works surprisingly well even though the quarks are light (though it must be supplemented to describe the pseudoscalar mesons --- not a surprise, because the pion is too light to be thought of as a nonrelativistic bound state). We do not understand why it works as well as it does, but let's see how it gives a picture of the masses of the ground states in the baryon and meson sectors, the $SU(6)$ 56 of baryons (the spin 1/2 octet and spin 3/2 decuplet) and the quark-antiquark bound states in the $6\otimes\bar6$ (the spin 1 and 0 octets and singlets).
+
+What is really interesting about this picture is the way the spin-dependent interactions work. If the ground-states are primarily $s$-wave, there will be no contribution from a single color-magnetic moment interaction. However, there will be important contributions from gluon exchange between quarks that depend on the relative orientation of the color dipoles. Except for the color factor, this interaction looks like that between electron magnetic moments, or between current loops. If two current loops are sitting on top of one another, the state in which the dipole moments are aligned has lower energy than the state in which they are paired (antiparallel).
+
+In both the baryon and the meson, the color force between pairs is attractive. Thus the magnetic moment interaction is like the magnetic moment interaction between an electron and a positron, with opposite charges (as explained in Chapter 16, it is the magic of color that allows each of the three pairs in the proton to behave as if they have ``opposite'' charges). Therefore aligned magnetic moments correspond to paired spins, and \emph{vice versa}. Thus we expect that the state in which the spins are paired has lower energy than the state in which they are aligned. Formally, there is a term in the Hamiltonian that looks like
+\begin{equation}
+\sum_{\substack{\mathrm{pairs}\\i,j}}\frac\kappa{m_im_j}\,\vec\sigma_i\cdot\vec\sigma_j
+\eqn{17.1}
+\end{equation}
+where the $\sigma$'s are the Pauli matrices acting on the spins and $\kappa$ is some function of the quark positions. The factors of $1/m_i$ are there because the color magnetic moment is inversely proportional to the quark mass. To the extent that the wave functions are independent of the type of quark (which they are in the $SU(3)$ limit) and quark spin (the limit we are considering), $\kappa$ is just a constant on the whole 56 or 35.
+
+The spin-spin interaction, \er{17.1}, makes the spin 1 mesons, in which the spins are aligned, heavier than the spin 0 mesons in which they are paired. It also makes the baryon decuplet, in which every pair is aligned, heavier
+% Source PDF 242
+\origpage{223}%
+than the octet, in which some spins are paired. In particular, if we ignore the mass differences between quarks it clearly just depends on the total spin, $\vec S$, because we can write it as
+\begin{equation}
+\begin{aligned}
+&\frac\kappa{m^2}\sum_{\substack{\mathrm{pairs}\\i,j}}\vec\sigma_i\cdot\vec\sigma_j\\
+&= \frac\kappa{2m^2}\left(\sum_{i,j}\vec\sigma_i\cdot\vec\sigma_j-\sum_j\vec\sigma_j\cdot\vec\sigma_j\right)\\
+&= \frac\kappa{2m^2}\left(4\vec S^{\,2}-3n\right)
+\end{aligned}
+\eqn{17.2}
+\end{equation}
+where $n = 3$ for baryons and 2 for mesons.
+
+The real beauty of this picture is that in the masses of the ground state particles, we see the quark mass dependence of the color magnetic interaction. For example, the splitting between $\Xi^*$ and $\Xi$ is smaller than the $\Delta$-$N$ splitting because it involves the heavier $s$ quarks. Likewise in the meson system, the $K^*$-$K$ splitting is smaller than the $\rho$-$\pi$ splitting for the same reason. The most amusing example along these lines is the $\Sigma$-$\Lambda$ splitting. These two baryons consist of the same quarks, one $u$, one $d$ and one $s$, and they have the same total spin. The difference is the way in which the spins are put together. In the $\Sigma$, because the isospin is 1, the $u$ and $d$ quarks are in a symmetric flavor state, and thus the spins must be aligned, because the state must also be symmetric in spin space. In the $\Lambda$, the isospin is 0, the $u$ and $d$ quarks are in an antisymmetric flavor state, and thus the spins are paired. The $\Lambda$ has lower energy because the color magnetic interaction between the lighter $u$ and $d$ quarks is more important.
+
+Furthermore, the ratio of $m_s$ to $m_{u,d}$ required is about the same in the mesons and the baryons. You will show this in problem 17.B.
+
+Although this simple picture was developed in the early days of QCD, it is still not known for certain whether its success is simply fortuitous, or whether it is telling us something important about QCD, or both! Probably, both. Certainly, there are reasons to believe that the picture is more complicated, because there are other ways of estimating the quark mass ratios that give very different results. But it is also true that the constituent quark model picture described in this chapter goes over very smoothly to a sensible description of mesons and baryons containing heavy $c$ and $b$ quarks. Thus even though, as explained in the last chapter, we cannot use more powerful symmetry arguments to understand these states because the symmetries are badly broken, we can still understand a lot about them by using the quark model directly. The simultaneous success of the constituent quark model for both
+% Source PDF 243
+\origpage{224}%
+heavy and light quark states convinces me that it does capture at least some important part of the physics of QCD bound states.
+
+\problems
+
+\problem{17.A} Suppose the quix, $Q$, described in (16.B) is a heavy spin zero particle. Then in the ground state $qq\overline Q$ bound states of an antiquix and two light quarks (any of $u$, $d$ or $s$), the only spin dependence should come from the light quarks (because the ground state presumably has orbital angular momentum zero). Discuss the spectrum of all the $qq\overline Q$ ground state particles, spin 0 and spin 1, giving their $SU(3)$ properties and their spins. \textbf{Hint:}\enspace In the ground state, we expect the space wave function of the two quarks to be symmetric under exchange.
+
+\problem{17.B} Estimate $m_{u,d}/m_s$ by comparing the $\rho-\pi$ mass splitting with the $K^*-K$ mass splitting. Make an independent estimate of the ratio using appropriate combinations of the $\Sigma^*$-$\Sigma$ and $\Sigma$-$\Lambda$. mass differences.
+
+\problem{*17.C} Discuss semiquantitatively the mass spectrum of baryon states with a single $c$ quark and a pair of light quarks (various combinations of $u$, $d$ and $s$). You will need to find some experimental information about some of these bound states to get started. You will also need to think about which of the formulas in this chapter you can trust in this context.

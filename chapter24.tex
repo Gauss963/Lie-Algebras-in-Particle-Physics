@@ -1,0 +1,228 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 24 (book pages 282--290, source PDF 301--309)
+% Source PDF 301
+\chapter{\texorpdfstring{$SO(10)$}{SO(10)}}
+\origpage{282}%
+
+$SU(5)$ is the only choice for a unifying algebra that makes use only of the matter particles that we actually see. However, it is not obvious that this is a necessary property. We know that the unifying symmetry, whatever it is (and assuming that it exists at all!) must be spontaneously broken to account for the differences in the interactions that we see. It could be that the process of spontaneous breaking gives a large mass to some of the matter particles of a representation, thus effectively removing them. The next simplest unification, based on the algebra $SO(10)$, adds just one such matter particle - a right-handed neutrino.
+
+\section{\texorpdfstring{$SO(10)$ and $SU(4)\times SU(2)\times SU(2)$}{SO(10) and SU(4) x SU(2) x SU(2)}}
+
+Let us begin the discussion of $SO(10)$ unification by considering \er{23.49} for $n=2$. This shows that the $SU(5)$ content of the spinor representations of $SO(10)$ is as follows:
+\begin{equation}
+\begin{aligned}
+D^5 &= [1]+[3]+[5] = 5+\overline{10}+1\,,\\[.6ex]
+D^4 &= [0]+[2]+[4] = 1+10+\overline5\,.
+\end{aligned}
+\eqn{24.1}
+\end{equation}
+Thus $D^5$ has the right $SU(5)$ content to describe the right-handed creation operator of a family of quarks and leptons, with the addition of one $SU(5)$ singlet. Likewise, $D^4$ behaves like the left-handed creation operators plus a singlet.
+
+Thus $SO(10)$ has the interesting feature that it incorporates all the creation operators of a single family into a single irreducible representation. Of course, it also incorporates an extra singlet which does not correspond to any
+% Source PDF 302
+\origpage{283}%
+of the particles that we have observed in the world. But we can hope that this extra particle will get a large mass in the spontaneous symmetry breaking process.
+
+The extra singlet is also related to the particles that we actually observe in an interesting way. When we include it, we can restore the parity symmetry that is lost in $SU(5)$. To see what is happening, let us examine another subgroup of $SO(10)$.
+
+The $SU(5)$ subalgebra of $SO(10)$ is regular, but not maximal. It is obtained by removing one of the circles from the Dynkin diagram. To find the regular maximal subalgebras, consider the extended Dynkin diagram:
+\begin{equation}
+\diagram{fig24-2}
+\eqn{24.2}
+\end{equation}
+If we remove the circle labeled with the $\times$, the diagram falls apart into $SU(2)\times SU(2)\times SU(4)$. The $SU(2)\times SU(2)$ is the same algebra as $SO(4)$, and the $SU(4)$ is the same as $SO(6)$. Thus this is the subalgebra of the 10 dimensional rotation generators which are block diagonal on 4 and 6 dimensional subspaces.
+
+We can use the Dynkin diagrams rather directly to see how the spinor representations transform under the subgroup. The weights of $D^5$ are
+\begin{equation}
+\sum_{i=1}^5\eta_ie^i/2\,,\quad\text{where}\quad\prod_{i=1}^5\eta_i = 1
+\eqn{24.3}
+\end{equation}
+from \er{22.5}-\er{22.7}. We know from the form of the extended Dynkin diagram that the $SU(4)$ (or $SO(6)$) subgroup has roots $\alpha^1$, $\alpha^2$, and $\alpha^0$ (the lowest root). Explicitly
+\begin{equation}
+\alpha^1 = e^1-e^2\,,\qquad\alpha^2 = e^2-e^3\,,\qquad\alpha^0 = -e^1-e^2\,.
+\eqn{24.4}
+\end{equation}
+Thus the roots of the $SU(4)$ subalgebra are entirely in the three dimensional subspace of the weight space formed by the first three components. The weights, \er{24.3}, decompose into two copies of each of the two spinor representations of $SO(6)$, one for $\eta_1\eta_2\eta_3=1$, the other for $\eta_1\eta_2\eta_3=-1$.
+
+The $SU(2)\times SU(2)$ (or $SO(4)$) subgroup corresponds to the roots
+\begin{equation}
+\alpha^4 = e^4-e^5\,,\qquad\alpha^5 = e^4+e^5
+\eqn{24.5}
+\end{equation}
+% Source PDF 303
+\origpage{284}%
+in the two dimensional subspace formed by the last two components of the weight space. $\alpha^4$ generates an $SU(2)$ under which the weights\ednote{Equations \er{24.6} and \er{24.7} are as printed. The weights of the doublets are half of these, $\pm(e^4-e^5)/2$ and $\pm(e^4+e^5)/2$, as they are written in \er{24.8} and \er{24.9}; $\pm(e^4-e^5)$ and $\pm(e^4+e^5)$ are the roots of the two $SU(2)$s.}
+\begin{equation}
+\pm(e^4-e^5)
+\eqn{24.6}
+\end{equation}
+form a doublet. $\alpha^5$ generates an $SU(2)$ under which the weights
+\begin{equation}
+\pm(e^4+e^5)
+\eqn{24.7}
+\end{equation}
+form a doublet. Thus, the weights
+\begin{equation}
+\sum_{i=1}^3\left(\eta_ie^i\right)/2\pm(e^4+e^5)/2\qquad\text{for}\qquad\prod_i\eta_i = 1
+\eqn{24.8}
+\end{equation}
+are associated with a representation of the $SO(6)\times SO(4)$ subalgebra which transforms like a spinor under the $SO(6)$ (or equivalently, the 4 of $SU(4)$), like a singlet under the $SU(2)$ associated with $\alpha^4$ and like a doublet under the $SU(2)$ associated with $\alpha^5$ (we will call this $SU(2)'$ to distinguish it from the first $SU(2)$). Thus, under the $SU(4)\times SU(2)\times SU(2)'$ subgroup, \er{24.8} is a $(4,1,2)$.
+
+The weights
+\begin{equation}
+\sum_{i=1}^3\left(\eta_ie^i\right)/2\pm(e^4-e^5)/2\qquad\text{for}\qquad\prod_i\eta_i = -1
+\eqn{24.9}
+\end{equation}
+transform like the complex conjugate spinor under the $SO(6)$ (or equivalently, the $\overline4$ of $SU(4)$), like a doublet under the $SU(2)$ associated with $\alpha^4$ and like a singlet under the $SU(2)$ associated with $\alpha^5$. Thus, under the $SU(4)\times SU(2)\times SU(2)'$ subgroup, \er{24.9} is a $(\overline4,2,1)$.
+
+Thus
+\begin{equation}
+D^5\to(4,1,2)\oplus(\overline4,2,1)
+\eqn{24.10}
+\end{equation}
+under $SU(4)\times SU(2)\times SU(2)'$. It then follows that the complex conjugate representation, $D^4$, is
+\begin{equation}
+D^4\to(\overline4,1,2)\oplus(4,2,1)
+\eqn{24.11}
+\end{equation}
+
+The $SU(4)$ in $SU(4)\times SU(2)\times SU(2)$ contains color $SU(3)$. Each 4 is a $3\oplus1$ under $SU(3)$. Each $\overline4$ is a $\overline3\oplus1$. Comparing \er{24.10} with \er{18.13}, you can see in more detail how the $SO(10)$ unification works. The weak interaction $SU(2)$ in \er{18.13} must be identified with the $SU(2)$ subgroup of $SO(10)$. Under it, the creation operators for the right-handed antiquarks and
+% Source PDF 304
+\origpage{285}%
+the right-handed positron and antineutrino transform as doublets. Under the $SU(2)'$ of $SO(10)$, the creation operators for the right-handed quarks are a doublet, and there is another doublet comprising the creation operators for the right-handed electron and a neutral particle. This $SU(2)'$ is a mirror image of the weak interaction $SU(2)$. If we look at the creation operators for the left-handed fields, in the representation $D^4$, the antiquarks will be a doublet under $SU(2)'$, just as the right-handed antiquarks are a doublet under $SU(2)$ in $D^5$. Thus we should identify the neutral partner of the right-handed electron in the $SU(2)'$ doublet as a right-handed neutrino, the looking-glass version of the left-handed neutrino.
+
+The $SO(10)$ unification thus restores the mirror symmetry of the theory that was lost completely in $SU(5)$. Of course, physics is not mirror symmetric. Parity is violated. The right-handed neutrino has never been seen. If $SO(10)$ unification is to describe the world, there must be some symmetry breaking that makes the right-handed neutrino and the particles associated with the $SU(2)'$ generators (and indeed, all the other $SO(10)$ generators except those of the $SU(3)\times SU(2)\times U(1)$ subgroup) very heavy.
+
+\section{* Spontaneous breaking of \texorpdfstring{$SO(10)$}{SO(10)}}
+
+The spontaneous breaking of $SO(10)$ down to $SU(3)\times SU(2)\times U(1)$ can be considered in several steps. First one can ask, how can we break $SO(10)$ down to $SU(5)$? Then we can ask, what $SO(10)$ representation contains the 24 of $SU(5)$ that we use to break the $SU(5)$ subgroup down further to $SU(3)\times SU(2)\times U(1)$? Finally, we can ask what $SO(10)$ representation contains the 5 and 45 of $SU(5)$ that we use to break the $SU(3)\times SU(2)\times U(1)$ down to the $U(1)$ of electric charge?
+
+\section{* Breaking \texorpdfstring{$SO(10)\to SU(5)$}{SO(10) -> SU(5)}}
+
+The simplest representation that can break $SO(10)$ to $SU(5)$ is the 16 (or $\overline{16}$) This is evident from \er{24.1}. Because the 16 has a component that transforms as a singlet under the $SU(5)$ subgroup, if that component has a vacuum value, the $SO(10)$ symmetry will be spontaneously broken down to $SU(5)$. In the first discussion of $SO(10)$, this representation was used. However, there is something slightly unattractive about it. It cannot be used (at least at the classical level) to give a large mass to the right- handed neutrino. It is important to have some mechanism for getting rid of the right-handed neutrino. It has not been seen, and if it were present, it would cause problems for both particle physics and for cosmology. The original discussion of $SO(10)$ assumed the
+% Source PDF 305
+\origpage{286}%
+existence of an $SO(10)$ singlet neutrino, in addition to the 16. Then the 16 Higgs representation could be used to put the right-handed neutrino together with this extra singlet into a massive particle, thus eliminating the unseen right-handed neutrino from the low-energy particle spectrum.
+
+What is unattractive about this is that the addition of the extra singlet may be a step backwards. The $SU(5)$ model already unified the right-handed particles in two irreducible representations. The $SO(10)$ model without the extra singlet, with all the particles of the lightest family in a single irreducible representation, is perhaps more ``unified,'' but with the extra singlet, it seems like an unnecessary complication of the original $SU(5)$ model. Is it possible to eliminate the right-handed neutrino without adding a singlet? The answer is yes, with a slightly peculiar twist. One can treat the right-handed neutrino as its own antiparticle, and find a Higgs in the tensor product of two 16's that is responsible for its mass. The vacuum value of the Higgs representation must be an $SU(5)$ singlet, as before, so that it can give mass to the $SU(5)$ singlet right-handed neutrino.
+
+The tensor product of two 16s is
+\begin{equation}
+10\oplus120\oplus126
+\eqn{24.12}
+\end{equation}
+where the 10 is the $SO(10)$ vector, the 120 is an antisymmetric three index tensor, and the 126 is a complex self-dual five index tensor. The 10 and 126 appear symmetrically in the tensor product of the two 16s (because the two 16s are the same representation, their tensor product can be classified according to representations of $S_2$), while the 120 appear antisymmetrically. Then we can easily figure out the $SU(5)$ content of each of these representations by doing the tensor product of $D^5$ in \er{24.1} with itself. The antisymmetric part is
+\begin{equation}
+\begin{gathered}
+(5+\overline{10}+1)\otimes(5+\overline{10}+1)_{AS}\\
+= (5\otimes5)_{AS}\oplus(\overline{10}\otimes\overline{10})_{AS}\oplus(5\otimes\overline{10})\oplus(5\otimes1)\oplus(\overline{10}\otimes1)\\
+= 10\oplus45\oplus\overline5\oplus\overline{45}\oplus5\oplus\overline{10}
+\end{gathered}
+\eqn{24.13}
+\end{equation}
+Note that this is a real representation. The symmetric part is
+\begin{equation}
+\begin{gathered}
+(5+\overline{10}+1)\otimes(5+\overline{10}+1)_S\\
+= (5\otimes5)_S\oplus(\overline{10}\otimes\overline{10})_S\oplus(1\otimes1)_S\oplus(5\otimes\overline{10})\oplus(5\otimes1)\oplus(\overline{10}\otimes1)\\
+= 15\oplus5\oplus50\oplus1\oplus\overline5\oplus\overline{45}\oplus5\oplus\overline{10}
+\end{gathered}
+\eqn{24.14}
+\end{equation}
+% Source PDF 306
+\origpage{287}%
+Since the 10 is $5+\overline5$, the 126 is
+\begin{equation}
+15\oplus50\oplus1\oplus\overline{45}\oplus5\oplus\overline{10}
+\eqn{24.15}
+\end{equation}
+This representation is complex, and it contains the $SU(5)$ singlet component that we want to give the right-handed neutrino a mass. This is particularly useful, because an $SU(5)$ singlet vacuum value cannot give mass to any of the other particles, because their masses require a vacuum value that breaks $SU(2)\times U(1)$. Thus if the vacuum value of the $SU(5)$ singlet component of the 126 is very large, it will give a large mass to the right-handed neutrino, but all the other matter particles will remain massless until we turn on vacuum value for the Higgs that breaks $SU(2)\times U(1)$. This vacuum value can be much smaller (and indeed, as in $SU(5)$ is has to be if the couplings are to come out correctly), which explains why we don't see the right-handed neutrino --- it is much heavier than all the other fermions.
+
+Either with the 126 or the 16 and an extra singlet, we get rid of the right-handed neutrino and break the $SO(10)$ symmetry down to $SU(5)$, we can then discuss the further breaking of $SU(5)$ by asking what $SO(10)$ representations contain the $SU(5)$ representations that we discussed for the breaking of $SU(5)$.
+
+\section{* Breaking \texorpdfstring{$SO(10)\to SU(3)\times SU(2)\times U(1)$}{SO(10) -> SU(3) x SU(2) x U(1)}}
+
+As in $SU(5)$, the obvious representation to consider is the adjoint representation, the 45 dimensional representation, $D^2$, which is a real two-index antisymmetric tensor. Let us ask how this $SO(10)$ representation transforms under $SU(5)$. We can find this by noting that the antisymmetric tensor product of two 10s is a 45. Since the 10 is $5\oplus\overline5$, the 45 is
+\begin{equation}
+45\to24+10+\overline{10}+1
+\eqn{24.16}
+\end{equation}
+This is encouraging. Because \er{24.16} contains an $SU(5)$ 24, we might expect to find a possible vacuum value that breaks $SO(10)$ to $SU(3)\times SU(2)\times U(1)$.
+
+It is not quite that simple, however. The most general possible vacuum value for the antisymmetric tensor can be brought, by an $SO(10)$ transforma%
+% Source PDF 307
+\origpage{288}%
+tion into the following canonical form:
+\begin{equation}
+\begin{pmatrix}
+0&a_1&0&0&0&0&0&0&0&0\\
+-a_1&0&0&0&0&0&0&0&0&0\\
+0&0&0&a_2&0&0&0&0&0&0\\
+0&0&-a_2&0&0&0&0&0&0&0\\
+0&0&0&0&0&a_3&0&0&0&0\\
+0&0&0&0&-a_3&0&0&0&0&0\\
+0&0&0&0&0&0&0&a_4&0&0\\
+0&0&0&0&0&0&-a_4&0&0&0\\
+0&0&0&0&0&0&0&0&0&a_5\\
+0&0&0&0&0&0&0&0&-a_5&0
+\end{pmatrix}
+\eqn{24.17}
+\end{equation}
+The only way this can commute with $SU(3)\times SU(2)\times U(1)$ is if two of the $a$s, say $a_1$ and $a_2$ are equal, and the other three $a$s are equal, so that the vacuum value has the form
+\begin{equation}
+\begin{pmatrix}a_1\,I_2\,i\sigma_2&0\\0&a_3\,I_3\,i\sigma_2\end{pmatrix}
+\eqn{24.18}
+\end{equation}
+where the first block is $4\times4$, written as a tensor product of two two- dimensional spaces, and the second is $6\times6$, written similarly as tensor product of two- and three-dimensional spaces. This commutes with matrices of the form
+\begin{equation}
+\begin{pmatrix}A_2+\sigma_2\,S_2&0\\0&A_3+\sigma_2\,S_3\end{pmatrix}
+\eqn{24.19}
+\end{equation}
+where the $A$s are antisymmetric and the $S$s are symmetric matrices in the appropriate spaces. The $A_2+\sigma_2\,S_2$ generate an $SU(2)\times U(1)$, while the $A_3+\sigma_2\,S_3$ generate an $SU(3)\times U(1)$. There is an extra $U(1)$ here that we do not want, but it is broken by the vacuum value of the 16 or 126. Thus together with the 16 or 126, the 45 can do the required symmetry breaking down to $SU(3)\times SU(2)\times U(1)$.
+
+There are other options for the $SO(10)$ breaking. We will just mention one. The symmetry can be broken by the vacuum value of a 54, a real traceless, symmetric tensor. This is also simple to analyze, because like the 45, it can be brought into a simple canonical form by an $SO(10)$ transformation.
+% Source PDF 308
+\origpage{289}%
+In fact, this is even simpler --- the 54 can be diagonalized
+\begin{equation}
+\begin{pmatrix}
+a_1&0&0&0&0&0&0&0&0&0\\
+0&a_2&0&0&0&0&0&0&0&0\\
+0&0&a_3&0&0&0&0&0&0&0\\
+0&0&0&a_4&0&0&0&0&0&0\\
+0&0&0&0&a_5&0&0&0&0&0\\
+0&0&0&0&0&a_6&0&0&0&0\\
+0&0&0&0&0&0&a_7&0&0&0\\
+0&0&0&0&0&0&0&a_8&0&0\\
+0&0&0&0&0&0&0&0&a_9&0\\
+0&0&0&0&0&0&0&0&0&a_{10}
+\end{pmatrix}
+\eqn{24.20}
+\end{equation}
+where
+\begin{equation}
+\sum_{j=1}^{10}a_j = 0
+\eqn{24.21}
+\end{equation}
+The only way this can commute with $SU(3)\times SU(2)\times U(1)$ is if four of the $a$s are equal, so that there is an unbroken $SO(4)$ that contains the $SU(2)\times U(1)$, and the other six $a$s are equal, so that there is an unbroken $SO(6)$ that contains $SU(3)$. Thus a vacuum value for the 54 that preserves $SU(3)\times SU(2)\times U(1)$ automatically preserves a larger symmetry, $SO(6)\times SO(4)$, which is in fact just the $SU(2)\times SU(2)\times SU(4)$ subgroup that we discussed at the beginning of this section. But in fact, this is really all we need from the 54. The 16 or 126 vacuum value breaks the $SU(2)\times SU(2)\times SU(4)$ the rest of the way down to $SU(3)\times SU(2)\times U(1)$.
+
+\section{* Breaking \texorpdfstring{$SO(10)\to SU(3)\times U(1)$}{SO(10) -> SU(3) x U(1)}}
+
+Finally, we can think about what $SO(10)$ representations can be responsible for breaking $SU(2)\times U(1)$ and giving mass to the quarks and leptons. We have seen that these must contain a 5 or 45 of $SU(5)$ and they should be contained in the tensor product of two 16s, \er{24.12}. You can see that all three of the representations in $16\times16$ can do the job. Each gives a somewhat different pattern of mass relations among the particles of different charges and colors.
+
+\section{* Lepton number as a fourth color}
+
+There is one more thing that is worth mentioning about the $SU(2)\times SU(2)'\times SU(4)$ subgroup of $SO(10)$. This algebra is interesting because it is the
+% Source PDF 309
+\origpage{290}%
+smallest that contains the $SU(3)\times SU(2)\times U(1)$ symmetry in a \textbf{semisimple} algebra. This is physically interesting, because it leads automatically to the quantization of electric charge. A simple algebra is not necessary for charge quantization, because it is only $U(1)$ factors that are not constrained by commutation relations. As we mentioned above, the $SU(2)'$ factor is a right-handed version of the electroweak $SU(2)$, so that in this model, the left-handed nature of the electroweak interactions is picked out not by the algebra, but by the vacuum --- by whatever spontaneously breaks $SU(2)'$ much more strongly than $SU(2)$. But the $SU(4)$ is also quite interesting. One can think of it as treating lepton number as a fourth color. The neutrino is part of an $SU(4)$ 4 with the three colors of $u$ quarks, and the electron is part of an $SU(4)$ 4 with the three colors of $d$ quarks. It is only the spontaneous symmetry breaking, which leaves the color $SU(3)$ subgroup unbroken, that distinguishes leptons from quarks.\fn{This idea, along with the $SU(4)\times SU(2)\times SU(2)$ model, was an important precursor to unification, discussed in J. Pati and A. Salam, Phys.\ Rev.\ \textbf{D 10} (1974) 275.}
+
+\problems
+
+\problem{24.A} Show that the matrices
+\[
+\frac12\vec\sigma\,,\;\frac12\vec\tau\,,\;\frac12\vec\eta\,,\;\frac12\vec\sigma\rho_1\,,\;\frac12\vec\tau\rho_2\,,\;\frac12\vec\eta\rho_3\,,\;\frac12\vec\sigma\vec\tau\rho_3\,,\;\frac12\vec\tau\vec\eta\rho_1\,,\;\frac12\vec\eta\vec\sigma\rho_2\,,
+\]
+where $\vec\sigma$, $\vec\tau$, $\vec\eta$ and $\vec\rho$ are independent sets of Pauli matrices, generate a spinor representation of $SO(10)$. Find an $SU(2)\times SU(2)\times SU(4)$ subgroup in which one of the $SU(2)$ factors is generated by the subset $\vec\eta\,(1+\rho_3)/4$.
+
+\problem{24.B} What is the dimension of the $SO(10)$ representation with highest weight $2\mu^5$. How do you know? Hint: consider $D^5\otimes D^5$.
