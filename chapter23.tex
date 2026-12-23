@@ -1,0 +1,444 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 23 (book pages 270--281, source PDF 289--300)
+% Source PDF 289
+\chapter{\texorpdfstring{$SU(n)\subset SO(2n)$}{SU(n) in SO(2n)}}
+\origpage{270}%
+
+In order to discuss the embedding of $SU(n)$ in $SO(2n)$ efficiently, we will introduce another language for talking about the spinor representations --- Clifford algebras.
+
+\section{Clifford algebras}
+
+A Clifford algebra is a set of operators satisfying the following anticommutation relations:
+\begin{equation}
+\{\Gamma_j,\Gamma_k\} = 2\,\delta_{jk}\,,\quad\text{for $j,k=1$ to $N$}
+\eqn{23.1}
+\end{equation}
+If you are given such a set of operators, you can immediately construct a representation of $SO(N)$ as follows:
+\begin{equation}
+M_{jk} = \frac1{4i}\,[\Gamma_j,\Gamma_k]
+\eqn{23.2}
+\end{equation}
+It is easy to check, using the Jacobi identity, that the $M_{jk}$ have the commutation relations of $SO(N)$, and furthermore that the $\Gamma$s are a set of tensor operators transforming according to the $N$ dimensional representation of $SO(N)$, satisfying
+\begin{equation}
+[M_{jk},\Gamma_\ell] = i\,\Bigl(\delta_{j\ell}\,\Gamma_k-\delta_{k\ell}\,\Gamma_j\Bigr) = \Gamma_m\,[M^{D^1}_{jk}]_{m\ell}
+\eqn{23.3}
+\end{equation}
+where
+\begin{equation}
+[M^{D^1}_{jk}]_{\ell m} = -i\Bigl(\delta_{j\ell}\,\delta_{km}-\delta_{jm}\,\delta_{k\ell}\Bigr)
+\eqn{23.4}
+\end{equation}
+generate the vector representation, $D^1$, with highest weight $\mu^1$.
+
+% Source PDF 290
+\origpage{271}%
+For $SO(2n+1)$ it is straightforward to find a Clifford algebra that gives the spinor representation we constructed. It is
+\begin{equation}
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c@{\qquad}c}
+\Gamma_1 = \sigma^1_2\sigma^2_3\cdots\sigma^n_3 & \Gamma_2 = -\sigma^1_1\sigma^2_3\cdots\sigma^n_3\\
+\Gamma_3 = \sigma^2_2\cdots\sigma^n_3 & \Gamma_4 = -\sigma^2_1\cdots\sigma^n_3\\
+\multicolumn{2}{c}{\cdots}\\
+\Gamma_{2n-1} = \sigma^n_2 & \Gamma_{2n} = -\sigma^n_1\\
+\multicolumn{2}{c}{\Gamma_{2n+1} = \sigma^1_3\sigma^2_3\cdots\sigma^n_3}
+\end{array}
+\eqn{23.5}
+\end{equation}
+Notice that the product
+\begin{equation}
+\Gamma_1\Gamma_2\cdots\Gamma_{2n+1} = i^n
+\eqn{23.6}
+\end{equation}
+is proportional to the identity element.
+
+There is a connection of this with $SO(2n+2)$, even though we don't have enough elements in the Clifford algebra to generate it. These elements of the Clifford algebra are actually proportional to $M_{j,2n+2}$ in the spinor representation that we constructed. These generators transform like the components of a vector under the $SO(2n+1)$ subgroup of $SO(2n+2)$.
+
+While we cannot construct a representation of the $SO(2n+2)$ algebra from this Clifford algebra (at least, we cannot use \er{23.2} to construct the generators because we do not have enough $\Gamma$s), we can construct the $SO(2n)$ algebra just by leaving out $\Gamma_{2n+1}$. But the resulting representation is reducible, because there is a nontrivial matrix that commutes with all of the generators --- namely $\Gamma_{2n+1}$ itself ---
+\begin{equation}
+\Gamma_{2n+1} = (-i)^n\,\Gamma_1\Gamma_2\cdots\Gamma_{2n} = \prod_{j=1}^n\,\sigma^j_3
+\eqn{23.7}
+\end{equation}
+We can use this to construct projection operators onto the two invariant subspaces that transform according to the irreducible representations, $D^{n-1}$ and $D^n$.
+\begin{equation}
+\begin{aligned}
+&\frac12\Bigl(1-\Gamma_{2n+1}\Bigr)\quad\text{projects onto}\quad D^{n-1}\\
+&\frac12\Bigl(1+\Gamma_{2n+1}\Bigr)\quad\text{projects onto}\quad D^n
+\end{aligned}
+\eqn{23.8}
+\end{equation}
+because $\prod_{j=1}^n\,\sigma^j_3$ is $-1$ on the first subspace and $+1$ on the second.
+
+% Source PDF 291
+\origpage{272}%
+\section{\texorpdfstring{$\Gamma_m$ and $R$}{Gamma\_m and R} as invariant tensors}
+
+The main reason that the Clifford algebra construction is useful is that $\Gamma$s are a set of invariant tensors (see \er{23.3}. For that reason, we can use it to help with the process of Clebsch-Gordan decomposition of products of spinors. Let us return to $SO(2n+1)$ and write out the commutation relation \er{23.3} in terms of components --- it looks like
+\begin{equation}
+\begin{gathered}
+[M_{jk}]_{xz}\,[\Gamma_\ell]_{zy}-[M^*_{jk}]_{yz}\,[\Gamma_\ell]_{xz}\\
+{+}[M^{D^1}_{jk}]_{\ell m}\,[\Gamma_m]_{xy} = 0
+\end{gathered}
+\eqn{23.9}
+\end{equation}
+Thus $[\Gamma_\ell]_{xy}$ is an invariant tensor in which the $x$ index transforms like the spinor representation, $D^n$, the $y$ index like the conjugate representation, $\overline D^n$, and the $\ell$ like the vector representation, $D^1$. Of course, we know that in $SO(2n+1)$ the representation $\overline D^n$ is equivalent to $D^n$ by a similarity transformation involving the matrix $R$, but in this form for the $\Gamma$s, we have not done the similarity transformation, it is the $\overline D^n$ matrices that appear explicitly. We could put in the transformation explicitly. Suppose we do that using
+\begin{equation}
+-M^*_{jk} = -M^T_{jk} = R^{-1}\,M_{jk}\,R
+\eqn{23.10}
+\end{equation}
+It is useful to write this in terms of upper and lower indices. If the matrix elements of the generators of $D^n$ (say) are written as
+\begin{equation}
+[M_{jk}]^x_y
+\eqn{23.11}
+\end{equation}
+where $x$ refers to the row (the first index of the matrix) and $y$ to the column (the second index), then $R$ behaves as an invariant tensor with two upper indices. We showed this in chapter 21, but let's do it again. If we multiply on the left by $R$ and put the indices in, \er{23.10} becomes
+\begin{equation}
+-R^{xz}\,[M_{jk}]^y_z = [M_{jk}]^x_z\,R^{zy}
+\eqn{23.12}
+\end{equation}
+or in prettier form
+\begin{equation}
+[M_{jk}]^x_z\,R^{zy}+[M_{jk}]^y_z\,R^{xz} = 0
+\eqn{23.13}
+\end{equation}
+which is the statement that $R^{xy}$ is an invariant tensor
+
+The elements of the Clifford algebra have one upper and one lower index, like the $M_{jk}$s
+\begin{equation}
+[\Gamma_j]^x_y
+\eqn{23.14}
+\end{equation}
+These do not have a definite symmetry property (or more precisely, $\Gamma_j$ has different symmetry for different values of $j$ and these properties depend on
+% Source PDF 292
+\origpage{273}%
+the basis) because the upper and lower indices are different kinds of objects so it doesn't make any sense to interchange them. But by multiplying by $R$, we raise the lower index
+\begin{equation}
+[\Gamma_j\,R]^{xy} = [\Gamma_j]^x_z\,R^{zy}
+\eqn{23.15}
+\end{equation}
+This object can and does have definite symmetry.
+
+Now let us rewrite the commutation relation of $M_{jk}$ with $\Gamma_\ell$ with upper and lower indices
+\begin{equation}
+\begin{gathered}
+[M_{jk}]^x_z\,[\Gamma_\ell]^z_y+[R^{-1}\,M_{jk}\,R]^y_z\,[\Gamma_\ell]^x_z\\
+{+}[M^{D^1}_{jk}]_{\ell m}\,[\Gamma_m]^x_y = 0
+\end{gathered}
+\eqn{23.16}
+\end{equation}
+which we can rewrite by multiplying by $R^{yw}$ and summing over $y$\ednote{In the first line of \er{23.17}, $[\Gamma_\ell]^{xz}$ should be $[\Gamma_\ell]^x_z$, as in \er{23.16}; $\Gamma_\ell$ has one upper and one lower index.}
+\begin{equation}
+\begin{gathered}
+[M_{jk}]^x_z\,[\Gamma_\ell\,R]^{zw}+[R^T\,R^{-1}\,M_{jk}\,R]^w_z\,[\Gamma_\ell]^{xz}\\
+{+}[M^{D^1}_{jk}]_{\ell m}\,[\Gamma_m\,R]^{xw}\\
+= [M_{jk}]^x_z\,[\Gamma_\ell\,R]^{zw}+[R^T\,R^{-1}\,M_{jk}]^w_z\,[\Gamma_\ell\,R^T]^{xz}\\
+{+}[M^{D^1}_{jk}]_{\ell m}\,[\Gamma_m\,R]^{xw}\\
+= [M_{jk}]^x_z\,[\Gamma_\ell\,R]^{zw}+[M_{jk}]^w_z\,[\Gamma_\ell\,R]^{xz}\\
+{+}[M^{D^1}_{jk}]_{\ell m}\,[\Gamma_m\,R]^{xw} = 0
+\end{gathered}
+\eqn{23.17}
+\end{equation}
+In the last step we have used the fact that $R$ is either symmetric or antisymmetric, so I can replace the two $R^T$s by two $R$s. Thus it is the product $\Gamma_\ell\,R$ that is an invariant tensor in the space $D^n\otimes D^n\otimes D^1$. These products must be either symmetric or antisymmetric in exchange of the identical $D^n$ labels, unlike the $\Gamma$s themselves. This will seem familiar to those of you who have studied the Dirac equation, where something similar happens with the Dirac $\gamma$ matrices.
+
+To see whether $\Gamma_j\,R$ is symmetric or antisymmetric, we can check any $\Gamma_j$. The easiest is $\Gamma_{2n+1}$ which is just a product of $\sigma_3$s in all the spaces. When we multiply by $R$, the result is a kind of mirror image of $R$, where, up to factors of $i$, the $\sigma_1$s and $\sigma_2$s are simply interchanged. If we define
+\begin{equation}
+R^T = \eta_R\,R\qquad\text{and}\qquad(\Gamma_jR)^T = \eta_{\Gamma R}\,\Gamma_jR
+\eqn{23.18}
+\end{equation}
+then
+\begin{equation}
+\eta_R\cdot\eta_{\Gamma R} = (-1)^n
+\eqn{23.19}
+\end{equation}
+% Source PDF 293
+\origpage{274}%
+because in each two dimensional subspace, there is a $\sigma_1$ in either $R$ or $\Gamma_{2n+1}R$ and a $\sigma_2$ in the other. Since we know that
+\begin{equation}
+\eta_R = (-1)^{n(n+1)/2}
+\eqn{23.20}
+\end{equation}
+we find that
+\begin{equation}
+\eta_{\Gamma R} = (-1)^{n(n-1)/2}
+\eqn{23.21}
+\end{equation}
+
+\section{Products of \texorpdfstring{$\Gamma$}{Gamma}s}
+
+The reason that it is sometimes better to stick to the $\Gamma$s rather than using the symmetric $\Gamma\,R$s, is that matrix products of the $\Gamma$s also yield invariant tensors. These products have one upper and one lower index, so like $\Gamma_j$ they live in the space $D^n\otimes\overline D^n$, and we can use them to complete the process of Clebsch-Gordan decomposition. For example, consider the commutator, $[\Gamma_j,\Gamma_k]$. We already know that this is proportional to $M_{jk}$, which is an antisymmetric tensor operator. But we could also conclude this using the Jacobi identity:\ednote{In the last term of \er{23.22}, $\Gamma'_m$ should be $\Gamma_{m'}$, the summation index of $[M^{D^1}_{jk}]_{m'm}$.}
+\begin{equation}
+\begin{aligned}
+&[M_{jk},[\Gamma_\ell,\Gamma_m]] = [[M_{jk},\Gamma_\ell]\,,\Gamma_m]+[\Gamma_\ell,[M_{jk},\Gamma_m]]\\
+&= [\Gamma_{m'},\Gamma_m]\,[M^{D^1}_{jk}]_{m'\ell}+[\Gamma_\ell,\Gamma'_m]\,[M^{D^1}_{jk}]_{m'm}
+\end{aligned}
+\eqn{23.22}
+\end{equation}
+which means that $[\Gamma_j,\Gamma_k]$ transforms like the antisymmetric tensor product of two vectors.
+
+More generally the interesting combinations are the products that are antisymmetric in the vector indices, defined as a sum over permutations of the indices. For $m\leq n$, define
+\begin{equation}
+\Gamma_{[j_1}\Gamma_{j_2}\cdots\Gamma_{j_m]}\equiv\frac1{m!}\sum_{P\left(\begin{smallmatrix}k_1\cdots k_m\\j_1\cdots j_m\end{smallmatrix}\right)}\pm\Gamma_{k_1}\Gamma_{k_2}\cdots\Gamma_{k_m}
+\eqn{23.23}
+\end{equation}
+with the $-$ sign for the odd permutations. The other combinations are not interesting because the anticommutator of two $\Gamma$s can be eliminated using the Clifford algebra. The Jacobi identity can be used in exactly the same way to show that this transforms like an antisymmetric tensor with $m$ vector indices. Of course, we don't really have to do this complicated sum because the Clifford algebra guarantees that the $\Gamma_j$ anticommute for different values of $j$, so really all the sum is doing is ensuring that no two indices are the same.
+
+We do not get any new matrices for $m>n$, because of the fact that the product of all $2n{+}1$ $\Gamma$s is proportional to the identity, so the antisymmetric product of $n{+}\kappa$ $\Gamma$s is related to the antisymmetric product of $n{-}\kappa{+}1$ $\Gamma$s.
+
+% Source PDF 294
+\origpage{275}%
+The product $\Gamma_{[j_1}\Gamma_{j_2}\cdots\Gamma_{j_\mu]}$ tells us explicitly how the antisymmetric $\mu$ index tensor appears in the tensor product $D^n\otimes\overline D^n$. The tensor product of two spinors in $SO(2n+1)$ can be decomposed into antisymmetric tensors of rank 0 (the trivial representation), 1 (the vector), 2 (the adjoint for $n>1$), and so on up to rank $n$. You can see that the dimensions work out because of the binomial theorem:
+\begin{equation}
+\begin{aligned}
+&2^{2n+1} = (1+1)^{2n+1} = \sum_{k=0}^{2n+1}\binom{2n+1}k\\
+&\Rightarrow2^n\times2^n = \sum_{k=0}^n\binom{2n+1}k
+\end{aligned}
+\eqn{23.24}
+\end{equation}
+where the second line follows because
+\begin{equation}
+\binom{2n+1}{2n+1-k} = \binom{2n+1}k
+\eqn{23.25}
+\end{equation}
+so that the sum from $k=0$ to $n$ is the same as the sum from $n{+}1$ to $2n{+}1$.
+
+Somewhat more bizarre is the breakup into symmetric versus antisymmetric products. All the products have one upper and one lower index, so again, to get something that is either symmetric or antisymmetric, we must multiply by $R$. The result of multiplying by $R$ the product of $k$ distinct $\Gamma_j$ matrices (which is the antisymmetric product, because the different indices anticommute) can be written as
+\begin{equation}
+\begin{aligned}
+&\Gamma_{j_1}\Gamma_{j_2}\cdots\Gamma_{j_k}R\\
+&= (\Gamma_{j_1}R)R^{-1}(\Gamma_{j_2}R)R^{-1}\cdots(\Gamma_{j_k}R)
+\end{aligned}
+\eqn{23.26}
+\end{equation}
+The transpose is
+\begin{equation}
+\begin{aligned}
+&(\Gamma_{j_k}R)^T{R^{-1}}^T\cdots(\Gamma_{j_2}R)^T{R^{-1}}^T(\Gamma_{j_1}R)^T\\
+&= \eta_R^{k-1}\eta_{\Gamma R}^k(\Gamma_{j_k}R)R^{-1}\cdots(\Gamma_{j_2}R)R^{-1}(\Gamma_{j_1}R)\\
+&= \eta_R^{k-1}\eta_{\Gamma R}^k\Gamma_{j_k}\cdots\Gamma_{j_2}\Gamma_{j_1}R
+\end{aligned}
+\eqn{23.27}
+\end{equation}
+where we have used the fact that $R^{-1}$ (which has two lower indices) has the same symmetry properties as $R$ itself. To get the $\Gamma_j$ factors back into the original order we have to make
+\begin{equation}
+(k-1)+(k-2)+\cdots+1 = k(k-1)/2
+\eqn{23.28}
+\end{equation}
+% Source PDF 295
+\origpage{276}%
+transpositions, each of which gives a $-$ sign because of the Clifford algebra. Thus we have finally
+\begin{equation}
+\begin{aligned}
+&\Bigl(\Gamma_{[j_1}\Gamma_{j_2}\cdots\Gamma_{j_k]}R\Bigr)^T\\
+&= (-1)^{k(k-1)/2}\eta_R^{k-1}\eta_{\Gamma R}^k\Gamma_{[j_1}\Gamma_{j_2}\cdots\Gamma_{j_k]}R
+\end{aligned}
+\eqn{23.29}
+\end{equation}
+We can write the factor in front somewhat more elegantly as follows
+\begin{equation}
+\begin{aligned}
+&(-1)^{k(k-1)/2}\eta_R^{k-1}\eta_{\Gamma R}^k\\
+&= (-1)^{k(k-1)/2}\eta_R\Bigl(\eta_R\eta_{\Gamma R}\Bigr)^k\\
+&= (-1)^{k(k-1)/2}(-1)^{n(n+1)/2}(-1)^{nk}\\
+&= (-1)^{k(k-1)/2}(-1)^{n(n+1)/2}(-1)^{-nk}\\
+&= (-1)^{(n-k)(n-k+1)/2}
+\end{aligned}
+\eqn{23.30}
+\end{equation}
+Thus in $SO(2n+1)$, the symmetry properties of the $k$ index antisymmetric tensor in the tensor product of $D^n\otimes D^n$ repeat with period 4, and look like this:
+\begin{equation}
+\diagram{fig23-31}
+\eqn{23.31}
+\end{equation}
+
+Thus for $SO(3)$ the 1 is antisymmetric and $D^1$ is symmetric. For $SO(5)$ the 1 and $D^1$ are antisymmetric while $D^2$ is symmetric. For $SO(7)$ the $D^1$ and $D^2$ are antisymmetric while 1 and $D^3$ are symmetric. For $SO(9)$ the $D^2$ and $D^3$ are antisymmetric while 1, $D^1$ and $D^4$ are symmetric. And so on!\ednote{In this paragraph $D^k$ stands for the antisymmetric tensor of rank $k$, written $(k)$ in \er{23.40}. For $k=n$ this is not the spinor representation $D^n$ but the representation with highest weight $2\mu^n$ (for example, the 10 of $SO(5)$, not the 4).}
+
+For $SO(2n)$, the analysis is more complicated because the $2^n$ dimensional space on which the Clifford algebra acts is not irreducible. We will use the projection operators onto the irreducible subspaces
+\begin{equation}
+P_\pm = \frac12\Bigl(1\pm\Gamma_{2n+1}\Bigr)
+\eqn{23.32}
+\end{equation}
+$P_+$ projects onto $D^n$ while $P_-$ projects onto $D^{n-1}$. Now a general $2^n\times2^n$ transforms under commutation with the generators like the tensor product
+\begin{equation}
+\Bigl(D^n\oplus D^{n-1}\Bigr)\Bigl(\overline D^n\oplus\overline D^{n-1}\Bigr)
+\eqn{23.33}
+\end{equation}
+% Source PDF 296
+\origpage{277}%
+Then we can project out all four possible transformation laws with the projection operators. If $K$ is an arbitrary $2^n\times2^n$ matrix, then:
+\begin{equation}
+\begin{aligned}
+&P^+\,K\,P^+\quad\text{transforms like}\quad D^n\otimes\overline D^n\\
+&P^-\,K\,P^-\quad\text{transforms like}\quad D^{n-1}\otimes\overline D^{n-1}\\
+&P^+\,K\,P^-\quad\text{transforms like}\quad D^n\otimes\overline D^{n-1}\\
+&P^-\,K\,P^+\quad\text{transforms like}\quad D^{n-1}\otimes\overline D^n
+\end{aligned}
+\eqn{23.34}
+\end{equation}
+As before, we can construct the $K$ matrices out of antisymmetric products of the $\Gamma$s. We need not include $\Gamma_{2n+1}$ because we are interested only in $SO(2n)$ (and the projection operators make it $\pm1$ anyway). Furthermore, once we leave out $\Gamma_{2n+1}$, the projection operators pick out either the even or odd products, because the other $\Gamma$s anticommute with $\Gamma_{2n+1}$, and therefore
+\begin{equation}
+\Gamma_j\,P_+ = P_-\,\Gamma_j\quad\text{for $j=1$ to $2n$}
+\eqn{23.35}
+\end{equation}
+Thus only an odd number of $\Gamma$s can appear between $P_+$ and $P_-$ (in either order) and only an even number of $\Gamma$s can appear between two $P_+$ or two $P_-$. As before, we can ignore tensors with rank $m>n$.
+
+\section{Self-duality}
+
+There is an additional subtlety that occurs for tensors of rank $n$. Not all the components of the rank $n$ antisymmetric tensor in $D^n\otimes\overline D^n$ or $D^{n-1}\otimes\overline D^{n-1}$ are independent. For example in $D^n\otimes\overline D^n$
+\begin{equation}
+\begin{aligned}
+&P_+\,\Gamma_1\,\Gamma_2\cdots\Gamma_n\,P_+ = P_+\,\Gamma_1\,\Gamma_2\cdots\Gamma_n\,\Gamma_{2n+1}\,P_+\\
+&= (-i)^n\,P_+\,\Gamma_1\cdots\Gamma_n\,\Gamma_1\cdots\Gamma_{2n}\,P_+\\
+&= (-i)^n\,(-1)^{n(n-1)/2}\,P_+\,\Gamma_{n+1}\,\Gamma_{n+2}\cdots\Gamma_{2n}\,P_+\\
+&= (-i)^{n^2}\,\frac1{n!}\,\epsilon_{12\cdots n\,j_1\cdots j_n}\,P_+\,\Gamma_{j_1}\cdots\Gamma_{j_n}\,P_+
+\end{aligned}
+\eqn{23.36}
+\end{equation}
+
+Evidently, the rank $n$ tensors satisfy a self-duality condition, the nature of which depends on $n$. If $n$ is even, the relation is real, and the tensor is either \textbf{self-dual} (for $D^n\otimes\overline D^n$), satisfying
+\begin{equation}
+A_{j_1\cdots j_n} = \frac1{n!}\,\epsilon_{j_1\cdots j_n\,k_1\cdots k_n}\,A_{k_1\cdots k_n}
+\eqn{23.37}
+\end{equation}
+% Source PDF 297
+\origpage{278}%
+or \textbf{anti-self-dual} (for $D^{n-1}\otimes\overline D^{n-1}$), satisfying
+\begin{equation}
+A_{j_1\cdots j_n} = -\frac1{n!}\,\epsilon_{j_1\cdots j_n\,k_1\cdots k_n}\,A_{k_1\cdots k_n}
+\eqn{23.38}
+\end{equation}
+
+If $n$ is odd, on the other hand, the relation is complex:
+\begin{equation}
+A_{j_1\cdots j_n} = \pm i\,\frac1{n!}\,\epsilon_{j_1\cdots j_n\,k_1\cdots k_n}\,A_{k_1\cdots k_n}
+\eqn{23.39}
+\end{equation}
+and thus the representations are complex. It is through this complex self-duality condition that the complexity of the $SO(4n+2)$ spinor representations is manifested in the ordinary tensor representations.
+
+We summarize all of this below, incorporating the fact that for $SO(2n)$ with even $n$, $\overline D^n=D^n$ and $\overline D^{n-1}=D^{n-1}$, while for odd $n$, $\overline D^n=D^{n-1}$ and $\overline D^{n-1}=D^n$. We indicate the rank $m$ antisymmetric tensor representation by $(m)$.
+\begin{equation}
+\begin{aligned}
+&SO(2n+1):\enspace D^n\otimes D^n = \sum_{k=0}^n\,(k)\\
+&SO(4m):\enspace D^{2m}\otimes D^{2m-1} = \sum_{k=0}^{m-1}\,(2k+1)\\
+&D^{2m}\otimes D^{2m} = \sum_{k=0}^{m-1}\,(2k)+(2m)_+\\
+&D^{2m-1}\otimes D^{2m-1} = \sum_{k=0}^{m-1}\,(2k)+(2m)_-\\
+&SO(4m+2):\enspace D^{2m+1}\otimes D^{2m} = \sum_{k=0}^m\,(2k)\\
+&D^{2m+1}\otimes D^{2m+1} = \sum_{k=0}^{m-1}\,(2k+1)+(2m+1)_1\\
+&D^{2m}\otimes D^{2m} = \sum_{k=0}^{m-1}\,(2k+1)+(2m+1)_2
+\end{aligned}
+\eqn{23.40}
+\end{equation}
+where $(2m)^\pm$ are self-dual and anti-self-dual respectively, and $(2m{+}1)_1$ and $(2m{+}1)_2$ satisfy complex self-duality conditions.
+
+% Source PDF 298
+\origpage{279}%
+\section{Example: \texorpdfstring{$SO(10)$}{SO(10)}}
+
+For example, consider the 16 dimensional $D^5$ representation of $SO(10)$. We see that
+\begin{equation}
+16\otimes16 = (1)\oplus(3)\oplus(5)_1
+\eqn{23.41}
+\end{equation}
+The (1) is the 10 dimensional vector. The (3) is the $10\cdot9\cdot8/6=120$ dimensional three index antisymmetric tensor. The (5) is the 5 index antisymmetric tensor with a complex self-duality condition, with dimension
+\begin{equation}
+\frac12\,\frac{10\cdot9\cdot8\cdot7\cdot6}{5\cdot4\cdot3\cdot2} = 126
+\eqn{23.42}
+\end{equation}
+The symmetry of these under exchange of the identical 16's can be found by looking at the discussion of the symmetry of the $\Gamma_jR$s for $SU(2n+1)$ --- in this case we want $n=5$ to focus on the $2^5$ dimensional space of the Clifford algebra. The symmetry factor for $(k)$ is $(-1)^{(n-k)(n-k-1)/2}$, so the (1) and (5) are symmetric and the (3) is antisymmetric.\ednote{Read $SO(2n+1)$ for $SU(2n+1)$. The symmetry factor in \er{23.30} is $(-1)^{(n-k)(n-k+1)/2}$, not $(-1)^{(n-k)(n-k-1)/2}$; the two agree when $n-k$ is even, as it is here, so the conclusion is unchanged.}
+
+Likewise
+\begin{equation}
+16\otimes\overline{16} = (0)\oplus(2)\oplus(4) = 1\oplus45\oplus210
+\eqn{23.43}
+\end{equation}
+
+\section{The \texorpdfstring{$SU(n)$}{SU(n)} subalgebra}
+
+Now we can identify an $SU(n)$ subgroup of $SO(2n)$. From the Clifford algebra, we can construct the objects
+\begin{equation}
+\begin{aligned}
+&A_j = \frac12\Bigl(\Gamma_{2j-1}-i\,\Gamma_{2j}\Bigr)\\
+&A_j^\dagger = \frac12\Bigl(\Gamma_{2j-1}+i\,\Gamma_{2j}\Bigr)
+\end{aligned}
+\eqn{23.44}
+\end{equation}
+Because of the Clifford algebra, these satisfy
+\begin{equation}
+\begin{aligned}
+&\{A_j,A_k\} = \Bigl\{A_j^\dagger,A_k^\dagger\Bigr\} = 0\\
+&\Bigl\{A_j,A_k^\dagger\Bigr\} = \delta_{jk}
+\end{aligned}
+\eqn{23.45}
+\end{equation}
+This is, therefore, a set of creation and annihilation operators, from which we already know how to construct an $SU(n)$ algebra. Using the matrix elements, $[T_a]_{jk}$, of the defining representation of $SU(n)$, we define
+\begin{equation}
+T_a = \sum_{j,k}\,A_j^\dagger\,[T_a]_{jk}\,A_k
+\eqn{23.46}
+\end{equation}
+% Source PDF 299
+\origpage{280}%
+We know that the $T_a$ generate $SU(n)$ on the $2^n$ dimensional space of the Clifford algebra, but we must also show that it is a subalgebra of $SO(2n)$. To see this we can write
+\begin{equation}
+\begin{aligned}
+&A_j^\dagger\,A_k = \frac12\,\Bigl\{A_j^\dagger,A_k\Bigr\}+\frac12\,\Bigl[A_j^\dagger,A_k\Bigr] = \frac12\delta_{jk}\\
+&{+}\frac i2M_{2j-1,2k-1}+\frac12M_{2j-1,2k}-\frac12M_{2j,2k-1}+\frac i2M_{2j,2k}
+\end{aligned}
+\eqn{23.47}
+\end{equation}
+The $\delta_{jk}$ term does not contribute to $T_a$ because $[T_a]_{jk}$ is traceless. The other terms are $SO(2n)$ generators. So, the $T_a$ are linear combinations of the $SO(2n)$ generators, thus they generate a subalgebra.
+
+Denote by $\ket0$ the state that is annihilated by all the $A_j$. In our representation of the Clifford algebra, all the $A_j$s are proportional to lowering operators, $\sigma^j_-$, so $\ket0$ is the state for which all the $\sigma^j_3=-1$. It is in the representation $D^n$ for $n$ even and $D^{n-1}$ for $n$ odd.
+
+As always, the creation operators, $A_j^\dagger$, are tensor operators:
+\begin{equation}
+\Bigl[T_a,A_j^\dagger\Bigr] = \sum_k\,A_k^\dagger\,[T_a]_{kj}
+\eqn{23.48}
+\end{equation}
+They transform according to the $n$ dimensional defining representation of $SU(n)$.
+
+When we act on $\ket0$ with some number of $A^\dagger$s (say $m$), we therefore get a set of states transforming like the antisymmetric tensor product of $m$ $n$s because the $A^\dagger$s anticommute. This is the fundamental representation $[m]$. Otherwise, this construction is similar to what we did with the 3-dimensional harmonic oscillator.
+
+Note also that if $m$ is even, the states formed by acting on $\ket0$ with $m$ $A^\dagger$s are in the same irreducible representation of $SO(2n)$ as the $\ket0$ state, because $\Gamma_{2n+1}$ anticommutes with each $A^\dagger$, so it commutes with the product of an even number of them. But for odd $m$, the states are in the other irreducible $SO(2n)$ representation.
+
+Putting this together, we can summarize the embedding of $SU(n)$ in $SO(2n)$ as follows. For $SO(4n+2)$,
+\begin{equation}
+D^{2n+1} = \sum_{j=0}^n[2j+1]\qquad D^{2n} = \sum_{j=0}^n[2j]
+\eqn{23.49}
+\end{equation}
+This is consistent with the fact that $\overline{D^{2n}}=D^{2n+1}$ because $\overline{[j]}=[2n{+}1{-}j]$.
+
+For $SO(4n)$,
+\begin{equation}
+D^{2n} = \sum_{j=0}^n[2j]\qquad D^{2n-1} = \sum_{j=0}^{n-1}[2j+1]
+\eqn{23.50}
+\end{equation}
+
+% Source PDF 300
+\origpage{281}%
+There is an $SO(2n)$ generator which commutes with all of the generators of the $SU(n)$ subgroup we have constructed. It is
+\begin{equation}
+S = \sum_{j=1}^n\,M_{2j-1,2j} = \sum_{j=1}^n\,A_j^\dagger\,A_j-\frac n2
+\eqn{23.51}
+\end{equation}
+$S$ generates a $U(1)$ subalgebra. In the space of the Clifford Algebra
+\begin{equation}
+S = \frac12\sum_{j=1}^n\,\sigma^j_3
+\eqn{23.52}
+\end{equation}
+Thus $S\ket0=-\frac n2\,\ket0$. Then, since $\bigl[S,A_j^\dagger\bigr]=A_j^\dagger$, the creation operators raise $S$. Thus the representation $[m]$ in the spinor representations of $SO(2n)$ has $S=m-n/2$.
+
+\problems
+
+\problem{23.A} Check that the dimensions work out in \er{23.49} and \er{23.50} by using the binomial theorem.
+
+\problem{23.B} Use \er{23.9} and \er{23.44} to determine how the vector representation, $D^1$, of $SO(2n)$ transforms under $SU(n)$. Explain why this result is obvious.
+
+\problem{23.C} Let $u^{jk\ell}$ be a completely antisymmetric tensor in $SO(6)$. A self-duality condition has the form
+\[
+u^{jk\ell} = \lambda\,\epsilon^{jk\ell abc}\,u^{abc}\,.
+\]
+What are the possible values of $\lambda$?
+
+\problem{23.D} How do the spinor representations of $SO(14)$ transform under the following subgroups:
+\begin{enumerate}[label=\textbf{\alph*.},leftmargin=3.5em,labelsep=1.6em]
+\item $SU(7)$?
+\item $SO(4)\times SU(5)$?
+\end{enumerate}
