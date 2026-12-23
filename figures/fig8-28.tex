@@ -1,0 +1,11 @@
+% Root diagram of SU(3), labelled by the simple roots.
+\begin{tikzpicture}[scale=2.1]
+  \waxes{1.6}{1.6}{1.6}{1.6}
+  \node[cartan] at (0,0) {}; \node[wt] at (0,0) {};
+  \node[wt] (a) at (.5,{sqrt(3)/2}) {};   \node[right=2mm,inner sep=0pt] at (a) {$\alpha^1$};
+  \node[wt] (b) at (.5,{-sqrt(3)/2}) {};  \node[right=2mm,inner sep=0pt] at (b) {$\alpha^2$};
+  \node[wt] (c) at (-.5,{sqrt(3)/2}) {};  \node[left=2mm,inner sep=0pt] at (c) {$-\alpha^2$};
+  \node[wt] (d) at (-.5,{-sqrt(3)/2}) {}; \node[left=2mm,inner sep=0pt] at (d) {$-\alpha^1$};
+  \node[wt] (e) at (1,0) {};  \node[anchor=south west,inner sep=0pt] at ($(e)+(1.2mm,1mm)$) {$\alpha^1+\alpha^2$};
+  \node[wt] (f) at (-1,0) {}; \node[anchor=south east,inner sep=0pt] at ($(f)+(-1.2mm,1mm)$) {$-\alpha^1-\alpha^2$};
+\end{tikzpicture}

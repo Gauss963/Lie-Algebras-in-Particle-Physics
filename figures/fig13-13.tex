@@ -1,0 +1,8 @@
+% Dynkin diagram of SU(N).
+\begin{tikzpicture}[x=1.3cm,y=1cm]
+  \foreach \i/\t in {1/1,2/2,3/N-2,4/N-1} {
+    \node[dy,minimum size=4.6mm] (a\i) at (\i,0) {};
+    \node[anchor=base,inner sep=0pt] at (\i,-.85) {$\alpha^{\t}$};}
+  \dlink{a1}{a2}{1} \dlink{a3}{a4}{1}
+  \node[inner sep=0pt] at (2.5,0) {$\cdots$};
+\end{tikzpicture}

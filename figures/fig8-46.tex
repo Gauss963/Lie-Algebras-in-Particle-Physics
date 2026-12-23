@@ -1,0 +1,12 @@
+% Construction of the positive roots of G_2: three steps alpha^1, then one step alpha^2.
+\begin{tikzpicture}[x=1.38564cm,y=1.6cm] % x in units of sqrt3/2
+  \waxes{2.12}{2.12}{1.85}{1.85}
+  \node[cartan] at (0,0) {}; \node[wt] at (0,0) {};
+  \foreach \y [count=\i] in {-1.5,-.5,.5,1.5} {\node[wt] (p\i) at (1,\y) {}; \node[wt] at (-1,\y) {};}
+  \node[wt] (a) at (0,1) {}; \node[wt] at (0,-1) {};
+  \node[wt] (p5) at (2,0) {}; \node[wt] at (-2,0) {};
+  \foreach \i/\j in {1/2,2/3,3/4,4/5}
+    \draw[line width=.6pt,-{Straight Barb[length=1.2mm,width=1.8mm]}] (p\i) -- (p\j);
+  \node[right=1.6mm,inner sep=0pt] at (a) {$\alpha^1$};
+  \node[right=1.6mm,inner sep=0pt] at (p1) {$\alpha^2$};
+\end{tikzpicture}

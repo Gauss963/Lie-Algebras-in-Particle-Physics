@@ -1,0 +1,10 @@
+% Roots of SU(3): (+-1,0), (+-1/2,+-sqrt3/2); two states at the origin.
+\begin{tikzpicture}[scale=2.1]
+  \waxes{1.6}{1.6}{1.6}{1.6}
+  \node[cartan] at (0,0) {}; \node[wt] at (0,0) {};
+  \foreach \s/\t in {1/positive,-1/negative} {
+    \node[wt] at (\s,0) {}; \node[above=1.2mm,inner sep=0pt] at (\s,0) {\t\vphantom{gp}};
+    \foreach \u in {1,-1} \node[wt] (d\u) at (.5*\s,{\u*sqrt(3)/2}) {};
+    \node[below=1.2mm,inner sep=0pt] at (d1) {\t\vphantom{tg}};
+    \node[above=1.2mm,inner sep=0pt] at (d-1) {\t\vphantom{tg}};}
+\end{tikzpicture}

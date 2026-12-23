@@ -1,0 +1,27 @@
+% The layers of (8,4), (7,3), ..., (4,0), (1,0) and their degeneracies.
+% Weights of the representation (n,m) = (8,4) of SU(3) at their computed positions; the unit
+% is the distance of neighbouring weights. H = highest weight ((n+m)/2, (n-m)sqrt(3)/6).
+% \hexc{n}{m}: corners of the layer (n,m) = H, TR, TL, L, BL, BR (counterclockwise).
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,
+  dots/.style={line width=1.15pt,line cap=round,dash pattern=on 0pt off .195cm},
+  dashes/.style={line width=.8pt,dash pattern=on .2cm off .19cm,dash phase=.1cm},
+  move/.style={line width=.8pt,-{Latex[length=2mm]}}]
+  \pgfmathsetmacro{\q}{sqrt(3)/2}
+  \newcommand{\hexc}[2]{%
+    \pgfmathsetmacro{\a}{(#1+#2)/2}\pgfmathsetmacro{\h}{(#1-#2)*\q/3}
+    \coordinate (H) at (\a,\h); \coordinate (L) at (-\a,\h);
+    \coordinate (TR) at (\a-#2/2,\h+#2*\q); \coordinate (TL) at (-\a+#2/2,\h+#2*\q);
+    \coordinate (BR) at (\a-#1/2,\h-#1*\q); \coordinate (BL) at (-\a+#1/2,\h-#1*\q);}
+  \foreach \k in {0,...,4} {
+    \pgfmathsetmacro{\n}{8-\k}\pgfmathsetmacro{\m}{4-\k}
+    \hexc{\n}{\m}
+    \draw[dots] ($(H)+(-.5,-\q)$) -- (BR) -- (BL) -- (L) -- (TL) -- (TR) -- (H);}
+  \hexc{1}{0}
+  \draw[dots] (BR) -- (L) -- (H);
+  \foreach \r in {0,...,12} {
+    \pgfmathsetmacro{\e}{min(4+\r/2,8-\r/2)}
+    \pgfmathtruncatemacro{\n}{2*\e}
+    \foreach \c in {0,...,\n} \node[wt] (w\r-\c) at (\e-\c,{(4-\r)*\q+4*\q/3}) {}; }
+  \foreach \k in {0,...,4} \node at ({5.75-\k},{-.5*\q+4*\q/3}) {\pgfmathprint{int(\k+1)}};
+  \node at (.25,{-1.5*\q+4*\q/3}) {5};
+\end{tikzpicture}

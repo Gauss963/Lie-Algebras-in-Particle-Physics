@@ -1,0 +1,8 @@
+% Baryon decuplet.
+\begin{tikzpicture}[x=2cm,y=2cm,p/.style={fill=white,inner sep=1.5pt}]
+  \waxes{1.6}{1.6}{1.65}{1.6}
+  \foreach \x/\t in {-1.5/-,-.5/0,.5/+,1.5/++} \node[p] at (\x,{sqrt(3)/2}) {$\Delta^{\t}$};
+  \foreach \x/\t in {-1/-,0/0,1/+} \node[p] at (\x,0) {$\Sigma^{*\t}$};
+  \foreach \x/\t in {-.5/-,.5/0} \node[p] at (\x,{-sqrt(3)/2}) {$\Xi^{*\t}$};
+  \node[p] at (0,{-sqrt(3)}) {$\Omega^-$};
+\end{tikzpicture}

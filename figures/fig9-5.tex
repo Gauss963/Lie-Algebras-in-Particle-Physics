@@ -1,0 +1,8 @@
+% q-p boxes (fig9-5); a line for alpha^1 leaves and enters under the first entry, for alpha^2 under the second
+\begin{tikzpicture}[x=.95cm,y=1.55cm,line width=.4pt,rbn/.style={rb,inner sep=0pt,minimum width=1.4cm,minimum height=.62cm}]
+  \node[rbn] (n0) at (0,0) {$\mathmakebox[.7cm]{1}\mathmakebox[.7cm]{0}$};
+  \node[rbn] (n1) at (1,-1) {$\mathmakebox[.7cm]{-1}\mathmakebox[.7cm]{1}$};
+  \node[rbn] (n2) at (0,-2) {$\mathmakebox[.7cm]{0}\mathmakebox[.7cm]{-1}$};
+  \draw ([xshift=-.35cm]n0.south) -- ([xshift=-.35cm]n1.north);
+  \draw ([xshift=.35cm]n1.south) -- ([xshift=.35cm]n2.north);
+\end{tikzpicture}%

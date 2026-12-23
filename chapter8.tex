@@ -1,0 +1,639 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 8 (book pages 103--124, source PDF 122--143)
+% Source PDF 122
+\chapter{Simple Roots}
+\origpage{103}%
+
+What we need to complete the analogy between $SU(2)$ and an arbitrary simple Lie algebra is a notion of positivity for the weights. Then we can discuss things like raising and lowering operators, and the ``highest weight'' in a meaningful way. What we want is a definition that ensures that every non-zero weight is either positive or negative, and that if $\mu$ is positive, $-\mu$ is negative and vice versa.
+
+\section{Positive weights}
+
+It is easy to find such a scheme --- indeed, in a multi-dimensional space, there are an infinite number. In some arbitrary basis for the Cartan subalgebra, the components, $\mu_1$, $\mu_2$, \ldots, of the weight are fixed. We will say that the weight is \textbf{positive} if its first non-zero component is positive and that the weight is \textbf{negative} if its first non-zero component is negative. While this depends on the arbitrary basis, it does have the properties we want. Eventually, we will see that the results will not depend on the basis, but for now, we will just fix it and forget it.
+
+For example, in $SU(3)$, the 3 dimensional defining representation looks
+% Source PDF 123
+\origpage{104}%
+like this:
+\begin{equation}
+\diagram{fig8-1}
+\eqn{8.1}
+\end{equation}
+The weight $(0,-1/\sqrt3)$ is negative because its first component is zero so the sign is determined by the sign of the second component.
+
+With this definition, we can define an ordering in the obvious way:
+\begin{equation}
+\mu>\nu\text{ if }\mu-\nu\text{ is positive}
+\eqn{8.2}
+\end{equation}
+This allows us to talk about the highest weight in a representation.
+
+In the adjoint representation, the positive roots correspond to raising operators and the negative roots to lowering operators. The highest weight of any representation has the property that we cannot raise it, so that all generators corresponding to positive roots must annihilate the corresponding state.
+
+In the $SU(3)$ adjoint representation, in our usual basis, the positive roots are on the right and the negative on the left, as shown below:
+\begin{equation}
+\diagram{fig8-3}
+\eqn{8.3}
+\end{equation}
+
+% Source PDF 124
+\origpage{105}%
+\section{Simple roots}
+
+But we don't want to check all the roots if we don't have to. Clearly, some of the positive roots can be built out of others. So it makes sense to define \textbf{simple roots} as positive roots that cannot be written as a sum of other positive roots. We will then see that if a weight is annihilated by the generators of all the simple roots, it is the highest weight of an irreducible representation. Furthermore, from the geometry of the simple roots, it is possible to reconstruct the whole algebra. The logic of this is fun and worth understanding in detail.
+
+\noindent\textbf{1 ---}\enspace If $\alpha$ and $\beta$ are different simple roots, then $\alpha-\beta$ is not a root. This is true because one of them, say $\beta$, is larger, so that $\beta-\alpha$ is positive. But then $\beta$ is the sum of two positive roots, $\alpha$ and $\beta-\alpha$.
+
+\noindent\textbf{2 ---}\enspace Because $\alpha-\beta$ is not a root
+\begin{equation}
+E_{-\alpha}\ket{E_\beta} = E_{-\beta}\ket{E_\alpha} = 0
+\eqn{8.4}
+\end{equation}
+Then in the master formula \er{6.36}
+\[
+\frac{\alpha\cdot\beta}{\alpha^2} = -\frac12(p-q)
+\]
+the integer $q$ is zero. Similarly in
+\[
+\frac{\beta\cdot\alpha}{\beta^2} = -\frac12(p'-q')
+\]
+the integer $q'$ is zero. Thus
+\begin{equation}
+\frac{\alpha\cdot\beta}{\alpha^2} = -\frac p2 \qquad\quad \frac{\beta\cdot\alpha}{\beta^2} = -\frac{p'}2
+\eqn{8.5}
+\end{equation}
+Knowing the integers $p$ and $p'$ for each simple root is equivalent to knowing the angles between the simple roots, and their relative lengths because
+\begin{equation}
+\cos\theta_{\alpha\beta} = -\frac{\sqrt{pp'}}2 \qquad\quad \frac{\beta^2}{\alpha^2} = \frac p{p'}
+\eqn{8.6}
+\end{equation}
+
+\noindent\textbf{3 ---}\enspace The angle between any pair of simple roots satisfies
+\begin{equation}
+\frac\pi2\leq\theta<\pi
+\eqn{8.7}
+\end{equation}
+The first inequality follows from \er{8.6} because the cosine is less than or equal to zero. The second inequality follows because all the roots are positive. Simple multidimensional geometry then implies that the simple roots are linearly
+% Source PDF 125
+\origpage{106}%
+independent. Here's a proof --- consider a linear combination of the simple roots,
+\begin{equation}
+\gamma = \sum_\alpha x_\alpha\alpha
+\eqn{8.8}
+\end{equation}
+If all the coefficients have the same sign, then clearly, $\gamma$ cannot vanish unless all the coefficients vanish, because the $\alpha$ are all positive vectors. But if there are some coefficients of each sign, we can write
+\begin{equation}
+\gamma = \mu-\nu
+\eqn{8.9}
+\end{equation}
+where $\mu$ and $\nu$ are strictly positive vectors,
+\begin{equation}
+\mu = \sum_{x_\alpha>0}x_\alpha\alpha \qquad\quad \nu = -\sum_{x_\alpha<0}x_\alpha\alpha
+\eqn{8.10}
+\end{equation}
+But the norm of $\gamma$ cannot vanish because
+\begin{equation}
+(\mu-\nu)^2 = \mu^2+\nu^2-2(\mu\cdot\nu)\geq\mu^2+\nu^2>0
+\eqn{8.11}
+\end{equation}
+where the last inequality follows from the fact $(\alpha\cdot\beta)\leq0$ for any pair of simple roots, \er{8.6}.
+
+Thus no linear combination of the simple roots can vanish and they are linearly independent.
+
+\noindent\textbf{4 ---}\enspace Any positive root $\phi$ can be written as a linear combination of simple roots with non-negative integer coefficients, $k_\alpha$
+\begin{equation}
+\phi = \sum_\alpha k_\alpha\alpha
+\eqn{8.12}
+\end{equation}
+This is just logic. If $\phi$ is simple, this is true. If not, we can split it into two positive roots and try again.
+
+\noindent\textbf{5 ---}\enspace The simple roots are not only linearly independent, they are complete, so the number of simple roots is equal to $m$, the rank of the algebra, the number of Cartan generators. If this were not true, then there would be some vector $\xi$ orthogonal to all the simple roots, and therefore orthogonal to all the roots. But then
+\begin{equation}
+[\xi\cdot H,E_\phi] = 0\quad\text{for all roots }\phi
+\eqn{8.13}
+\end{equation}
+Since $\xi\cdot H$ also commutes with the other Cartan generators, it commutes with all the generators and the algebra is not simple, contrary to assumption.
+
+\noindent\textbf{6 ---}\enspace Finally, we are in a position to construct the whole algebra from the simple roots. For now, we will simply show how to determine all the roots. We will find easier ways of doing this later, and also discuss how to construct the actual algebra.
+
+% Source PDF 126
+\origpage{107}%
+We know that all the positive roots have the form
+\begin{equation}
+\phi_k = \sum_\alpha k_\alpha\alpha
+\eqn{8.14}
+\end{equation}
+for non-negative integers, $k_\alpha$, where the integer $k$ is
+\begin{equation}
+k = \sum_\alpha k_\alpha
+\eqn{8.15}
+\end{equation}
+If we can determine which $\phi_k$ are roots, we will have determined the roots in terms of the simple roots. It is straightforward to do this inductively, using the master formula.
+
+All the $\phi_1$'s are roots because these are just the simple roots themselves. Suppose now we have determined the roots for $k\leq\ell$. Then we look at
+\begin{equation}
+E_\alpha\ket{\phi_\ell}
+\eqn{8.16}
+\end{equation}
+for all $\alpha$, which gives roots of the form $\phi_{\ell+1}$. We can compute
+\begin{equation}
+\frac{2\alpha\cdot\phi_\ell}{\alpha^2} = -(p-q)
+\eqn{8.17}
+\end{equation}
+But we will always know $q$, because we will know the history of how $\phi_\ell$ got built up by the action of the raising operators from smaller $k$. Thus we can determine $p$. If $p>0$, then $\phi_\ell+\alpha$ is a root.
+
+Let's illustrate this inductive procedure for $\ell=1$. In this case, we always start with a simple root, $\phi_1=\beta$ where $\beta$ is a simple root. All the $q$s are zero so
+\begin{equation}
+\frac{2\alpha\cdot\phi_1}{\alpha^2} = \frac{2\alpha\cdot\beta}{\alpha^2} = -p
+\eqn{8.18}
+\end{equation}
+Thus if $\alpha\cdot\beta=0$, then $p=0$ and $\alpha+\beta$ is not a root. Otherwise $p>0$ and $\alpha+\beta$ is a root.
+
+The only way this procedure could fail to find a root is if there exists some positive root $\phi_{\ell+1}$ which is not the sum of a root $\phi_\ell$ and some simple root. This is impossible, because if there were such a $\phi_{\ell+1}$, it would be annihilated by all the $E_{-\alpha}$ (because $E_{-\alpha}\ket{\phi_{\ell+1}}$ if non-zero would be a $\phi_\ell$ state and we could apply $E_\alpha$ to it and get $\ket{\phi_{\ell+1}}$ back). Thus $\ket{\phi_{\ell+1}}$ would have to transform like the lowest weight state of all the $SU(2)$ subalgebras associated with the simple roots, which requires that the $E_3$ values $\alpha\cdot\phi_{\ell+1}/\alpha^2\leq0$ for all $\alpha$. But then
+\begin{equation}
+\phi_{\ell+1}^2 = \sum_\alpha k_\alpha\alpha\cdot\phi_{\ell+1}\leq0
+\eqn{8.19}
+\end{equation}
+% Source PDF 127
+\origpage{108}%
+which is a contradiction. Thus we always find all the roots $\phi_{\ell+1}$ by acting on all the $\phi_\ell$ with all the simple roots. For $SU(3)$, for example, the positive root $(1,0)$ is the sum of the other two, which are the simple roots
+\begin{equation}
+\alpha^1 = (1/2,\sqrt3/2) \qquad\quad \alpha^2 = (1/2,-\sqrt3/2)
+\eqn{8.20}
+\end{equation}
+as shown
+\begin{equation}
+\diagram{fig8-21}
+\eqn{8.21}
+\end{equation}
+We have
+\begin{equation}
+{\alpha^1}^2 = {\alpha^2}^2 = 1 \qquad\quad \alpha^1\cdot\alpha^2 = -1/2
+\eqn{8.22}
+\end{equation}
+thus
+\begin{equation}
+\frac{2\alpha^1\cdot\alpha^2}{{\alpha^1}^2} = \frac{2\alpha^1\cdot\alpha^2}{{\alpha^2}^2} = -1
+\eqn{8.23}
+\end{equation}
+and thus $p=1$ for both $\alpha^1$ acting on $\ket{\alpha^2}$, and vice versa. Thus $\alpha^1+\alpha^2$ is a root, but $2\alpha^1+\alpha^2$ and $\alpha^1+2\alpha^2$ are not.
+
+\section{Constructing the algebra}
+
+The procedure outlined above can give us more than a listing of the roots. We can actually construct the entire algebra from the simple roots. Let us go back to the derivation of the master formula, where we found in \er{6.31} and \er{6.34}
+\begin{equation}
+\frac{\alpha\cdot\mu}{\alpha^2}+p = j \qquad\quad \frac{\alpha\cdot\mu}{\alpha^2}-q = -j
+\eqn{8.24}
+\end{equation}
+This follows because a state $\ket\mu$ with weight $\mu$ in any irreducible representation must have some component that transforms under the largest spin repre%
+% Source PDF 128
+\origpage{109}%
+sentation of the $SU(2)$ algebra associated with $\alpha$, generated by (from \er{6.20})
+\begin{equation}
+\begin{aligned}
+&E^\pm\equiv|\alpha|^{-1}E_{\pm\alpha}\\[1ex]
+&E_3\equiv|\alpha|^{-2}\alpha\cdot H
+\end{aligned}
+\eqn{8.25}
+\end{equation}
+This largest spin is the $j$ in \er{8.24}. In general, $\ket\mu$ may also have lower spin components, but $j$ is the highest one. It must be there so that $(E^+)^p\,\ket\mu$ transforms like a $\ket{j,j}$ state, which is non-zero, but annihilated by another $E^+$, and $(E^-)^m\,\ket\mu$ transforms\ednote{The exponent $m$ is as printed; in the notation of \er{8.24} it should be $q$: $(E^-)^q\,\ket\mu$ transforms like a $\ket{j,-j}$ state.} like a $\ket{j,-j}$ state, annihilated by another $E^-$. Adding these two relations gives the master equation. But subtracting them gives
+\begin{equation}
+p+q = 2j
+\eqn{8.26}
+\end{equation}
+Thus if we know $p$ and $q$, we know the highest spin representation that overlaps with the weight state.
+
+If $\mu$ is a root in the adjoint representation, the situation is even simpler. Because we have already shown that each root appears only once in the adjoint representation, if we know $p$ and $q$, and therefore $j$ for a root $\beta$ under the action of the $SU(2)$ associated with a simple root $\alpha$, we can conclude that $\ket\beta$ is the state with $E_3=\alpha\cdot\beta/\alpha^2$ in the spin $j$ representation,
+\begin{equation}
+\ket\beta = \ket{j,\alpha\cdot\beta/\alpha^2}
+\eqn{8.27}
+\end{equation}
+It is completely determined up to a phase. Thus we also know exactly how $E^\pm$ acts, up to phases. Let's see how this enables us to construct the algebra in the example of $SU(3)$. The root diagram looks like this:
+\begin{equation}
+\diagram{fig8-28}
+\eqn{8.28}
+\end{equation}
+% Source PDF 129
+\origpage{110}%
+where
+\begin{gather*}
+{\alpha^1}^2 = {\alpha^2}^2 = 1 \qquad\quad \alpha^1\cdot\alpha^2 = -1/2\\[1ex]
+\frac{\alpha^1\cdot\alpha^2}{{\alpha^1}^2} = \frac{\alpha^1\cdot\alpha^2}{{\alpha^2}^2} = -\frac12
+\end{gather*}
+We already know that $p=1$ and $q=0$ for both $\alpha^1$ acting on $\ket{\alpha^2}$, and vice versa. We already know how the Cartan generators commute with everything. So we just need the commutation relations of the raising and lowering operators. Let's begin by explicitly constructing the raising operator, $E_{\alpha^1+\alpha^2}$. Since $p+q=1$, we have $j=1/2$ and therefore, if we look at the $\alpha^1$ raising operator
+\begin{equation}
+\begin{gathered}
+E^+\ket{E_{\alpha^2}} = |\alpha^1|^{-1}E_{\alpha^1}\ket{E_{\alpha^2}}\\
+= E_{\alpha^1}\ket{E_{\alpha^2}} = \ket{[E_{\alpha^1},E_{\alpha^2}]}\\
+= E_{\alpha^1}\ket{1/2,-1/2} = \frac1{\sqrt2}\ket{1/2,1/2}\\
+= \frac1{\sqrt2}\eta\ket{E_{\alpha^1+\alpha^2}}
+\end{gathered}
+\eqn{8.29}
+\end{equation}
+where $\eta$ is a phase. This may need some explanation. The $\ket{E_{\alpha^2}}$ state is properly normalized, by assumption, and it corresponds to the $\ket{1/2,-1/2}$ state under the $\alpha^1$ $SU(2)$ (the $E_3$ value is $\alpha^1\cdot\alpha^2/{\alpha^1}^2=-1/2$). Acting on it with the raising operator $E^+$ tells us what the correctly normalized $\ket{1/2,1/2}$ state is. But this, up to a phase, which we called $\eta$, must be the properly normalized state $\ket{E_{\alpha^1+\alpha^2}}$. Putting all this together, and choosing $\eta=1$ by convention, we have
+\begin{equation}
+\ket{E_{\alpha^1+\alpha^2}} = \sqrt2\,\ket{[E_{\alpha^1},E_{\alpha^2}]}
+\eqn{8.30}
+\end{equation}
+and thus
+\begin{equation}
+E_{\alpha^1+\alpha^2} = \sqrt2\,[E_{\alpha^1},E_{\alpha^2}]
+\eqn{8.31}
+\end{equation}
+
+Now that we have expressed the other positive root as a commutator of the simple roots, we can compute any commutator just using the Jacobi iden%
+% Source PDF 130
+\origpage{111}%
+tity. For example
+\begin{equation}
+\begin{gathered}
+{}[E_{-\alpha^1},E_{\alpha^1+\alpha^2}]\\
+= \sqrt2\,[E_{-\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]\\
+= \sqrt2\,[[E_{-\alpha^1},E_{\alpha^1}],E_{\alpha^2}]\\
+= \sqrt2\left[-\alpha^1\cdot H,E_{\alpha^2}\right]\\
+= -\sqrt2\,\alpha^1\cdot\alpha^2E_{\alpha^2} = \frac1{\sqrt2}E_{\alpha^2}
+\end{gathered}
+\eqn{8.32}
+\end{equation}
+We already knew this, because we are just moving back down the $SU(2)$ representation. Here's another, slightly more interesting:
+\begin{equation}
+\begin{gathered}
+{}[E_{-\alpha^2},E_{\alpha^1+\alpha^2}]\\
+= \sqrt2\,[E_{-\alpha^2},[E_{\alpha^1},E_{\alpha^2}]]\\
+= \sqrt2\,[E_{\alpha^1},[E_{-\alpha^2},E_{\alpha^2}]]\\
+= \sqrt2\left[E_{\alpha^1},-\alpha^2\cdot H\right]\\
+= \sqrt2\left[\alpha^2\cdot H,E_{\alpha^1}\right]\\
+= \sqrt2\,\alpha^1\cdot\alpha^2E_{\alpha^1} = -\frac1{\sqrt2}E_{\alpha^1}
+\end{gathered}
+\eqn{8.33}
+\end{equation}
+The interesting thing here is the phase --- which is determined to be a $-$ sign.
+
+\section{Dynkin diagrams}
+
+A Dynkin diagram is a short-hand notation for writing down the simple roots. Each simple root is indicated by an open circle. Pairs of circles are connected by lines, depending on the angle between the pair of roots to which the circles correspond, as follows:
+\begin{equation}
+\diagram{fig8-34}
+\eqn{8.34}
+\end{equation}
+% Source PDF 131
+\origpage{112}%
+The Dynkin diagram determines all the angles between pairs of simple roots. This doesn't quite fix the roots, because there may be more than one choice for the relative lengths. We will come back to that later.
+\begin{equation}
+\diagram{fig8-35}
+\eqn{8.35}
+\end{equation}
+
+\section{Example: \texorpdfstring{$G_2$}{G2}}
+
+Suppose that an algebra has simple roots
+\begin{equation}
+\alpha^1 = (0,1) \qquad \alpha^2 = (\sqrt3/2,-3/2)
+\eqn{8.36}
+\end{equation}
+This is an allowed pairing, because
+\begin{equation}
+\begin{gathered}
+{\alpha^1}^2 = 1 \qquad {\alpha^2}^2 = 3\\
+\alpha^1\cdot\alpha^2 = -3/2\\
+\frac{2\alpha^1\cdot\alpha^2}{{\alpha^1}^2} = -3 \qquad \frac{2\alpha^1\cdot\alpha^2}{{\alpha^2}^2} = -1
+\end{gathered}
+\eqn{8.37}
+\end{equation}
+The angle between the two roots is determined by
+\begin{equation}
+\cos\theta_{\alpha^1\alpha^2} = -\frac{\sqrt3}2 \qquad \theta_{\alpha^1\alpha^2} = 150^\circ
+\eqn{8.38}
+\end{equation}
+Thus this corresponds to the Dynkin diagram
+\[
+\diagram{fig8-G2}
+\]
+This algebra is called $G_2$.
+
+\section{The roots of \texorpdfstring{$G_2$}{G2}}
+
+For $E_{\alpha^1}$ acting on $\ket{\alpha^2}$ we have $p=3$. For $E_{\alpha^2}$ acting on $\ket{\alpha^1}$ we have $p=1$. Thus
+\begin{equation}
+\alpha^1+\alpha^2 \quad 2\alpha^1+\alpha^2 \quad\text{and}\quad 3\alpha^1+\alpha^2
+\eqn{8.39}
+\end{equation}
+are all roots but
+\begin{equation}
+\alpha^1+2\alpha^2 \quad\text{and}\quad 4\alpha^1+\alpha^2
+\eqn{8.40}
+\end{equation}
+% Source PDF 132
+\origpage{113}%
+are not. In terms of $\phi_k$ in \er{8.14} we have
+\begin{equation}
+\phi_2 = \alpha^1+\alpha^2 \quad \phi_3 = 2\alpha^1+\alpha^2 \quad \phi_4 = 3\alpha^1+\alpha^2
+\eqn{8.41}
+\end{equation}
+We know that the $\phi_2$ state is unique from the general properties of simple roots. The $\phi_3$ state is unique because $\alpha^1+2\alpha^2$, the only other state that could be obtained by acting on $\phi_2$, is not a root. To see whether there is another $\phi_4$ state, we must check whether $2\alpha^1+2\alpha^2$ is a root, that is, whether it can be obtained by acting on $\phi_3$ with a simple root, which must be $\alpha^2$.
+\begin{equation}
+\frac{2\alpha^2\cdot(2\alpha^1+\alpha^2)}{{\alpha^2}^2} = \frac{-6+6}3 = 0 = -(p-q)
+\eqn{8.42}
+\end{equation}
+But $q=0$ because $2\alpha^1$ is not a root, and thus $p=0$, so $2\alpha^1+2\alpha^2$ is not a root. Actually, we could have come to this conclusion more simply by noting that $2\alpha^1+2\alpha^2=2(\alpha^1+\alpha^2)$ which is twice the root $\alpha^1+\alpha^2$, but we proved in the discussion after \er{6.26} that no multiple of a root can be a root.
+
+Now to get the $\phi_5$ states, note that we already know that $4\alpha^1+\alpha^2$ is not a root, so we need only check $3\alpha^1+2\alpha^2$.
+\begin{equation}
+\frac{2\alpha^2\cdot(3\alpha^1+\alpha^2)}{{\alpha^2}^2} = \frac{-9+6}3 = -1 = -(p-q)
+\eqn{8.43}
+\end{equation}
+Again, $q=0$, thus $p=1$ and $\phi_5=3\alpha^1+2\alpha^2$ is a root. Because $p=1$, we also know that $3\alpha^1+3\alpha^2$ is not a root, so to check for $\phi_6$, we need only look at $4\alpha^1+2\alpha^2$.
+\begin{equation}
+\frac{2\alpha^1\cdot(3\alpha^1+2\alpha^2)}{{\alpha^1}^2} = \frac{6-6}1 = 0 = -(p-q)
+\eqn{8.44}
+\end{equation}
+$q=0$ because $2\alpha^1+2\alpha^2$ is not a root, so we are finished (again, we could has just used the fact that $2\alpha^1+\alpha^2$ is a root to see that $4\alpha^1+2\alpha^2$ is not), and the roots look like this:
+\begin{equation}
+\diagram{fig8-45}
+\eqn{8.45}
+\end{equation}
+% Source PDF 133
+\origpage{114}%
+What we did can be summarized in the following diagram:
+\begin{equation}
+\diagram{fig8-46}
+\eqn{8.46}
+\end{equation}
+
+\section{The Cartan matrix}
+
+There is a useful way of keeping track of the integers $p^i$ and $q^i$ associated with the action of a simple root $\alpha^i$ on a state $\ket\phi$ for a positive root $\phi$ that eliminates the need for tedious geometrical calculations. The idea is to label the roots directly by their $q^i-p^i$ values. The $q^i-p^i$ of any weight, $\mu$, is simply twice its $E_3$ value, where $E_3$ is the Cartan generator of the $SU(2)$ associated with the simple root $\alpha^i$, because
+\begin{equation}
+2E_3\ket\mu = \frac{2H\cdot\alpha^i}{{\alpha^i}^2}\ket\mu = \frac{2\mu\cdot\alpha^i}{{\alpha^i}^2}\ket\mu = \left(q^i-p^i\right)\ket\mu\,.
+\eqn{8.47}
+\end{equation}
+Because the $\alpha^i$ are complete and linearly independent, the $q^i-p^i$ values for the weights contain the same information as the values of the components of the weight vector, so we can use them to label the weights. The advantage of doing so is that it will make very transparent the structure of the representations under the $SU(2)$s generated by the simple roots.
+
+Since a positive root, $\phi$, can be written as $\phi=\sum_jk_j\alpha^j$, the master formula can be written as
+\begin{equation}
+\begin{aligned}
+q^i-p^i &= \frac{2\phi\cdot\alpha^i}{{\alpha^i}^2}\\
+&= \sum_jk_j\frac{2\alpha^j\cdot\alpha^i}{{\alpha^i}^2}\\
+&= \sum_jk_jA_{ji}
+\end{aligned}
+\eqn{8.48}
+\end{equation}
+% Source PDF 134
+\origpage{115}%
+where $A$ is the \textbf{Cartan matrix}
+\begin{equation}
+A_{ji}\equiv\frac{2\alpha^j\cdot\alpha^i}{{\alpha^i}^2}
+\eqn{8.49}
+\end{equation}
+The matrix element $A_{ji}$ is the $q-p$ value for the simple root $\alpha^i$ acting on the state $\ket{\alpha^j}$, twice the $E_3$ value, thus all the entries of $A$ are integers. The diagonal entries are all equal to 2. This is obvious from the definition, and also from the fact that the simple roots have $E_3=1$ because the $SU(2)$ generators themselves transform like the adjoint, spin 1 representation. The off-diagonal entries, all $0$, $-1$, $-2$ or $-3$, record the angles between simple roots and their relative lengths --- the same information as the Dynkin diagram, \textbf{and they tell us how the simple roots fit into representations of the $SU(2)$s associated with the other simple roots.} It is easy to see that the Cartan matrix is invertible because the $\alpha^j$ are complete and linearly independent. \textbf{Note that the $j$th row of the Cartan matrix consists of the $q_i-p_i$ values of the simple root $\alpha^j$.}
+
+For $SU(3)$, the Cartan matrix looks like
+\begin{equation}
+\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+\eqn{8.50}
+\end{equation}
+For the $G_2$ algebra we have just analyzed, it looks like
+\begin{equation}
+\begin{pmatrix}2&-1\\-3&2\end{pmatrix}
+\eqn{8.51}
+\end{equation}
+
+\section{Finding all the roots}
+
+We now show how to use the Cartan matrix to simplify the procedure of building up all the roots from the simple roots. When we go from $\phi$ to $\phi+\alpha^j$ by the action of the raising operator $E_{\alpha^j}$, this just changes $k_j$ to $k_j+1$, and thus $q^i-p^i$ to $q^i-p^i+A_{ji}$.
+\begin{equation}
+\begin{gathered}
+k_j\to k_j+1\\
+q^i-p^i\to q^i-p^i+A_{ji}
+\end{gathered}
+\eqn{8.52}
+\end{equation}
+If we think of the $q^i-p^i$ as the elements of a row vector, this is equivalent to simply adding the $j$th row of the Cartan matrix, which is just the vector $q-p$ associated with the simple root $\alpha^j$. This allows us to streamline the process of computing the roots. We will describe the procedure and illustrate it first
+% Source PDF 135
+\origpage{116}%
+for $SU(3)$. Start with the simple roots in the $q-p$ notation. We will put each in a rectangular box, and arrange them on a horizontal line, which represents the $k=1$ layer of positive roots --- that is the simple roots.
+\begin{equation}
+\diagram{fig8-53}
+\eqn{8.53}
+\end{equation}
+It is convenient to put a box with $m$ zeros, representing the Cartan generators, on a line below, representing the $k=0$ layer.
+\begin{equation}
+\diagram{fig8-54}
+\eqn{8.54}
+\end{equation}
+Now for each element of each box we know the $q^i$ value. For the $i$th element of $\alpha^i$, $q^i=2$, because the root is part of the $SU(2)$ spin 1 representation consisting of $E_{\pm\alpha^i}$ and $\alpha^i\cdot H$. For all the other elements, $q^j=0$, because $\alpha^i-\alpha^j$ is not a root.
+\begin{equation}
+\diagram{fig8-55}
+\eqn{8.55}
+\end{equation}
+Thus we can compute the corresponding $p^i$.
+\begin{equation}
+\diagram{fig8-56}
+\eqn{8.56}
+\end{equation}
+Since the $i$th element of $\alpha^i$ is 2 (because it is a diagonal element of $A$), the corresponding $p^i$ is zero (of course, since $2\alpha^i$ in not a root). For all the others, $p$ is just minus the entry. For each non-zero $p$, we draw a line from the simple root to a new root with $k=2$, on a horizontal line above the $k=1$ line, obtained by adding the appropriate simple root. The line starts above the appropriate entry, so you can keep track of which root got added automatically. You can also draw such lines from the $k=0$ layer to the $k=1$ layer, and the lines for each root will have a different angle. You then try to put the boxes on the $k=2$ layer so that the lines associated with each root
+% Source PDF 136
+\origpage{117}%
+have the same angle they did between the 0 and 1 layer. These lines represent the action of the $SU(2)$ raising and lowering operators.
+\begin{equation}
+\diagram{fig8-57}
+\eqn{8.57}
+\end{equation}
+The procedure is now easy to iterate, because everything you need to know to go from $k=\ell$ to $k=\ell+1$ is there in your diagram. At each stage, you compute $p$ by subtracting the element of the vector from the corresponding $q$. For $SU(3)$, the procedure terminates at $k=2$, because all the $p$s are zero.
+
+Clearly, we could have continued this diagram farther down and shown the negative roots in the same way.
+\begin{equation}
+\diagram{fig8-58}
+\eqn{8.58}
+\end{equation}
+
+\section{The \texorpdfstring{$SU(2)$}{SU(2)}s}
+
+The transformation properties of the roots under the two $SU(2)$s should be obvious from \er{8.58}. In fact, instead of thinking about $p$ and $q$, we can just see how each $E_3$ value fits into an $SU(2)$ representation. Then the process terminates as soon as all the $SU(2)$ representations are completed. This is equivalent to actually computing the $p$s and $q$s, because we got the master formula by thinking about this $SU(2)$ structure anyway, but it is much faster and easier.
+
+% Source PDF 137
+\origpage{118}%
+Let us illustrate this with the diagram for $G_2$:
+\begin{equation}
+\diagram{fig8-59}
+\eqn{8.59}
+\end{equation}
+
+The argument in terms of the $SU(2)$ structure goes as follows. We know that the simple roots $\alpha^1=\rb{2,-1}$ and $\alpha^2=\rb{-3,2}$ are the highest weights of spin 1 representations for their respective $SU(2)$s. \rb{2,-1} must be the bottom of a doublet under $\alpha^2$, because of the $-1$, and \rb{-3,2} is the bottom of a spin 3/2 quartet under $\alpha^1$ because of the $-3$. So we just follow these up to the end, making sure that each root fits happily into representations under all the $SU(2)$s. \rb{-1,1} is fine because it is the top of the $\alpha^2$ doublet and in the $\alpha^1$ quartet. \rb{1,0} is fine because it is an $\alpha^2$ singlet and in the $\alpha^1$ quartet. \rb{3,-1} finishes the $\alpha^1$ quartet and starts a new $\alpha^2$ doublet. And finally, \rb{0,1} finishes the $\alpha^2$ doublet and is an $\alpha^1$ singlet, so it doesn't start anything new, and the process terminates.
+
+\section{Constructing the \texorpdfstring{$G_2$}{G2} algebra}
+
+We will do another example of this procedure later. Now let's stay with $G_2$ and construct the algebra. The two relevant raising operators are
+\begin{equation}
+E_1^+ = E_{\alpha^1} \qquad E_2^+ = \frac1{\sqrt3}E_{\alpha^2}
+\eqn{8.60}
+\end{equation}
+Start with the $\ket{E_{\alpha^2}}$ state. We know, because $p=3$ and $q=0$ or by looking at the roots in \er{8.59} that it is the lowest weight state in a spin 3/2 representation
+% Source PDF 138
+\origpage{119}%
+of the $\alpha^1$ $SU(2)$. Call it
+\begin{equation}
+\ket{E_{\alpha^2}} = \ket{3/2,-3/2,1}
+\eqn{8.61}
+\end{equation}
+Then applying the $\alpha^1$ raising operator
+\begin{equation}
+\begin{aligned}
+&\ket{[E_{\alpha^1},E_{\alpha^2}]}\\
+&= \sqrt{\frac32}\,\ket{3/2,-1/2,1}\\
+&= \sqrt{\frac32}\,\ket{E_{\alpha^1+\alpha^2}}
+\end{aligned}
+\eqn{8.62}
+\end{equation}
+The last line is a definition, in that it involves a phase choice, but the construction using the raising operator guarantees that we have the normalization right. Applying the raising operator again gives\ednote{The coefficients in \er{8.63}--\er{8.66} are as printed, but from \er{8.63} on they are too large by a factor $\sqrt2$. In the normalization of \er{8.29} and \er{8.62}, $E^+\ket{3/2,-1/2}=\sqrt2\,\ket{3/2,1/2}$, not $2\,\ket{3/2,1/2}$. The coefficients of the normalized states should be $\sqrt3$ in \er{8.63}, $3/\sqrt2$ in \er{8.64} and $3\sqrt3/2$ in \er{8.65}; accordingly, those of the last three lines of \er{8.66} should be $1/\sqrt3$, $\sqrt2/3$ and $2/(3\sqrt3)$. This was checked with explicit $7\times7$ matrices.}
+\begin{equation}
+\begin{aligned}
+&\ket{[E_{\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]}\\
+&= 2\sqrt{\frac32}\,\ket{3/2,1/2,1}\\
+&= \sqrt6\,\ket{E_{2\alpha^1+\alpha^2}}
+\end{aligned}
+\eqn{8.63}
+\end{equation}
+and a third time gives
+\begin{equation}
+\begin{aligned}
+&\ket{[E_{\alpha^1},[E_{\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]]}\\
+&= \sqrt{\frac32}\sqrt6\,\ket{3/2,3/2,1}\\
+&= 3\,\ket{E_{3\alpha^1+\alpha^2}}\\
+&= 3\,\ket{1/2,-1/2,2}
+\end{aligned}
+\eqn{8.64}
+\end{equation}
+where we have written the last line because this is also the lowest weight state of spin 1/2 representation of the $\alpha^2$ $SU(2)$. Then applying the $\alpha^2$ raising operator gives
+\begin{equation}
+\begin{aligned}
+&\ket{[E_{\alpha^2},[E_{\alpha^1},[E_{\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]]]}\\
+&= 3\sqrt3\,\frac1{\sqrt2}\,\ket{1/2,1/2,2}\\
+&= \frac9{\sqrt6}\,\ket{E_{3\alpha^1+2\alpha^2}}
+\end{aligned}
+\eqn{8.65}
+\end{equation}
+
+Putting this all together, we have expressions for all the positive roots in
+% Source PDF 139
+\origpage{120}%
+terms of the generators associated with the simple roots:
+\begin{equation}
+\begin{aligned}
+E_{\alpha^1+\alpha^2} &= \sqrt{\frac23}\,[E_{\alpha^1},E_{\alpha^2}]\\
+E_{2\alpha^1+\alpha^2} &= \sqrt{\frac16}\,[E_{\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]\\
+E_{3\alpha^1+\alpha^2} &= \frac13\,[E_{\alpha^1},[E_{\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]]\\
+E_{3\alpha^1+2\alpha^2} &= \frac{\sqrt6}9\,[E_{\alpha^2},[E_{\alpha^1},[E_{\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]]]
+\end{aligned}
+\eqn{8.66}
+\end{equation}
+This is enough to determine all the commutation relations by just repeatedly using the Jacobi identity. For example, let's check that the $\alpha^1$ lowering operator acts as we expect. For example\ednote{In the fourth line of \er{8.67}, $\alpha\cdot H$ is as printed; it should be $\alpha^1\cdot H$.}
+\begin{equation}
+\begin{aligned}
+&[E_{-\alpha^1},E_{\alpha^1+\alpha^2}]\\
+&= \sqrt{\frac23}\,[E_{-\alpha^1},[E_{\alpha^1},E_{\alpha^2}]]\\
+&= \sqrt{\frac23}\,[[E_{-\alpha^1},E_{\alpha^1}],E_{\alpha^2}]\\
+&= -\sqrt{\frac23}\,[\alpha\cdot H,E_{\alpha^2}]\\
+&= -\sqrt{\frac23}\,\alpha^1\cdot\alpha^2\,E_{\alpha^2} = \sqrt{\frac32}\,E_{\alpha^2}
+\end{aligned}
+\eqn{8.67}
+\end{equation}
+This is what we expect for a lowering operator acting on $\ket{3/2,-1/2}$ state. The other relations can be found similarly. The general form involves some multiple commutator of negative simple root generators with a multiple commutator of positive simple root generators. When these are rearranged using the Jacobi identity, the positive and negative generators always eat one another in pairs, so that in the end you get one of the positive root states, or one of the negative root states or a Cartan generator, so the algebra closes.
+
+\section{Another example: the algebra \texorpdfstring{$C_3$}{C3}}
+
+Let's look at the algebra corresponding to the following Dynkin diagram
+\begin{equation}
+\diagram{fig8-68}
+\eqn{8.68}
+\end{equation}
+where
+\begin{equation}
+{\alpha^1}^2 = {\alpha^2}^2 = 1 \qquad {\alpha^3}^2 = 2
+\eqn{8.69}
+\end{equation}
+% Source PDF 140
+\origpage{121}%
+The Cartan matrix is
+\begin{equation}
+\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-2&2\end{pmatrix}
+\eqn{8.70}
+\end{equation}
+Then the construction of the positive roots goes as follows:\fn{Here, because the group is rank 3, we are projecting a three dimensional root space onto two dimensions --- for groups of higher rank, these diagrams can get quite busy.}
+\begin{equation}
+\diagram{fig8-71}
+\eqn{8.71}
+\end{equation}
+
+This algebra is called $C_3$. It is part of four infinite families of simple compact Lie algebras, called the classical groups. We will discuss them all later.
+
+\section{Fundamental weights}
+
+Suppose that the simple roots of some simple Lie algebra are $\alpha^j$ for $j=1$ to $m$. The highest weight, $\mu$, of an arbitrary irreducible representation, $D$ has the property that $\mu+\phi$ is not a weight for any positive root, $\phi$. From the preceding discussion, it is clearly sufficient that $\mu+\alpha^j$ not be a weight in the representation for any $j$, because then
+\begin{equation}
+E_{\alpha^j}\ket\mu = 0\;\forall j
+\eqn{8.72}
+\end{equation}
+which implies that all positive roots annihilate the state, because any positive root can be expressed as a multiple commutator of simple roots. We will see soon that this is an if and only if statement, because an entire irreducible
+% Source PDF 141
+\origpage{122}%
+representation can be constructed by applying lowering operators to any state with this property. So if \er{8.72} is true, then $\mu$ is the highest weight of an irreducible representation. This means that for every $E_{\alpha^j}$ acting on $\ket\mu$, $p=0$, and thus
+\begin{equation}
+\frac{2\alpha^j\cdot\mu}{{\alpha^j}^2} = \ell^j
+\eqn{8.73}
+\end{equation}
+where the $\ell^j$ are non-negative integers. Because the $\alpha^j$s are linearly independent, the integers $\ell^j$ completely determine $\mu$. Every set of $\ell^j$ gives a $\mu$ which is the highest weight of some irreducible representation.
+
+Thus the irreducible representations of a rank $m$ simple Lie algebra can be labeled by a set of $m$ non-negative integers, $\ell^j$. These integers are sometimes called the \textbf{Dynkin coefficients}.
+
+It is useful to consider the weight vectors, $\mu^j$, satisfying
+\begin{equation}
+\frac{2\alpha^j\cdot\mu^k}{{\alpha^j}^2} = \delta_{jk}
+\eqn{8.74}
+\end{equation}
+Every highest weight, $\mu$, can be uniquely written as
+\begin{equation}
+\mu = \sum_{j=1}^m\ell^j\mu^j
+\eqn{8.75}
+\end{equation}
+We can therefore build the representation with highest weight $\mu$ by constructing a tensor product of $\ell^1$ representation of highest weight $\mu^1$, $\ell^2$ with highest weight $\mu^2$, and so on. This representation will generally be reducible, but we can always then pick out the representation $\mu$ by applying lowering operators to $\ket\mu$.
+
+The vectors $\mu^j$ are called the \textbf{fundamental weights} and the $m$ irreducible representations that have these as highest weights are called the \textbf{fundamental representations}. We will sometimes denote them by $D^j$. Remember that the superscripts are just labels. The vectors also have vector indices. It's potentially confusing because both run from 1 to $m$.
+
+There is more to say about the Dynkin coefficients. Since the fundamental weights form a complete set, we can expand any weight of any representation in terms of them, as in \er{8.75}. Then we can run the argument backwards and get \er{8.73} which implies that for a general $\mu$,
+\begin{equation}
+\ell^j = q^j-p^j
+\eqn{8.76}
+\end{equation}
+that is $\ell^j$ is the $q^j-p^j$ value for the simple root $\alpha^j$. Thus the matrix elements of the vectors we were manipulating in constructing the positive roots of various algebras were just the Dynkin coefficients of the roots (though of course,
+% Source PDF 142
+\origpage{123}%
+for a general weight or root, the Dynkin coefficients will not necessarily be positive). In particular, the highest box in the construction is just the highest weight in the adjoint representation. The rows of the Cartan matrix are the Dynkin coefficients of the simple roots. Later, we will use a similar analysis to discuss arbitrary representations.
+
+\section{The trace of a generator}
+
+This is a good place to prove a theorem that we will see often in examples, and that will play a crucial role in the discussion of unification of forces:
+
+\begin{thm}{8.9}
+The trace of any generator of any representation of a compact simple Lie group is zero.
+\end{thm}
+
+\noindent Proof:\enspace It suffices to prove this in the standard basis that we have developed in chapter 6 and this chapter, because the trace is invariant under similarity transformations. In the weight basis, every generator is a linear combination of Cartan generators and raising and lowering operators. The trace of raising or lowering operators is zero because they have no diagonal elements. The Cartan generators can be written as linear combinations of $\vec\alpha^i\cdot\vec H$, because the simple roots, $\vec\alpha^i$, are complete. But each $\vec\alpha^i\cdot\vec H$ is proportional to the generator of an $SU(2)$ subalgebra and its trace is zero because every $SU(2)$ representation is symmetrical about 0 --- the spin runs from $-j$ to $j$. Thus the Cartan generators have zero trace and the theorem is proved.
+
+\problems
+
+\problem{8.A} Find the simple roots and fundamental weights and the Dynkin diagram for the algebra discussed in problem (6.C).
+
+\problem{8.B} Consider the algebra generated by $\sigma_a$ and $\sigma_a\eta_1$ where $\sigma_a$ and $\eta_a$ are independent Pauli matrices. Show that this algebra generates a group which is semisimple but not simple. Nevertheless, you can define simple roots. What does the Dynkin diagram look like?
+
+\problem{8.C} Consider the algebra corresponding to the following Dynkin diagram
+\[
+\diagram{fig8-C}
+\]
+% Source PDF 143
+\origpage{124}%
+where
+\[
+{\alpha^1}^2 = {\alpha^2}^2 = 2 \qquad {\alpha^3}^2 = 1
+\]
+
+Note that this is similar to $C_3$ in \er{8.68}, but the lengths (and relative lengths) are different. Find the Cartan matrix and find the Dynkin coefficients of all of the positive roots, using the diagrammatic construction described in this chapter. Don't forget to put the lines in the right place --- this will make it harder to get confused.

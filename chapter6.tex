@@ -1,0 +1,319 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 6 (book pages 90--97, source PDF 109--116)
+% Source PDF 109
+\chapter{Roots and Weights}
+\origpage{90}%
+
+Now we are going to generalize the analysis of the representations of the $SU(2)$ algebra to an arbitrary simple Lie algebra. The idea is simple. First, we do what we always try to do in quantum mechanics --- find the largest possible set of commuting hermitian observables and use their eigenvalues to label the states. In this case, our observables will be the largest set of hermitian generators we can find that commute with one another, and can therefore be simultaneously diagonalized. Their eigenvalues will be the analog of $J_3$. The rest of the generators will be analogous to the raising and lowering operators in $SU(2)$. We will find that every raising operator corresponds to an $SU(2)$ subgroup of the Lie algebra, and then we can use what we know about $SU(2)$ to learn about the larger algebra.
+
+\section{Weights}
+
+We want the largest possible set of commuting hermitian generators because we want to diagonalize as much as possible. A subset of commuting hermitian generators which is as large as possible is called a \textbf{Cartan subalgebra}. It will turn out that the Cartan subalgebra is essentially unique, in that any one we choose will give the same results.
+
+In a particular irreducible representation, $D$, there will be a number of hermitian generators, $H_i$ for $i = 1$ to $m$, corresponding to the elements of the Cartan Subalgebra called the \textbf{Cartan generators} satisfying
+\begin{equation}
+H_i = H_i^\dagger\,,\qquad\text{and}\qquad[H_i,H_j] = 0\,.
+\eqn{6.1}
+\end{equation}
+The Cartan generators form a linear space. Thus we can choose a basis in
+% Source PDF 110
+\origpage{91}%
+which they satisfy
+\begin{equation}
+\Tr\left(H_iH_j\right) = k_D\delta_{ij}\ \text{ for }i,j = 1\text{ to }m
+\eqn{6.2}
+\end{equation}
+where $k$ is some constant that depends on the representation and on the normalization of the generators. The integer $m$, the number of independent Cartan generators, is called the \textbf{rank} of the algebra.
+
+Of course, the point is that the Cartan generators can be simultaneously diagonalized. After diagonalization of the Cartan generators, the states of the representation $D$ can be written as $\ket{\mu,x,D}$ where
+\begin{equation}
+H_i\ket{\mu,x,D} = \mu_i\ket{\mu,x,D}
+\eqn{6.3}
+\end{equation}
+and $x$ is any other label that is necessary to specify the state.
+
+The eigenvalues $\mu_i$ are called \textbf{weights}. They are real, because they are eigenvalues of hermitian operators. The $m$-component vector with components $\mu_i$ is the \textbf{weight vector}. We will often use a vector notation in which
+\begin{equation}
+\alpha\cdot\mu\equiv\alpha_i\mu_i\quad\text{and}\quad\alpha^2\equiv\alpha_i\alpha_i
+\eqn{6.4}
+\end{equation}
+
+\section{More on the adjoint representation}
+
+The adjoint representation, defined by \er{2.27}, is particularly important. Because the rows and columns of the matrices defined by \er{2.27} are labeled by the same index that labels the generators, the states of the adjoint representation correspond to the generators themselves. We will denote the state in the adjoint representation corresponding to an arbitrary generator $X_a$ as
+\begin{equation}
+\ket{X_a}\,.
+\eqn{6.5}
+\end{equation}
+Linear combinations of these states correspond to linear combinations of the generators ---
+\begin{equation}
+\alpha\ket{X_a}+\beta\ket{X_b} = \ket{\alpha X_a+\beta X_b}\,.
+\eqn{6.6}
+\end{equation}
+
+A convenient scalar product on this space is the following:\fn{We need the dagger because we will be led to consider complex linear combinations of the generators, analogous to the raising and lowering operators for $SU(2)$.}
+\begin{equation}
+\braket{X_a}{X_b} = \lambda^{-1}\Tr\left(X_a^\dagger X_b\right)\,,
+\eqn{6.7}
+\end{equation}
+($\lambda$ is what we called $k_D$ for the adjoint representation --- see \er{2.37}). Now using \er{6.6} and \er{2.27}, we can compute the action of a generator on a state, as follows:
+\begin{equation}
+\begin{gathered}
+X_a\ket{X_b} = \ket{X_c}\me{X_c}{X_a}{X_b} = \ket{X_c}\,[T_a]_{cb} = -i\,f_{acb}\ket{X_c}\\
+= i\,f_{abc}\ket{X_c} = \ket{i\,f_{abc}X_c} = \ket{[X_a,X_b]}\,.
+\end{gathered}
+\eqn{6.8}
+\end{equation}
+
+% Source PDF 111
+\origpage{92}%
+\section{Roots}
+
+The \textbf{roots} are the weights of the adjoint representation. Because $[H_i,H_j] = 0$, the states corresponding to the Cartan generators have zero weight vectors
+\begin{equation}
+H_i\ket{H_j} = \ket{[H_i,H_j]} = 0
+\eqn{6.9}
+\end{equation}
+Furthermore, all states in the adjoint representation with zero weight vectors correspond to Cartan generators. Because of \er{6.2}, the Cartan states are orthonormal,
+\begin{equation}
+\braket{H_i}{H_j} = \lambda^{-1}\Tr\left(H_iH_j\right) = \delta_{ij}
+\eqn{6.10}
+\end{equation}
+
+The other states of the adjoint representation, those not corresponding to the Cartan generators, have non-zero weight vectors, $\alpha$, with components $\alpha_i$,
+\begin{equation}
+H_i\ket{E_\alpha} = \alpha_i\ket{E_\alpha}
+\eqn{6.11}
+\end{equation}
+which means that the corresponding generators satisfy
+\begin{equation}
+[H_i,E_\alpha] = \alpha_iE_\alpha
+\eqn{6.12}
+\end{equation}
+It will turn out (and we will prove it below) that for the adjoint representation, the non-zero weights uniquely specify the corresponding states, so there is no need for another parameter (like $x$ in \er{6.3} in the arbitrary representation $D$). Like the $SU(2)$ raising and lowering operators, the $E_\alpha$ are not hermitian. They cannot be hermitian because we can take the adjoint of \er{6.12} and get
+\begin{equation}
+\left[H_i,E_\alpha^\dagger\right] = -\alpha_iE_\alpha^\dagger
+\eqn{6.13}
+\end{equation}
+thus we can take
+\begin{equation}
+E_\alpha^\dagger = E_{-\alpha}\,.
+\eqn{6.14}
+\end{equation}
+This should remind you of the raising and lowering operators $J^+$ and $J^-$ in $SU(2)$.
+
+States corresponding to different weights must be orthogonal, because they have different eigenvalues of at least one of the Cartan generators. Thus we can choose the normalization of the states in the adjoint representation (that is, the generators) so that
+\begin{equation}
+\braket{E_\alpha}{E_\beta} = \lambda^{-1}\Tr\left(E_\alpha^\dagger E_\beta\right) = \delta_{\alpha\beta}\ (=\prod_i\delta_{\alpha_i\beta_i})\,.
+\eqn{6.15}
+\end{equation}
+The weights $\alpha_i$ are called roots, and the special weight vector $\alpha$ with components $\alpha_i$ is a \textbf{root vector}.
+
+% Source PDF 112
+\origpage{93}%
+\section{Raising and lowering}
+
+--- The $E_{\pm\alpha}$ are raising and lowering operators for the weights, because the state $E_{\pm\alpha}\ket{\mu,D}$ has weight $\mu\pm\alpha$ ---
+\begin{equation}
+H_iE_{\pm\alpha}\ket{\mu,D} = [H_i,E_{\pm\alpha}]\,\ket{\mu,D}+E_{\pm\alpha}H_i\ket{\mu,D} = (\mu\pm\alpha)_iE_{\pm\alpha}\ket{\mu,D}\,.
+\eqn{6.16}
+\end{equation}
+At this point, we have no notion of positivity, so it doesn't make sense to ask which is raising and which is lowering. But we will introduce this later.
+
+Equation \er{6.16} is true for any representation, but it is particularly important for the adjoint representation. To see why, consider the state $E_\alpha\ket{E_{-\alpha}}$. This has weight $\alpha-\alpha = 0$, thus it is a linear combination of states corresponding to Cartan generators. This in turn implies that $[E_\alpha,E_{-\alpha}]$ is a linear combination of Cartan generators:
+\begin{equation}
+E_\alpha\ket{E_{-\alpha}} = \beta_i\,\ket{H_i} = \ket{\beta_iH_i} = \ket{\beta\cdot H} = \ket{[E_\alpha,E_{-\alpha}]}\,.
+\eqn{6.17}
+\end{equation}
+But we can actually compute $\beta$ ---
+\begin{equation}
+\begin{aligned}
+&\beta_i = \me{H_i}{E_\alpha}{E_{-\alpha}}\\
+&= \lambda^{-1}\Tr\left(H_i\,[E_\alpha,E_{-\alpha}]\right)&\quad&\text{this follows from \er{6.8}}\\
+&= \lambda^{-1}\Tr\left(E_{-\alpha}\,[H_i,E_\alpha]\right)&&\text{from the cyclic property of $\Tr$}\\
+&= \lambda^{-1}\,\alpha_i\,\Tr\left(E_{-\alpha}E_\alpha\right)&&\text{from \er{6.12}}\\
+&= \alpha_i&&\text{from \er{6.15}.}
+\end{aligned}
+\eqn{6.18}
+\end{equation}
+Thus
+\begin{equation}
+[E_\alpha,E_{-\alpha}] = \alpha\cdot H\,.
+\eqn{6.19}
+\end{equation}
+This should remind you of the $SU(2)$ commutation relation $[J^+,J^-] = J_3$. It is this analogy that we will exploit to learn about the compact Lie groups and their representations.
+
+\section{Lots of \texorpdfstring{$SU(2)$s}{SU(2)s}}
+
+For each non-zero pair of root vectors, $\pm\alpha$, there is an $SU(2)$ subalgebra of the group, with generators
+\begin{equation}
+\begin{aligned}
+&E^\pm\equiv|\alpha|^{-1}E_{\pm\alpha}\\
+&E_3\equiv|\alpha|^{-2}\alpha\cdot H\,.
+\end{aligned}
+\eqn{6.20}
+\end{equation}
+% Source PDF 113
+\origpage{94}%
+To see this, note that
+\begin{equation}
+\begin{aligned}
+&[E_3,E^\pm] = |\alpha|^{-3}\,[\alpha\cdot H,E_{\pm\alpha}]\\
+&= |\alpha|^{-3}\alpha\cdot(\pm\alpha)E_{\pm\alpha} = \pm|\alpha|^{-1}E_{\pm\alpha} = \pm E^\pm
+\end{aligned}
+\eqn{6.21}
+\end{equation}
+and from \er{6.19}
+\begin{equation}
+\begin{aligned}
+&[E^+,E^-] = |\alpha|^{-2}\,[E_\alpha,E_{-\alpha}]\\
+&= |\alpha|^{-2}\alpha\cdot H = E_3\,.
+\end{aligned}
+\eqn{6.22}
+\end{equation}
+
+We know on general grounds that the states of each irreducible representation of the full algebra can be decomposed into irreducible representations of any one of these $SU(2)$ subalgebras, and we already know everything about the irreducible representations of $SU(2)$. This puts very strong constraints on the nature of the roots. For example, we can now easily prove that the root vectors correspond to unique generators. Suppose the contrary, so that there are two generators, $E_\alpha$ and $E'_\alpha$. We can choose linear combinations of these two so that they are orthogonal in the adjoint representation (I will use the same names for the two generators, assuming that I chose them to be orthogonal from the beginning, just to avoid useless notation) --- thus we can write
+\begin{equation}
+\braket{E_\alpha}{E'_\alpha} = \lambda^{-1}\Tr\left(E_\alpha^\dagger E'_\alpha\right) = \lambda^{-1}\Tr\left(E_{-\alpha}E'_\alpha\right) = 0\,.
+\eqn{6.23}
+\end{equation}
+Consider the behavior of the state $\ket{E'_\alpha}$ under the action of the $SU(2)$ subalgebra \er{6.20}. $E^-\ket{E'_\alpha}$ has zero weight vector, and thus it is a linear combination of Cartan states. But
+\begin{equation}
+\begin{gathered}
+\me{H_i}{E^-}{E'_\alpha} = \lambda^{-1}\Tr\,(H_i\,[E^-,E'_\alpha])\\
+= -\lambda^{-1}\Tr\,(E^-\,[H_i,E'_\alpha])\\
+= -\alpha_i\lambda^{-1}\Tr\,(E'_\alpha E^-) = 0
+\end{gathered}
+\eqn{6.24}
+\end{equation}
+for all $i$, and thus the coefficient of every Cartan state in $E^-\ket{E'_\alpha}$ vanishes, and therefore
+\begin{equation}
+E^-\ket{E'_\alpha} = 0\,.
+\eqn{6.25}
+\end{equation}
+But we also have
+\begin{equation}
+E_3\ket{E'_\alpha} = |\alpha|^{-2}\alpha\cdot H\ket{E'_\alpha}\,. = \ket{E'_\alpha}\,.
+\eqn{6.26}
+\end{equation}
+Equations \er{6.25} and \er{6.26} are inconsistent, because \er{6.25} implies that $\ket{E'_\alpha}$ is the lowest $J_3$ state in an $SU(2)$ representation, and \er{6.26} implies that it has $J_3 = 1$. But the lowest $J_3$ state of an $SU(2)$ representation cannot have
+% Source PDF 114
+\origpage{95}%
+positive $J_3$ --- the $J_3$ value is always $-j$ for a non-negative half integer $j$. Thus $E'_\alpha$ cannot exist, and we have shown, as promised, that $\ket{E_\alpha}$ is uniquely specified by $\alpha$ --- no other labels are required.
+
+In fact, if $\alpha$ is a root, then no non-zero multiple of $\alpha$ (except $-\alpha$) is a root. To see this, note that the three states $\ket{E_3}$ and $\ket{E^\pm}$ form a spin 1 representation of the algebra \er{6.20}, because they form the adjoint representation. Now suppose $k\alpha$ a root for $k\neq\pm1$. Clearly, $k$ must be a half-integer, because the $E_3$ value of the corresponding state must be a half integer. But if $k$ is an integer not equal to $\pm1$, the state is part of a representation that contains another state with root $\alpha$, which is impossible, by the argument we just gave. And if $k$ is half an odd integer, then there is a state with root $\alpha/2$, and we can repeat the argument using the $SU(2)$ associated with that generator and get a contradiction in the same way.
+
+\section{Watch carefully - this is important!}
+
+More generally, for any weight $\mu$ of a representation $D$, the $E_3$ value is
+\begin{equation}
+E_3\ket{\mu,x,D} = \frac{\alpha\cdot\mu}{\alpha^2}\ket{\mu,x,D}\,.
+\eqn{6.27}
+\end{equation}
+Because the $E_3$ values must be integers or half integers,
+\begin{equation}
+\frac{2\alpha\cdot\mu}{\alpha^2}\text{ is an integer.}
+\eqn{6.28}
+\end{equation}
+
+The general state $\ket{\mu,x,D}$ can always be written as a linear combination of states transforming according to definite representations of the $SU(2)$ defined by \er{6.20}. Suppose that the highest spin state that appears in the linear combination is $j$. Then there is some non-negative integer $p$ such that
+\begin{equation}
+(E^+)^p\,\ket{\mu,x,D}\neq0
+\eqn{6.29}
+\end{equation}
+with weight $\mu+p\,\alpha$ is the highest $E_3$ state of the $SU(2)$ spin $j$ representation, so that
+\begin{equation}
+(E^+)^{p+1}\,\ket{\mu,x,D} = 0\,.
+\eqn{6.30}
+\end{equation}
+The $E_3$ value of the state \er{6.29} is
+\begin{equation}
+\frac{\alpha\cdot(\mu+p\,\alpha)}{\alpha^2} = \frac{\alpha\cdot\mu}{\alpha^2}+p = j\,.
+\eqn{6.31}
+\end{equation}
+Likewise, there is some non-negative integer $q$ such that
+\begin{equation}
+(E^-)^q\,\ket{\mu,x,D}\neq0
+\eqn{6.32}
+\end{equation}
+% Source PDF 115
+\origpage{96}%
+with weight $\mu-q\,\alpha$ is the lowest $E_3$ state of the $SU(2)$ spin $j$ representation, so that
+\begin{equation}
+(E^-)^{q+1}\,\ket{\mu,x,D} = 0
+\eqn{6.33}
+\end{equation}
+and the $E_3$ value of the state \er{6.32} is
+\begin{equation}
+\frac{\alpha\cdot(\mu-q\,\alpha)}{\alpha^2} = \frac{\alpha\cdot\mu}{\alpha^2}-q = -j\,.
+\eqn{6.34}
+\end{equation}
+Adding \er{6.31} and \er{6.34} gives
+\begin{equation}
+\frac{2\alpha\cdot\mu}{\alpha^2}+p-q = 0
+\eqn{6.35}
+\end{equation}
+or
+\begin{equation}
+\frac{\alpha\cdot\mu}{\alpha^2} = -\frac12(p-q)\,.
+\eqn{6.36}
+\end{equation}
+We will refer to \er{6.36} as the ``master formula''. The relations \er{6.31}, \er{6.34} and \er{6.36} are the basic relations that lead to a geometrical classification of all the compact Lie groups. They don't look like much, but when we augment them with some geometrical intuition, we can exploit them to great effect, as you will see.
+
+Here is a simple first step. Applying \er{6.36} to the roots gives a particularly strong constraint, because we can apply it twice for any pair of distinct roots, $\alpha$ and $\beta$. Defining the $SU(2)$ algebra with $E_\alpha$ gives
+\begin{equation}
+\frac{\alpha\cdot\beta}{\alpha^2} = -\frac12(p-q)\,.
+\eqn{6.37}
+\end{equation}
+Defining the $SU(2)$ algebra with $E_\beta$ gives
+\begin{equation}
+\frac{\beta\cdot\alpha}{\beta^2} = -\frac12(p'-q')\,.
+\eqn{6.38}
+\end{equation}
+Multiplying these gives a remarkable formula for the angle $\theta_{\alpha\beta}$ between the roots $\alpha$ and $\beta$:
+\begin{equation}
+\cos^2\theta_{\alpha\beta} = \frac{(\alpha\cdot\beta)^2}{\alpha^2\beta^2} = \frac{(p-q)(p'-q')}{4}\,.
+\eqn{6.39}
+\end{equation}
+What is remarkable about this is that $(p-q)(p'-q')$ must be an integer, so (because it must be non-negative) there are only four interesting possibilities
+% Source PDF 116
+\origpage{97}%
+(up to complements) for angles between roots!
+\begin{equation}
+\begin{array}{c@{\qquad}c}
+(p-q)(p'-q') & \theta_{\alpha\beta}\\
+0 & 90^\circ\\
+1 & 60^\circ\text{ or }120^\circ\\
+2 & 45^\circ\text{ or }135^\circ\\
+3 & 30^\circ\text{ or }150^\circ
+\end{array}
+\eqn{6.40}
+\end{equation}
+The possibility $(p-q)(p'-q') = 4$, corresponds to $0^\circ$ or $180^\circ$ --- neither is interesting. $0^\circ$ is already ruled out by our theorem on uniqueness. $180^\circ$ is trivial because roots always come in pairs with opposite signs, both in the same $SU(2)$ subgroup.
+
+\problems
+
+\problem{6.A}
+Show that $[E_\alpha,E_\beta]$ must be proportional to $E_{\alpha+\beta}$. What happens if $\alpha+\beta$ is not a root?
+
+\problem{6.B}
+Suppose that the raising lowering operators of some Lie algebra satisfy
+\[
+[E_\alpha,E_\beta] = N\,E_{\alpha+\beta}
+\]
+for some nonzero $N$. Calculate
+\[
+[E_\alpha,E_{-\alpha-\beta}]
+\]
+
+\problem{6.C}
+Consider the simple Lie algebra formed by the ten matrices:
+\[
+\sigma_a\qquad\sigma_a\tau_1\qquad\sigma_a\tau_3\qquad\tau_2
+\]
+for $a = 1$ to 3 where $\sigma_a$ and $\tau_a$ are Pauli matrices in orthogonal spaces (see problem 3.E). Take $H_1 = \sigma_3$ and $H_2 = \sigma_3\tau_3$ as the Cartan subalgebra. Find
+\begin{enumerate}[label=(\alph*),wide=0pt,labelsep=1em,nosep]
+\item the weights of the four dimensional representation generated by these matrices, and
+\item the weights of the adjoint representation.
+\end{enumerate}
+\noindent\textbf{Hint:} Although you have enough information to do the problem after reading this chapter, it may be easier after you have seen the example of $SU(3)$ worked out in the next chapter.

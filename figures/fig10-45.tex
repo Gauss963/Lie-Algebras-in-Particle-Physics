@@ -1,0 +1,24 @@
+% The outer layer: three equivalent dashed sides and three equivalent dotted sides.
+% Weights of the representation (n,m) = (8,4) of SU(3) at their computed positions; the unit
+% is the distance of neighbouring weights. H = highest weight ((n+m)/2, (n-m)sqrt(3)/6).
+% \hexc{n}{m}: corners of the layer (n,m) = H, TR, TL, L, BL, BR (counterclockwise).
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,
+  dots/.style={line width=1.15pt,line cap=round,dash pattern=on 0pt off .195cm},
+  dashes/.style={line width=.8pt,dash pattern=on .2cm off .19cm,dash phase=.1cm},
+  move/.style={line width=.8pt,-{Latex[length=2mm]}}]
+  \pgfmathsetmacro{\q}{sqrt(3)/2}
+  \newcommand{\hexc}[2]{%
+    \pgfmathsetmacro{\a}{(#1+#2)/2}\pgfmathsetmacro{\h}{(#1-#2)*\q/3}
+    \coordinate (H) at (\a,\h); \coordinate (L) at (-\a,\h);
+    \coordinate (TR) at (\a-#2/2,\h+#2*\q); \coordinate (TL) at (-\a+#2/2,\h+#2*\q);
+    \coordinate (BR) at (\a-#1/2,\h-#1*\q); \coordinate (BL) at (-\a+#1/2,\h-#1*\q);}
+  \hexc{8}{4}
+  \draw[dashes] (H) -- (TR) (TL) -- (L) (BL) -- (BR);
+  \draw[dots] (H) -- (BR) (TR) -- (TL) (L) -- (BL);
+  \foreach \r in {0,...,12} {
+    \pgfmathsetmacro{\e}{min(4+\r/2,8-\r/2)}
+    \pgfmathtruncatemacro{\n}{2*\e}
+    \foreach \c in {0,...,\n} \node[wt] (w\r-\c) at (\e-\c,{(4-\r)*\q+4*\q/3}) {}; }
+  \node[align=center,font=\small] at (6,{2.95*\q+4*\q/3}) {$m{+}1$\\[-2pt]weights};
+  \node[align=center,font=\small] at (5,{-4.9*\q+4*\q/3}) {$n{+}1$\\[-2pt]weights};
+\end{tikzpicture}

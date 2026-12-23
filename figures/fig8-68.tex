@@ -1,0 +1,5 @@
+% Dynkin diagram of C_3.
+\begin{tikzpicture}
+  \foreach \i in {1,2,3} {\node[dy] (a\i) at (.85*\i,0) {}; \node at (.85*\i,.48) {$\alpha^\i$};}
+  \dlink{a1}{a2}{1} \dlink{a2}{a3}{2}
+\end{tikzpicture}

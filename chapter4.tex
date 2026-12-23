@@ -1,0 +1,395 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 4 (book pages 68--78, source PDF 87--97)
+% Source PDF 87
+\chapter{Tensor Operators}
+\origpage{68}%
+
+A \textbf{tensor operator} is a set of operators that transforms under commutation with the generators of some Lie algebra like an irreducible representation of the algebra. In this chapter, we will define and discuss tensor operators for the $SU(2)$ algebra discussed in chapter 3. A tensor operator transforming under the spin-$s$ representation of $SU(2)$ consists of a set of operators, $O^s_\ell$ for $\ell = 1$ to $2s{+}1$ (or $-s$ to $s$), such that
+\begin{equation}
+[J_a,O^s_\ell] = O^s_m\,[J^s_a]_{m\ell}\,.
+\eqn{4.1}
+\end{equation}
+It is true, though we have not proved it, that every irreducible representation is finite dimensional and equivalent to one of the representations that we found with the highest weight construction. We can always choose all tensor operators for $SU(2)$ to have this form.
+
+\section{Orbital angular momentum}
+
+Here is an example --- a particle in a spherically symmetric potential. If the particle has no spin, then $J_a$ is the orbital angular momentum operator,
+\begin{equation}
+J_a = L_a = \epsilon_{abc}\,r_b\,p_c
+\eqn{4.2}
+\end{equation}
+The position vector is related to a tensor operator because it transforms under the adjoint representation
+\begin{equation}
+\begin{aligned}
+{[J_a,r_b]}&= \epsilon_{acd}\,[r_c\,p_d,r_b] = -i\,\epsilon_{acd}\,r_c\,\delta_{bd}\\
+&= -i\,\epsilon_{acb}\,r_c = r_c\,[J^{\text{adj}}_a]_{cb}
+\end{aligned}
+\eqn{4.3}
+\end{equation}
+% Source PDF 88
+\origpage{69}%
+where $J^{\text{adj}}$ is the adjoint representation, and we know from problem 3.C that this representation is equivalent to the standard spin 1 representation from the highest weight procedure.
+
+\section{Using tensor operators}
+
+Note that the transformation of the position operator in \er{4.3} does not have quite the right form, because the representation matrices $J^{\text{adj}}_a$ are not the standard form. The first step in using tensor operators is to choose the operator basis so that the conventional spin $s$ representation appears in the commutation relation \er{4.1}. This is not absolutely necessary, but it makes things easier, as we will see. We will discuss this process in general, and then see how it works for $r_a$.
+
+Suppose that we are given a set of operators, $\Omega_x$ for $x = 1$ to $2s{+}1$ that transforms according a representation $D$ that is equivalent to the spin-$s$ representation of $SU(2)$:
+\begin{equation}
+[J_a,\Omega_x] = \Omega_y\,[J^D_a]_{yx}
+\eqn{4.4}
+\end{equation}
+Since by assumption, $D$ is equivalent to the spin-$s$ representation, we can find a matrix $S$ such that
+\begin{equation}
+S\,J^D_a\,S^{-1} = J^s_a
+\eqn{4.5}
+\end{equation}
+or in terms of matrix elements
+\begin{equation}
+[S]_{\ell x}\,[J^D_a]_{xy}\,[S^{-1}]_{y\ell'} = [J^s_a]_{\ell\ell'}
+\eqn{4.6}
+\end{equation}
+Then we define a new set of operators
+\begin{equation}
+O^s_\ell = \Omega_y\,[S^{-1}]_{y\ell}\quad\text{for $\ell = -s$ to $s$}
+\eqn{4.7}
+\end{equation}
+Now $O^s_\ell$ satisfies
+\begin{equation}
+\begin{aligned}
+&[J_a,O^s_\ell]\\
+&= [J_a,\Omega_y]\,[S^{-1}]_{y\ell}\\
+&= \Omega_z[J^D_a]_{zy}\,[S^{-1}]_{y\ell}\\
+&= \Omega_z[S^{-1}]_{z\ell'}\,[S]_{\ell'z'}\,[J^D_a]_{z'y}\,[S^{-1}]_{y\ell}\\
+&= O^s_{\ell'}\,[J^s_a]_{\ell'\ell}
+\end{aligned}
+\eqn{4.8}
+\end{equation}
+% Source PDF 89
+\origpage{70}%
+which is what we want. Notice that \er{4.8} is particularly simple for $J_3$, because in our standard basis in which the indices $\ell$ label the $J_3$ value, $J^1_3$, (or $J^s_3$ for any $s$) is a diagonal matrix
+\begin{equation}
+[J^s_3]_{\ell'\ell} = \ell\,\delta_{\ell\ell'}\quad\text{for $\ell,\ell' = -s$ to $s$\,.}
+\eqn{4.9}
+\end{equation}
+Thus
+\begin{equation}
+[J_3,O^s_\ell] = O^s_{\ell'}\,[J^s_3]_{\ell'\ell} = \ell\,O^s_\ell\,.
+\eqn{4.10}
+\end{equation}
+
+In practice, it is usually not necessary to find the matrix $S$ explicitly. If we can find any linear combination of the $\Omega_x$ which has a definite value of $J_3$ (that means that it is proportional to its commutator with $J_3$), we can take that to be a component of $O^s$, and then build up all the other $O^s$ components by applying raising and lowering operators.
+
+For the position operator it is easiest to start by finding the operator $r_0$. Since $[J_3,r_3] = 0$, we know that $r_3$ has $J_3 = 0$ and therefore that $r_3\propto r_0$. Thus we can take
+\begin{equation}
+r_0 = r_3
+\eqn{4.11}
+\end{equation}
+Then the commutation relations for the spin 1 raising and lowering operators give the rest
+\begin{equation}
+\begin{aligned}
+{[J^\pm,r_0]}&= r_{\pm1}\\
+&= \mp(r_1\pm i\,r_2)/\sqrt2
+\end{aligned}
+\eqn{4.12}
+\end{equation}
+
+\section{The Wigner-Eckart theorem}
+
+The interesting thing about tensor operators is how the product $O^s_\ell\,\ket{j,m,\alpha}$ transforms.
+\begin{equation}
+\begin{aligned}
+&J_a\,O^s_\ell\,\ket{j,m,\alpha}\\
+&\quad= [J_a,O^s_\ell]\,\ket{j,m,\alpha}+O^s_\ell\,J_a\,\ket{j,m,\alpha}\\
+&\quad= O^s_{\ell'}\,\ket{j,m,\alpha}\,[J^s_a]_{\ell'\ell}+O^s_\ell\,\ket{j,m',\alpha}\,[J^j_a]_{m'm}
+\end{aligned}
+\eqn{4.13}
+\end{equation}
+This is the transformation law for a tensor product of spin $s$ and spin $j$, $s\otimes j$. Because we are using the standard basis for the states and operators in which $J_3$ is diagonal, this is particularly simple for the generator $J_3$, for which \er{4.13} becomes
+\begin{equation}
+J_3\,O^s_\ell\,\ket{j,m,\alpha} = (\ell+m)\,O^s_\ell\,\ket{j,m,\alpha}
+\eqn{4.14}
+\end{equation}
+\textbf{The $\bm{J_3}$ value of the product of a tensor operator with a state is just the sum of the $\bm{J_3}$ values of the operator and the state.}
+
+% Source PDF 90
+\origpage{71}%
+The remarkable thing about this is that the product of the tensor operator and the ket behaves under the algebra just like the tensor product of two kets. Thus we can decompose it into irreducible representations in exactly the same way, using the highest weight procedure. That is, we note that $O^s_s\,\ket{j,j,\alpha}$ with $J_3 = j+s$ is the highest weight state. We can lower it to construct the rest of the spin $j+s$ representation. Then we can find the linear combination of $J_3 = j+s-1$ states that is the highest weight of the spin $j+s-1$ representation, and lower it to get the entire representation, and so on. In this way, we find explicit representations for the states of the irreducible components of the tensor product in terms of linear combinations of the $O^s_\ell\,\ket{j,m,\alpha}$. You probably know, and have shown explicitly in problem 3.A, that in this decomposition, each representation from $j+s$ to $|j-s|$ appears exactly once. We can write the result of the highest weight analysis as follows:
+\begin{equation}
+\sum_\ell\,O^s_\ell\,\ket{j,M-\ell,\alpha}\ \langle s,j,\ell,M-\ell\mid J,M\rangle = k_J\,\ket{J,M}
+\eqn{4.15}
+\end{equation}
+Here $\ket{J,M}$ is a normalized state that transforms like the $J_3 = M$ component of the spin $J$ representation and $k_J$ is an unknown constant for each $J$ (but does not depend on $M$). The coefficients $\langle s,j,\ell,M-\ell\mid J,M\rangle$ are determined by the highest weight construction, and can be evaluated from the tensor product of kets, where all the normalizations are known and the constants $k_J$ are equal to 1:
+\begin{equation}
+\sum_\ell\,\ket{s,\ell}\,\ket{j,M-\ell}\ \langle s,j,\ell,M-\ell\mid J,M\rangle = \ket{J,M}
+\eqn{4.16}
+\end{equation}
+One way to prove\fn{This is probably obvious, but as we will emphasize below, the operators are different because we do not have a scalar product for them.} that the coefficients can be taken to be the same in \er{4.15} and \er{4.16} is to notice that in both cases, $J^+\,\ket{J,J}$ must vanish and that this condition determines the coefficients $\langle s,j,\ell,J-\ell\mid J,J\rangle$ up to a multiplicative constant. Since the transformation properties of $O^s_\ell\,\ket{j,m}$ and $\ket{s,\ell}\,\ket{j,m}$ are identical, the coefficients must be proportional. The only difference is the factor of $k_J$ in \er{4.15}.
+
+We can invert \er{4.15} and express the original product states as linear combinations of the states with definite total spin $J$.
+\begin{equation}
+O^s_\ell\,\ket{j,m,\alpha} = \sum_{J=|j-s|}^{j+s}\langle J,\ell+m\mid s,j,\ell,m\rangle\,k_J\,\ket{J,\ell+m}
+\eqn{4.17}
+\end{equation}
+
+% Source PDF 91
+\origpage{72}%
+The coefficients $\langle J,M\mid s,j,\ell,M-\ell\rangle$ are thus entirely determined by the algebra, up to some choices of the phases of the states. Once we have a convention for fixing these phases, we can make tables of these coefficients once and for all, and be done with it. The notation $\braket{J,\ell+m}{s,j,\ell,m}$ just means the coefficient of $\ket{J,\ell+m}$ in the product $\ket{s,\ell}\,\ket{j,m}$. These are called \textbf{Clebsch-Gordan coefficients}.
+
+The Clebsch-Gordan coefficients are all group theory. The physics comes in when we reexpress the $\ket{J,\ell+m}$ in terms of the Hilbert space basis states $\ket{J,\ell+m,\beta}$ ---
+\begin{equation}
+k_J\,\ket{J,\ell+m} = \sum_\beta\,k_{\alpha\beta}\,\ket{J,\ell+m,\beta}
+\eqn{4.18}
+\end{equation}
+We have absorbed the unknown coefficients $k_J$ into the equally unknown coefficients $k_{\alpha\beta}$. These depend on $\alpha$, $j$, $O^s$ and $s$, because the original products do, and on $\beta$ and $J$, of course. But they do not depend at all on $\ell$ or $m$. We only need to know the coefficients for one value of $\ell+m$. The $k_{\alpha\beta}$ are called \textbf{reduced matrix elements} and denoted
+\begin{equation}
+k_{\alpha\beta} = \bra{J,\beta}\,O^s\,\ket{j,\alpha}
+\eqn{4.19}
+\end{equation}
+Putting all this together, we get the Wigner-Eckart theorem for matrix elements of tensor operators:
+\begin{equation}
+\begin{aligned}
+&\bra{J,m',\beta}\,O^s_\ell\,\ket{j,m,\alpha}\\
+&= \delta_{m',\ell+m}\,\braket{J,\ell+m}{s,j,\ell,m}\cdot\bra{J,\beta}\,O^s\,\ket{j,\alpha}
+\end{aligned}
+\eqn{4.20}
+\end{equation}
+If we know any non-zero matrix element of a tensor operator between states of some given $J,\beta$ and $j,\alpha$, we can compute all the others using the algebra. This sounds pretty amazing, but all that is really going on is that we can use the raising and lowering operators to go up and down within representations using pure group theory. Thus by clever use of the raising and lowering operators, we can compute any matrix element from another. The Wigner-Eckart theorem just expresses this formally.
+
+\section{Example}
+
+Suppose
+\begin{equation}
+\bra{1/2,1/2,\alpha}\,r_3\,\ket{1/2,1/2,\beta} = A
+\eqn{4.21}
+\end{equation}
+Find
+\begin{equation}
+\bra{1/2,1/2,\alpha}\,r_1\,\ket{1/2,-1/2,\beta} =\mathrel?
+\eqn{4.22}
+\end{equation}
+% Source PDF 92
+\origpage{73}%
+First, since $r_0 = r_3$,
+\begin{equation}
+\bra{1/2,1/2,\alpha}\,r_0\,\ket{1/2,1/2,\beta} = A
+\eqn{4.23}
+\end{equation}
+Then we know from \er{4.12} that
+\begin{equation}
+r_1 = \frac1{\sqrt2}(-r_{+1}+r_{-1})
+\eqn{4.24}
+\end{equation}
+Thus
+\begin{equation}
+\begin{aligned}
+&\bra{1/2,1/2,\alpha}\,r_1\,\ket{1/2,-1/2,\beta}\\
+&= \bra{1/2,1/2,\alpha}\,\frac1{\sqrt2}(-r_{+1}+r_{-1})\,\ket{1/2,-1/2,\beta}\\
+&= -\frac1{\sqrt2}\bra{1/2,1/2,\alpha}\,r_{+1}\,\ket{1/2,-1/2,\beta}
+\end{aligned}
+\eqn{4.25}
+\end{equation}
+Now we could plug this into the formula, and you could find the Clebsch-Gordan coefficients in a table. But I'll be honest with you. I can never remember what the definitions in the formula are long enough to use it. Instead, I try to understand what the formula means, and I suggest that you do the same. We could also just use what we have already done, decomposing $1/2\otimes1$ into irreducible representations. For example, we know from the highest weight construction that
+\begin{equation}
+\ket{3/2,3/2}\equiv r_{+1}\,\ket{1/2,1/2,\beta}
+\eqn{4.26}
+\end{equation}
+is a 3/2,3/2 state because it is the highest weight state that we can get as a product of an $r_\ell$ operator acting on an $\ket{1/2,m}$ state. Then we can get the corresponding $\ket{3/2,1/2}$ state in the same representation by acting with the lowering operator $J^-$
+\begin{equation}
+\begin{gathered}
+\ket{3/2,1/2} = \sqrt{\frac23}\,J^-\,\ket{3/2,3/2}\\
+= \sqrt{\frac23}\,r_0\,\ket{1/2,1/2,\beta}+\sqrt{\frac13}\,r_{+1}\,\ket{1/2,-1/2,\beta}
+\end{gathered}
+\eqn{4.27}
+\end{equation}
+But we know that this spin-3/2 state has zero matrix element with any spin-1/2 state, and thus
+\begin{equation}
+\begin{aligned}
+&0 = \bra{1/2,1/2,\alpha}\,3/2,1/2\rangle\\
+&= \sqrt{\frac23}\bra{1/2,1/2,\alpha}\,r_0\,\ket{1/2,1/2,\beta}\\
+&{+}\sqrt{\frac13}\bra{1/2,1/2,\alpha}\,r_{+1}\,\ket{1/2,-1/2,\beta}
+\end{aligned}
+\eqn{4.28}
+\end{equation}
+% Source PDF 93
+\origpage{74}%
+so
+\begin{equation}
+\begin{aligned}
+&\bra{1/2,1/2,\alpha}\,r_{+1}\,\ket{1/2,-1/2,\beta}\\
+&= -\sqrt2\bra{1/2,1/2,\alpha}\,r_0\,\ket{1/2,1/2,\beta}\\
+&= -\sqrt2\,A
+\end{aligned}
+\eqn{4.29}
+\end{equation}
+so
+\begin{equation}
+\bra{1/2,1/2,\alpha}\,r_1\,\ket{1/2,-1/2,\beta} = A
+\eqn{4.30}
+\end{equation}
+
+Although we did not need it here, we can also conclude that
+\begin{equation}
+\ket{1/2,1/2} = \sqrt{\frac13}\,r_0\,\ket{1/2,1/2,\alpha}-\sqrt{\frac23}\,r_{+1}\,\ket{1/2,-1/2,\alpha}
+\eqn{4.31}
+\end{equation}
+is a 1/2,1/2 state. This statement is actually a little subtle, and shows the power of the algebra. When we did this analysis for the tensor product of $j{=}1$ and $j{=}1/2$ states, we used the fact that the $\ket{1/2,1/2}$ must be orthogonal to the $\ket{3/2,1/2}$ states to find the form of the $\ket{1/2,1/2}$ state. We cannot do this here, because we do not know from the symmetry alone how to determine the norms of the states
+\begin{equation}
+r_\ell\,\ket{1/2,m}
+\eqn{4.32}
+\end{equation}
+However, we know from the analysis with the states and the fact that the transformation of these objects is analogous that
+\begin{equation}
+J^+\,\ket{1/2,1/2} = 0
+\eqn{4.33}
+\end{equation}
+Thus it is a 1/2,1/2 state because it is the highest weight state in the representation. We will return to this issue later.
+
+There are several ways of approaching such questions. Here is another way. Consider the matrix elements
+\begin{equation}
+\bra{1/2,m,\alpha}\,r_a\,\ket{1/2,m',\beta}
+\eqn{4.34}
+\end{equation}
+The Wigner-Eckart theorem implies that these matrix elements are all proportional to a single parameter, the $k_{\alpha\beta}$. Furthermore, this result is a consequence of the algebra alone. Any operator that has the same commutation relations with $J_a$ will have matrix elements proportional to $r_a$. But $J_a$ itself has the same commutation relations. Thus the matrix elements of $r_a$ are proportional to those of $J_a$. This is only helpful if the matrix elements of $J_a$ are not zero (if they are all zero, the Wigner-Eckart theorem is trivially satisfied). In this case, they are not (at least if $\alpha = \beta$)
+\begin{equation}
+\bra{1/2,m,\alpha}\,J_a\,\ket{1/2,m',\beta} = \delta_{\alpha\beta}\frac12[\sigma_a]_{mm'}
+\eqn{4.35}
+\end{equation}
+% Source PDF 94
+\origpage{75}%
+Thus
+\begin{equation}
+\bra{1/2,m,\alpha}\,r_a\,\ket{1/2,m',\beta}\propto[\sigma_a]_{mm'}
+\eqn{4.36}
+\end{equation}
+This gives the same result.
+
+\section{* Making tensor operators}
+
+If often happens that you come upon a set of operators which transforms under commutation with the generators like a reducible representation of the algebra
+\begin{equation}
+[J_a,\Omega_x] = \Omega_y[J^D_a]_{yx}
+\eqn{4.37}
+\end{equation}
+where $D$ is reducible. In this case, some work is required to turn these into tensor operators, but the work is essentially just the familiar highest weight construction again. The first step is to make linear combinations of the $\Omega_x$ operators that have definite $J_3$ values
+\begin{equation}
+[J_3,O_{m,\alpha}] = m\,O_{m,\alpha}
+\eqn{4.38}
+\end{equation}
+This is always possible because $D$ can be decomposed into irreducible representations that have this property. Then we can apply the highest weight procedure and conclude that the \textbf{operators}, with the highest weight, $O_{j,\alpha}$ are components of a tensor operator with spin $j$, one for each $\alpha$. If there are any operators with weight $j{-}1/2$, $O_{j-1/2,\beta}$, they will be components of tensor operators with spin $j{-}1/2$. However, things can get subtle at the next level. To find the tensor operators with spin $j{-}1$, you must find linear combinations of the operators with weight $j{-}1$ which have vanishing commutator with $J^+$ --- then they correspond to the highest weights of the spin $j{-}1$ reps\ednote{Equation \er{4.39} is printed without a right-hand side; as the preceding sentence says, the commutator must vanish, $[J^+,O_{j-1,\gamma}] = 0$.}
+\begin{equation}
+[J^+,O_{j-1,\gamma}]
+\eqn{4.39}
+\end{equation}
+The point is, if you get the operators in a random basis, you have nothing like a scalar product, so you cannot simply find the operators that are ``orthogonal'' to the ones you have already assigned to representations. I hope that an example will make this clearer. Consider seven operators, $a_{\pm1}$, $b_{\pm1}$ and $a_0$, $b_0$ and $c_0$, with the following commutation relations with the generators:
+\begin{gather}
+\begin{gathered}
+[J_3,a_{+1}] = a_{+1}\qquad[J_3,b_{+1}] = b_{+1}\\
+[J_3,a_0] = [J_3,b_0] = [J_3,c_0] = 0\\
+[J_3,a_{-1}] = -a_{-1}\qquad[J_3,b_{-1}] = -b_{-1}
+\end{gathered}
+\eqn{4.40}\\[1.5ex]
+% Source PDF 95
+\origpage{76}%
+\begin{gathered}
+[J^+,a_{+1}] = [J^+,b_{+1}] = 0\\
+[J^+,a_0] = a_{+1}\qquad[J^+,b_0] = b_{+1}\qquad[J^+,c_0] = a_{+1}-b_{+1}\\
+[J^+,a_{-1}] = c_0\qquad[J^+,b_{-1}] = \frac12(a_0+b_0-3c_0)
+\end{gathered}
+\eqn{4.41}\\[1.5ex]
+\begin{gathered}
+[J^-,a_{+1}] = \frac12(a_0+b_0+c_0)\qquad[J^-,b_{+1}] = \frac12(a_0+b_0-c_0)\\
+[J^-,a_0] = 2a_{-1}+b_{-1}\qquad[J^-,b_0] = a_{-1}+b_{-1}\qquad[J^-,c_0] = a_{-1}\\
+[J^-,a_{-1}] = [J^-,b_{-1}] = 0
+\end{gathered}
+\eqn{4.42}
+\end{gather}
+
+To construct the tensor operators, we start with the highest weight states, and define
+\begin{equation}
+A_{+1} = a_{+1}\qquad B_{+1} = b_{+1}
+\eqn{4.43}
+\end{equation}
+Then we construct the rest of the components by applying the lowering operators
+\begin{equation}
+A_0 = \frac12(a_0+b_0+c_0)\qquad B_0 = \frac12(a_0+b_0-c_0)
+\eqn{4.44}
+\end{equation}
+and
+\begin{equation}
+A_{-1} = 2a_{-1}+b_{-1}\qquad B_{-1} = a_{-1}+b_{-1}
+\eqn{4.45}
+\end{equation}
+You can check that the raising operators now just move us back up within the representations.
+
+Now there is one operator left, so it must be a spin 0 representation. \textbf{But which one is it?} It must be the linear combination that has vanishing commutator with $J^\pm$ --- therefore it is
+\begin{equation}
+C_0 = a_0-b_0-c_0
+\eqn{4.46}
+\end{equation}
+
+Let me emphasize again that we went through this analysis explicitly to show the differences between dealing with states and dealing with tensor operators. Had this been a set of seven states transforming similarly under the algebra, we could have constructed the singlet state by simply finding the linear combination of $J_3 = 0$ states orthogonal to the $J_3 = 0$ states in the triplets. Here we do not have this crutch, but we can still find the singlet operator directly from the commutation relations. We could do the same thing for states, of course, but it is usually easier for states to use the nice properties of the scalar product.
+
+% Source PDF 96
+\origpage{77}%
+\section{Products of operators}
+
+One of the reasons that tensor operators are important is that a product of two tensor operators, $O^{s_1}_{m_1}$ and $O^{s_2}_{m_2}$ in the spin $s_1$ and spin $s_2$ representations, transforms under the tensor product representation, $s_1\otimes s_2$ because
+\begin{equation}
+\begin{aligned}
+&[J_a,O^{s_1}_{m_1}\,O^{s_2}_{m_2}]\\
+&= [J_a,O^{s_1}_{m_1}]\,O^{s_2}_{m_2}+O^{s_1}_{m_1}\,[J_a,O^{s_2}_{m_2}]\\
+&= O^{s_1}_{m'_1}\,O^{s_2}_{m_2}[X^{s_1}_a]_{m'_1m_1}+O^{s_1}_{m_1}\,O^{s_2}_{m'_2}[X^{s_2}_a]_{m'_2m_2}
+\end{aligned}
+\eqn{4.47}
+\end{equation}
+Thus the product can be decomposed into tensor operators using the highest weight procedure.
+
+Note that as usual, things are particularly simple for the generator $J_3$. \er{4.47} implies
+\begin{equation}
+[J_3,O^{s_1}_{m_1}\,O^{s_2}_{m_2}] = (m_1+m_2)\,O^{s_1}_{m_1}\,O^{s_2}_{m_2}
+\eqn{4.48}
+\end{equation}
+The $J_3$ value of the product of two tensor operators is just the sum of the $J_3$ values of the two operators in the product.
+
+\problems
+
+\problem{4.A} Consider an operator $O_x$, for $x = 1$ to 2, transforming according to the spin 1/2 representation as follows:
+\[
+[J_a,O_x] = O_y\,[\sigma_a]_{yx}/2
+\]
+where $\sigma_a$ are the Pauli matrices. Given
+\[
+\bra{3/2,-1/2,\alpha}\,O_1\,\ket{1,-1,\beta} = A
+\]
+find
+\[
+\bra{3/2,-3/2,\alpha}\,O_2\,\ket{1,-1,\beta}
+\]
+
+\problem{4.B} The operator $(r_{+1})^2$ satisfies
+\[
+\left[L^+,(r_{+1})^2\right] = 0
+\]
+It is therefore the $O_{+2}$ component of a spin 2 tensor operator. Construct the other components, $O_m$. Note that the product of tensor operators transforms
+% Source PDF 97
+\origpage{78}%
+like the tensor product of their representations. What is the connection of this with the spherical harmonics, $Y_{l,m}(\theta,\phi)$? Hint: let $r_1 = \sin\theta\cos\phi$, $r_2 = \sin\theta\sin\phi$, and $r_3 = \cos\theta$. Can you generalize this construction to arbitrary $\ell$ and explain what is going on?
+
+\problem{4.C} Find
+\[
+e^{i\alpha_aX^1_a}
+\]
+where the $X^1_a$ are given by \er{3.31} \textbf{Hint:} There is a trick that makes this one easy. Write
+\[
+\alpha_aX^1_a = \alpha\,\hat\alpha_aX^1_a
+\]
+where
+\[
+\alpha = \sqrt{\alpha_a\alpha_a}\,,\qquad\hat\alpha_a\hat\alpha_a = 1
+\]
+You know that $\hat\alpha_aX^1_a$ has eigenvalues $\pm1$ and 0, just like $X^1_3$ (because all directions are equivalent). Thus $(\hat\alpha_aX^1_a)^2$ is a projection operator and
+\[
+(\hat\alpha_aX^1_a)^3 = (\hat\alpha_aX^1_a)
+\]
+You should be able to use this to manipulate the expansion of the exponential and get an explicit expression for $e^{i\alpha_aX^1_a}$.

@@ -1,0 +1,7 @@
+% Dynkin diagrams for two roots at 150, 135, 120 and 90 degrees (3, 2, 1, 0 lines).
+\begin{tikzpicture}
+  \foreach \n/\t [count=\i] in {3/150,2/135,1/120,0/90} {
+    \node[dy] (a\i) at (0,-\i) {}; \node[dy] (b\i) at (.8,-\i) {};
+    \ifnum\n>0 \dlink{a\i}{b\i}{\n}\fi
+    \node[right,inner sep=0pt] at (1.6,-\i) {if the angle is $\t^\circ$};}
+\end{tikzpicture}

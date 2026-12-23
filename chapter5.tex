@@ -1,0 +1,313 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 5 (book pages 79--89, source PDF 98--108)
+% Source PDF 98
+\chapter{Isospin}
+\origpage{79}%
+
+The idea of isospin arose in nuclear physics in the early thirties. Heisenberg introduced a notation in which the proton and neutron were treated as two components of a \textbf{nucleon} doublet
+\begin{equation}
+N\equiv\begin{pmatrix}p\\ n\end{pmatrix}
+\eqn{5.1}
+\end{equation}
+He did this originally because he was trying to think about the forces between nucleons in nuclei, and it was mathematically convenient to write things in this notation. In fact, his first ideas about this were totally wrong --- he really didn't have the right idea about the relation between the proton and the neutron. He was thinking of the neutron as a sort of tightly bound state of proton and electron, and imagined that forces between nucleons could arise by exchange of electrons. In this way you could get a force between proton and neutron by letting the electron shuttle back and forth --- in analogy with an $H_2^+$ ion, and a force between neutron and neutron --- an analogy with a neutral $H_2$ molecule. But no force between proton and proton.
+
+\section{Charge independence}
+
+It was soon realized that the model was crazy, and the force had to be \textbf{charge independent} --- the same between $pp$, $pn$ and $nn$ to account for the pattern of nuclei that were observed. But while his model was crazy, he had put the $p$ and $n$ together in a doublet, and he had used the Pauli matrices to describe their interactions. Various people soon realized that charge independence would be automatic if there were really a conserved ``spin'' that acted on the doublet of $p$ and $n$ just as ordinary spin acts on the two $J_3$ components of a spin-1/2 representation. Some people called this ``isobaric spin'',
+% Source PDF 99
+\origpage{80}%
+which made sense, because isobars are nuclei with the same total number of \textbf{baryons},\fn{Baryons are particles like protons and neutrons. More generally, the baryon number is one third the number of quarks. Because, as we will discuss in more detail later, the proton and the neutron are each made of three quarks, each has baryon number 1.} protons plus neutrons, and thus the transformations could move from one isobar to another. Unfortunately, Wigner called it \textbf{isotopic spin} and that name stuck. This name makes no sense at all because the isotopes have the same number of protons and different numbers of neutrons, so eventually, the ``topic'' got dropped, and it is now called \textbf{isospin}.
+
+\section{Creation operators}
+
+Isospin really gets interesting in particle physics, where particles are routinely created and destroyed. The natural language for describing this dynamics is based on creation and annihilation operators (and this language is very useful for nuclear physics, as we will see). For example, for the nucleon doublet in \er{5.1}, we can write
+\begin{equation}
+\begin{gathered}
+\ket{p,\alpha} = a^\dagger_{N,\frac12,\alpha}\ket{0}\\
+\ket{n,\alpha} = a^\dagger_{N,-\frac12,\alpha}\ket{0}
+\end{gathered}
+\eqn{5.2}
+\end{equation}
+where the
+\begin{equation}
+a^\dagger_{N,\pm\frac12,\alpha}
+\eqn{5.3}
+\end{equation}
+are \textbf{creation operators} for proton $(+\frac12)$ and neutron $(-\frac12)$ respectively in the state $\alpha$, and $\ket{0}$ is the \textbf{vacuum state} --- the state with no particles in it. The $N$ stands for nucleon, and it is important to give it a name because we will soon discuss creation operators for other particles as well. The creation operators are not hermitian. Their adjoints are \textbf{annihilation operators},
+\begin{equation}
+a_{N,\pm\frac12,\alpha}
+\eqn{5.4}
+\end{equation}
+These operators annihilate a proton (or a neutron) if they can find one, and otherwise annihilate the state, so they satisfy
+\begin{equation}
+a_{N,\pm\frac12,\alpha}\ket{0} = 0
+\eqn{5.5}
+\end{equation}
+The whole notation assumes that the symmetry that rotates proton into neutron is at least approximately correct. If the proton and the neutron were not in some sense similar, it wouldn't make any sense to talk about them being in the same state.
+
+% Source PDF 100
+\origpage{81}%
+Because the $p$ and $n$ are fermions, their creation and annihilation operators satisfy anticommutation relations:
+\begin{equation}
+\begin{gathered}
+\{a_{N,m,\alpha},a^\dagger_{N,m',\beta}\} = \delta_{mm'}\delta_{\alpha\beta}\\
+\{a^\dagger_{N,m,\alpha},a^\dagger_{N,m',\beta}\} = \{a_{N,m,\alpha},a_{N,m',\beta}\} = 0
+\end{gathered}
+\eqn{5.6}
+\end{equation}
+With creation and annihilation operators, we can make \textbf{multiparticle states} by simply applying more than one creation operator to the vacuum state. For example
+\begin{equation}
+\begin{gathered}
+\overbrace{a^\dagger_{N,\frac12,\alpha_1}\cdots a^\dagger_{N,\frac12,\alpha_n}}^{\text{$n$ proton creation operators}}\ket{0}\\
+\propto\ket{n\text{ protons};\,\alpha_1,\cdots,\alpha_n}
+\end{gathered}
+\eqn{5.7}
+\end{equation}
+produces an $n$ proton state, with the protons in states, $\alpha_1$ through $\alpha_n$. The anticommutation relation implies that the state is completely antisymmetric in the labels of the particles. This guarantees that the state vanishes if any two of the $\alpha$s are the same. It means (among other things) that the Pauli exclusion principle is automatically satisfied. What is nice about the creation and annihilation operators is that we can construct states with both protons and neutrons in the same way. For example,
+\begin{equation}
+\begin{gathered}
+\overbrace{a^\dagger_{N,m_1,\alpha_1}\cdots a^\dagger_{N,m_n,\alpha_n}}^{\text{$n$ nucleon creation operators}}\ket{0}\\
+\propto\ket{n\text{ nucleon};\,m_1,\alpha_1;\cdots;m_n,\alpha_n}
+\end{gathered}
+\eqn{5.8}
+\end{equation}
+is an $n$ nucleon state, with the nucleons in states described by the $m$ variable (which tells you whether it is a proton or a neutron) and the $\alpha$ label, which tells you what state the nucleon is in. Now the anticommutation relation implies that the state is completely antisymmetric under exchange of the pairs of labels, $m$ and $\alpha$.
+\begin{equation}
+\begin{gathered}
+\ket{n\text{ nucleon};\,m_1,\alpha_1;m_2,\alpha_2\cdots;m_n,\alpha_n}\\
+= -\ket{n\text{ nucleon};\,m_2,\alpha_2;m_1,\alpha_1;\cdots;m_n,\alpha_n}
+\end{gathered}
+\eqn{5.9}
+\end{equation}
+If you haven't seen this before, it should bother you. It is one thing to assume that the proton creation operators anticommute, because two protons really cannot be in the same state. But why should proton and neutron creation operators anticommute? This principle is called the ``generalized exclusion principle.'' Why should it be true? This is an important question, and we will come back to it below. For now, however, we will just see how the creation and annihilation operators behave in some examples.
+
+% Source PDF 101
+\origpage{82}%
+\section{Number operators}
+
+We can make operators that count the number of protons and neutrons by putting creation and annihilation operators together (the summation convention is assumed):
+\begin{equation}
+\begin{aligned}
+&a^\dagger_{N,+\frac12,\alpha}\,a_{N,+\frac12,\alpha}&\quad&\text{counts protons}\\
+&a^\dagger_{N,-\frac12,\alpha}\,a_{N,-\frac12,\alpha}&&\text{counts neutrons}\\
+&a^\dagger_{N,m,\alpha}\,a_{N,m,\alpha}&&\text{counts nucleons}
+\end{aligned}
+\eqn{5.10}
+\end{equation}
+Acting on any state with $N_p$ protons and $N_n$ neutrons, these operators have eigenvalues $N_p$, $N_n$ and $N_p+N_n$ respectively. This works because of \er{5.5} and the fact that for a generic pair of creation and annihilation operators
+\begin{equation}
+\left[a^\dagger a,a^\dagger\right] = a^\dagger
+\eqn{5.11}
+\end{equation}
+Notice that the number operators in \er{5.10} are summed over all the possible quantum states of the proton and neutron, labeled by $\alpha$. If we did not sum over $\alpha$, the operators would just count the number of protons or neutrons or both in the state $\alpha$. We could get fancy and devise more restricted number operators where we sum over some $\alpha$ and not others, but we won't talk further about such things. The total number operators, summed over all $\alpha$, will be particularly useful.
+
+\section{Isospin generators}
+
+For the one-particle states, we know how the generators of isospin symmetry should act, in analogy with the spin generators:
+\begin{equation}
+T_a\ket{m,\alpha} = \ket{m',\alpha}\,[J_a^{1/2}]_{m'm} = \frac12\ket{m',\alpha}\,[\sigma_a]_{m'm}
+\eqn{5.12}
+\end{equation}
+Or in terms of creation operators
+\begin{equation}
+T_a\,a^\dagger_{N,m,\alpha}\,\ket{0} = a^\dagger_{N,m',\alpha}\,\ket{0}\,[J_a^{1/2}]_{m'm} = \frac12a^\dagger_{N,m',\alpha}\,\ket{0}\,[\sigma_a]_{m'm}
+\eqn{5.13}
+\end{equation}
+Furthermore, the state with no particles should transform like the trivial representation ---
+\begin{equation}
+T_a\,\ket{0} = 0
+\eqn{5.14}
+\end{equation}
+% Source PDF 102
+\origpage{83}%
+Thus we will get the right transformation properties for the one particle states if the creation operators transform like a tensor operator in the spin 1/2 representation under isospin:
+\begin{equation}
+\left[T_a,a^\dagger_{N,m,\alpha}\right] = a^\dagger_{N,m',\alpha}\,[J_a^{1/2}]_{m'm} = \frac12a^\dagger_{N,m',\alpha}\,[\sigma_a]_{m'm}
+\eqn{5.15}
+\end{equation}
+It is easy to check that the following form for $T_a$ does the trick:
+\begin{equation}
+\begin{aligned}
+&T_a = a^\dagger_{N,m',\alpha}\,[J_a^{1/2}]_{m'm}\,a_{N,m,\alpha}+\cdots\\
+&= \frac12a^\dagger_{N,m',\alpha}\,[\sigma_a]_{m'm}\,a_{N,m,\alpha}+\cdots\\
+&= \frac12a^\dagger_{N,\alpha}\,\sigma_a\,a_{N,\alpha}+\cdots
+\end{aligned}
+\eqn{5.16}
+\end{equation}
+where $\cdots$ commutes with the nucleon creations and annihilation operators (and also annihilates $\ket{0}$). The last line is written in matrix form, where we think of the annihilation operators as column vectors and the creation operators as row vectors. Let us check that \er{5.16} has the right commutation relations with the creation operators so that \er{5.15} is satisfied.
+\begin{equation}
+\begin{aligned}
+&\left[T_a,a^\dagger_{N,m,\alpha}\right]\\
+&= \left[a^\dagger_{N,m',\beta}\,[J_a^{1/2}]_{m'm''}\,a_{N,m'',\beta},a^\dagger_{N,m,\alpha}\right]\\
+&= a^\dagger_{N,m',\beta}\,[J_a^{1/2}]_{m'm''}\,\left\{a_{N,m'',\beta},a^\dagger_{N,m,\alpha}\right\}\\
+&{-}\left\{a^\dagger_{N,m',\beta},a^\dagger_{N,m,\alpha}\right\}\,[J_a^{1/2}]_{m'm''}\,a_{N,m'',\beta}\\
+&= a^\dagger_{N,m',\alpha}\,[J_a^{1/2}]_{m'm}
+\end{aligned}
+\eqn{5.17}
+\end{equation}
+
+The advantage of thinking about the generators in this way is that we now immediately see how multiparticle states transform. Since the multiparticle states are built by applying more tensor (creation) operators to the vacuum state, the multiparticle states transform like tensor products --- not a surprising result, but not entirely trivial either.
+
+\section{Symmetry of tensor products}
+
+We pause here to discuss an important fact about the combination of spin states (either ordinary spin or isospin). We will use it in the next section to discuss the deuteron. The result is this: when the tensor product of two identical spin 1/2 representations is decomposed into irreducible representations,
+% Source PDF 103
+\origpage{84}%
+the spin 1 representation appears symmetrically, while the spin 0 appears antisymmetrically. To see what this means, suppose that the spin 1/2 states are
+\begin{equation}
+\ket{1/2,\pm1/2,\alpha}
+\eqn{5.18}
+\end{equation}
+where $\alpha$ indicates whatever other parameters are required to describe the state. Now consider the highest weight state in the tensor product. This is the spin 1 combination of two identical $J_3$=1/2 states, and is thus symmetric in the exchange of the other labels:
+\begin{equation}
+\ket{1,1} = \ket{1/2,1/2,\alpha}\ket{1/2,1/2,\beta} = \ket{1/2,1/2,\beta}\ket{1/2,1/2,\alpha}
+\eqn{5.19}
+\end{equation}
+The lowering operators that produce the other states in the spin 1 representation preserve this symmetry because they act in the same way on the two spin 1/2 states.
+\begin{equation}
+\begin{gathered}
+\ket{1,0} = \frac1{\sqrt2}\Bigl(\ket{1/2,-1/2,\alpha}\ket{1/2,1/2,\beta}\\
+{+}\ket{1/2,1/2,\alpha}\ket{1/2,-1/2,\beta}\Bigr)\\[.6ex]
+\ket{1,-1} = \ket{1/2,-1/2,\alpha}\ket{1/2,-1/2,\beta}
+\end{gathered}
+\eqn{5.20}
+\end{equation}
+Then the orthogonal spin 0 state is antisymmetric in the exchange of $\alpha$ and $\beta$:
+\begin{equation}
+\begin{gathered}
+\ket{0,0} = \frac1{\sqrt2}\Bigl(\ket{1/2,-1/2,\alpha}\ket{1/2,1/2,\beta}\\
+{-}\ket{1/2,1/2,\alpha}\ket{1/2,-1/2,\beta}\Bigr)
+\end{gathered}
+\eqn{5.21}
+\end{equation}
+
+\section{The deuteron}
+
+The nucleons have spin 1/2 as well as isospin 1/2, so the $\alpha$ in the nucleon creation operator actually contains a $J_3$ label, in addition to whatever other parameters are required to determine the state.
+
+As a simple example of the transformation of a multiparticle state, consider a state of two nucleons in an $s$-wave --- a zero angular momentum state. Then the total angular momentum of the state is simply the spin angular momentum, the sum of the two nucleon spins. Furthermore, in an $s$-wave state, the wave function is symmetrical in the exchange of the position variables of the two nucleons. Then because the two-particle wave function is proportional to the product of two anticommuting creation operators acting on the vacuum state, it is antisymmetric under the simultaneous exchange of the isospin and spin labels of the two nucleons --- if the spin representation is
+% Source PDF 104
+\origpage{85}%
+symmetric, the isospin representation must be antisymmetric, and vice versa. When combined with the results of the previous section, this has physical consequences. The only allowed states are those with isospin 1 and spin 0 or with isospin 0 and spin 1. The deuteron is an isospin 0 conbination, and has spin 1, as expected.
+
+\section{Superselection rules}
+
+It appears, in this argument, that we have assigned some fundamental physical significance to the anticommutation of the creation operators for protons and neutrons. As I mentioned above, this seems suspect, because in fact, the proton and neutron are not identical particles. What we actually know directly from the Pauli exclusion principle is that the creation operator, $a^\dagger_\alpha$ for any state of a particle obeying Fermi-Dirac statistics satisfies
+\begin{equation}
+\left(a^\dagger_\alpha\right)^2 = 0
+\eqn{5.22}
+\end{equation}
+If we have another creation operator for the same particle in another state, $a^\dagger_\beta$, we can form the combination $a^\dagger_\alpha+a^\dagger_\beta$, which when acting on the vacuum creates the particle in the state $\alpha+\beta$ (with the wrong normalization). Thus the exclusion principle also implies
+\begin{equation}
+\left(a^\dagger_\alpha+a^\dagger_\beta\right)^2 = 0
+\eqn{5.23}
+\end{equation}
+and thus
+\begin{equation}
+\left\{a^\dagger_\alpha,a^\dagger_\beta\right\} = 0
+\eqn{5.24}
+\end{equation}
+This argument is formally correct, but it doesn't really make much physical sense if $a^\dagger_\alpha$ and $a^\dagger_\beta$ create states of different particles, because it doesn't really make sense to superpose the states --- this superposition is forbidden by a superselection rule. A superselection rule is a funny concept. It is the statement that you never need to think about superposing states with different values of an exactly conserved quantum number because those states must be orthogonal. Anything you can derive by such a superposition must also be derivable in some other way that does not involve the ``forbidden'' superposition. Thus as you see, the superposition is not so much forbidden as it is irrelevant. In this case, it is possible to show that one can choose the creation operators to anticommute without running into inconsistencies, but there is a much stronger argument. The anticommutation is required by the fact that the creation operators transform like tensor operators. Let's see how this implies the stated result for the two nucleon system.
+
+% Source PDF 105
+\origpage{86}%
+Call the creation operators for the baryons $a^\dagger_{\pm\pm}$ (dropping the $N$ for brevity) where the first sign is the sign of the third component of isospin and the second is the sign of third component of spin. Since $\left(a^\dagger_{++}\right)^2 = 0$, there is no two nucleon state with $T_3 = 1$ and $J_3 = 1$. But this means that there is no state with isospin 1 and spin 1, since the highest weight state would have to have $T_3 = 1$ and $J_3 = 1$. In terms of creation operators, for example
+\begin{equation}
+\left[T^-,\left(a^\dagger_{++}\right)^2\right] = \left\{a^\dagger_{-+},a^\dagger_{++}\right\} = 0
+\eqn{5.25}
+\end{equation}
+Similar arguments show that the operators must anticommute whenever they have one common index and the others are different.
+
+The argument for operators that have no index in common is a little more subtle. First compute
+\begin{equation}
+\left[J^-,\left[T^-,\left(a^\dagger_{++}\right)^2\right]\right] = \left\{a^\dagger_{--},a^\dagger_{++}\right\}+\left\{a^\dagger_{-+},a^\dagger_{+-}\right\} = 0
+\eqn{5.26}
+\end{equation}
+But the two terms in the sum must separately vanish because they are physically distinguishable. There cannot be a relation like \er{5.26} unless the two operators
+\begin{equation}
+\left\{a^\dagger_{--},a^\dagger_{++}\right\}\ket{0}
+\eqn{5.27}
+\end{equation}
+and
+\begin{equation}
+\left\{a^\dagger_{-+},a^\dagger_{+-}\right\}\ket{0}
+\eqn{5.28}
+\end{equation}
+separately vanish, because these two operators, if they did not vanish, would do physically distinguishable things --- the creation of a proton with spin up and a neutron with spin down is not the same as the creation of proton with spin down and a neutron with spin up. Thus the operators \er{5.27} and \er{5.28} must separately vanish. Thus, not only does the isospin 1, spin 1 state \er{5.26} vanish but so also does the isospin 0, spin 0 state
+\begin{equation}
+\left\{a^\dagger_{--},a^\dagger_{++}\right\}\ket{0}-\left\{a^\dagger_{-+},a^\dagger_{+-}\right\}\ket{0}
+\eqn{5.29}
+\end{equation}
+
+\section{Other particles}
+
+When isospin was introduced, the only known particles that carried it were the proton and neutron, and the nuclei built out of them. But as particle physicists explored further, at higher energies, new particles appeared that are not built out of nucleons. The first of these were the pions, three spinless bosons (that is obeying Bose-Einstein, rather than Fermi-Dirac statistics) with
+% Source PDF 106
+\origpage{87}%
+charges $Q = +1$, 0 and $-1$, and $T_3 = Q$, forming an isospin triplet.\fn{When these particles were discovered, it was not completely obvious that they were not built out of nucleons and their antiparticles. When very little was known about the strong interactions, it was possible to imagine, for example, that the $\pi^+$ was a bound state of a proton and an antineutron. This has all the right quantum numbers --- even the isospin is right. It just turns out that this model of the pion is wrong. Group theory can never tell you this kind of thing. You need real dynamical information about the strong interactions.} The creation and annihilation operators for the pions can be written as
+\begin{equation}
+a^\dagger_{\pi,m,\alpha}\,,\quad a_{\pi,m,\alpha}\quad\text{for }m = -1\text{ to }1
+\eqn{5.30}
+\end{equation}
+They satisfy commutation, rather than anticommutation relations
+\begin{equation}
+\begin{gathered}
+\left[a_{\pi,m,\alpha},a^\dagger_{\pi,m',\beta}\right] = \delta_{mm'}\delta_{\alpha\beta}\\
+\left[a^\dagger_{\pi,m,\alpha},a^\dagger_{\pi,m',\beta}\right] = [a_{\pi,m,\alpha},a_{\pi,m',\beta}] = 0
+\end{gathered}
+\eqn{5.31}
+\end{equation}
+so that the particle states will be completely symmetric. They also commute with nucleon creation and annihilation operators.
+
+The isospin generators look like
+\begin{equation}
+T_a = a^\dagger_{\pi,m,\alpha}\,[J_a^1]_{mm'}\,a_{\pi,m',\alpha}+\cdots
+\eqn{5.32}
+\end{equation}
+where as in \er{5.16} the $\cdots$ refers to the contributions of other particles (like nucleons). Again, then the creation operators are tensor operators.
+
+There are many many other particles like the nucleons and the pions that participate in the strong interactions and carry isospin. The formalism of creation and annihilation operators gives us a nice way of writing the generators of isospin that acts on all these particles. The complete form of the isospin generators is
+\begin{equation}
+T_a = \sum_{\substack{\text{particles $x$}\\ \text{states $\alpha$}\\ \text{$T_3$ values $m,m'$}}}a^\dagger_{x,m,\alpha}\,[J_a^{j_x}]_{mm'}\,a_{x,m',\alpha}
+\eqn{5.33}
+\end{equation}
+where $a^\dagger_{x,m,\alpha}$ and $a_{x,m',\alpha}$ are creation and annihilation operators for $x$-type particles satisfying commutation or anticommutation relations depending on whether they are bosons or fermions,
+\begin{equation}
+\begin{gathered}
+\left[a_{x,m,\alpha},a^\dagger_{x',m',\beta}\right]_\pm = \delta_{mm'}\delta_{\alpha\beta}\delta_{xx'}\\
+\left[a^\dagger_{x,m,\alpha},a^\dagger_{x',m',\beta}\right]_\pm = [a_{x,m,\alpha},a_{x',m',\beta}]_\pm = 0
+\end{gathered}
+\eqn{5.34}
+\end{equation}
+The rule for the $\pm$ ($+$ for anticommutator, $-$ for commutator) is that the anticommutator is used when both $x$ and $x'$ are fermions, otherwise the commutator is used. The $j_x$ in \er{5.33} is the isospin of the $x$ particles.
+
+% Source PDF 107
+\origpage{88}%
+\section{Approximate isospin symmetry}
+
+Isospin is an approximate symmetry. What this means in general is that the Hamiltonian can be written as
+\begin{equation}
+H = H_0+\Delta H
+\eqn{5.35}
+\end{equation}
+where $H_0$ commutes with the symmetry generators and $\Delta H$ does not, but in some sense $\Delta H$ is small compared to $H_0$. It is traditional to say in the case of isospin that the ``strong'' interactions are isospin symmetric while the weak and electromagnetic interactions are not, and so take $H_0 = H_S$ and $\Delta H = H_{EM}+H_W$ where $H_S$, $H_{EM}$ and $H_W$ are the contributions to the Hamiltonian describing the strong interactions (including the kinetic energy), the electromagnetic interactions, and the weak interactions, respectively. From our modern perspective, this division is a bit misleading for two reasons. Firstly, the division between electromagnetic and weak interactions is not so obvious because of the partial unification of the two forces. Secondly, part of the isospin violating interaction arises from the difference in mass between the $u$ and $d$ quarks which is actually part of the kinetic energy. It seems to be purely accidental that this effect is roughly the same size as the effect of the electromagnetic interactions. But this accident was important historically, because it made it easy to understand isospin as an approximate symmetry. There are so many such accidents in particle physics that it makes one wonder whether there is something more going on. At any rate, we will simply lump all isospin violation into $\Delta H$. The group theory doesn't care about the dynamics anyway, as long as the symmetry structure is properly taken into account.
+
+\section{Perturbation theory}
+
+The way \er{5.35} is used is in perturbation theory. The states are classified into eigenstates of the zeroth order, isospin symmetric part of the Hamiltonian, $H_0$. Sometimes, just $H_0$ is good enough to approximate the physics of interest. If not, one must treat the effects of $\Delta H$ as perturbations. In the scattering of strongly interacting particles, for example, the weak and electromagnetic interactions can often be ignored. Thus in pion-nucleon scattering, all the different possible charge states have either isospin 1/2 or 3/2 (because $1\otimes1/2 = 3/2\oplus1/2$), so this scattering process can be described approximately by only two amplitudes.
+
+The mathematics here is exactly the same as that which appears in the decomposition of a spin-1/2 state with an orbital angular momentum 1 into
+% Source PDF 108
+\origpage{89}%
+states with total angular momentum 3/2 and 1/2. The state with one pion and one nucleon can be described as a tensor product of an isospin 1/2 nucleon state with an isospin 1 pion state, just as the state with both spin and orbital angular momentum can be described as a tensor product, having both spin and angular momentum indices.
+
+\problems
+
+\problem{5.A}
+Suppose that in some process, a pair of pions is produced in a state with zero relative orbital angular momentum. What total isospin values are possible for this state?
+
+\problem{5.B}
+Show that the operators defined in \er{5.33} have the commutation relations of isospin generators.
+
+\problem{5.C}
+$\Delta^{++}$, $\Delta^+$, $\Delta^0$ and $\Delta^-$ are isospin 3/2 particles ($T_3 = 3/2$, $1/2$, $-1/2$ and $-3/2$ respectively) with baryon number 1. They are produced by strong interactions in $\pi$-nucleon collisions. Compare the probability of producing $\Delta^{++}$ in $\pi^+P\to\Delta^{++}$ with the probability of producing $\Delta^0$ in $\pi^-P\to\Delta^0$.

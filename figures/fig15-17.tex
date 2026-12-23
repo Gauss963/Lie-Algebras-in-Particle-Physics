@@ -1,0 +1,12 @@
+% (15.17): 35 x 56 of SU(6); the columns of six boxes are struck out
+\begin{tikzpicture}[x=5mm,y=-5mm,line width=.4pt]
+  % \chfifteentab{x}{y}{row lengths}: tableau with its upper left corner at (x,y)
+  \newcommand{\chfifteentab}[3]{\foreach \n [count=\r from 0] in {#3}
+    {\foreach \c in {1,...,\n} \draw (#1+\c-1,#2+\r) rectangle ++(1,1);}}
+  \chfifteentab{2}{0}{2,1,1,1,1} \node at (5,.5) {$\otimes$}; \chfifteentab{6}{0}{3}
+  \node at (-1,6.5) {$=$}; \chfifteentab{0}{6}{5,1,1,1,1}
+  \node at (6,6.5) {$\oplus$}; \chfifteentab{7}{6}{4,2,1,1,1}
+  \node at (-1,12.5) {$\oplus$}; \chfifteentab{0}{12}{4,1,1,1,1,1}
+  \node at (6,12.5) {$\oplus$}; \chfifteentab{7}{12}{3,2,1,1,1,1}
+  \draw[line width=1pt] (0,12) -- (1,18) (7,12) -- (8,18);
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% The three hooks of the tableau [2,1]; each turns in the middle of its box.
+\begin{tikzpicture}[x=4.4mm,y=-4.4mm,line width=.5pt]
+  \foreach \s/\x/\y/\r/\h in {0/.5/.5/2.55/3,5/.5/1.5/2.55/1,10/1.5/.5/2.55/1} {
+    \begin{scope}[xshift=\s*4.4mm]
+      \draw (0,0) rectangle (1,1) (1,0) rectangle (2,1) (0,1) rectangle (1,2);
+      \draw[line width=1.1pt] (\x,2.55) -- (\x,\y) -- (\r,\y);
+      \node[anchor=base] at (1,4) {$h=\h$};
+    \end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% General Young tableau of SU(N): q^k columns of k boxes. Unit = one box, y downwards.
+\begin{tikzpicture}[x=4.5mm,y=-4.5mm,line width=.5pt,line cap=rect,d/.style={inner sep=0pt}]
+  % left-hand blocks: q^{N-1} columns of N-1 boxes, q^{N-2} columns of N-2 boxes
+  \foreach \y in {1,2,4,5} \draw (0,\y) -- (8,\y);
+  \draw (0,6) -- (4,6);
+  \foreach \x in {0,1,3,4} \draw (\x,0) -- (\x,6);
+  \foreach \x in {5,7,8} \draw (\x,0) -- (\x,5);
+  % right-hand blocks: q^2 columns of 2 boxes, q^1 columns of 1 box
+  \draw (0,0) -- (19,0) (11,1) -- (19,1) (11,2) -- (15,2);
+  \foreach \x in {11,12,14,15} \draw (\x,0) -- (\x,2);
+  \foreach \x in {16,18,19} \draw (\x,0) -- (\x,1);
+  % dots
+  \foreach \x/\y in {2/.5,2/1.5,2/4.5,2/5.5,6/.5,6/1.5,6/4.5,13/.5,13/1.5,17/.5}
+    \foreach \e in {-.5,0,.5} \fill (\x+\e,\y) circle (.35mm);
+  \foreach \y in {-.55,.5,1.5,2.5} \foreach \e in {-.6,0,.6} \fill (9.5+\e,\y) circle (.35mm);
+  \foreach \x in {.5,3.5,4.5,7.5} \foreach \e in {-.6,0,.6} \fill (\x,3+\e) circle (.35mm);
+  \foreach \x in {2,6} \foreach \e in {-.6,0,.6} \fill (\x+\e,3+\e) circle (.35mm);
+  % braces and labels
+  \foreach \x/\t in {2/N-1,6/N-2,13/2,17/1}
+    \node[d,anchor=south,align=center,font=\footnotesize] at (\x,-.2)
+      {$q^{\t}$\\[-.3ex]boxes\\[-.6ex]$\overbrace{\hbox to 17mm{}}$};
+  \node[d,anchor=east] at (-.15,3) {$\left\{\vrule width0pt height13.2mm depth13.2mm\right.$};
+  \node[d,align=center,font=\footnotesize] at (-2.1,3) {$N{-}1$\\boxes};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% alpha^1 = (1/2,sqrt3/2), alpha^2 = (1/2,-sqrt3/2) and their sum (1,0).
+\begin{tikzpicture}[scale=2.1]
+  \waxes{1.6}{1.6}{1.6}{1.6}
+  \node[cartan] at (0,0) {};
+  \node[wt] (o) at (0,0) {};
+  \node[wt] (a) at (.5,{sqrt(3)/2}) {};
+  \node[wt] (b) at (.5,{-sqrt(3)/2}) {};
+  \node[wt] (c) at (1,0) {};
+  \foreach \x/\y in {-1/0,-.5/1,-.5/-1} \node[wt] at (\x,{\y*sqrt(3)/2}) {};
+  \foreach \p/\q in {o/a,o/b,a/c,b/c}
+    \draw[line width=.8pt,-{Straight Barb[length=1.4mm,width=2mm]}] (\p) -- (\q);
+  \node[above=1.2mm,inner sep=0pt] at (a) {simple\vphantom{p}};
+  \node[below=1.2mm,inner sep=0pt] at (b) {simple};
+  \node[anchor=west,inner sep=0pt] at ($(a)+(1.8mm,-.4mm)$) {$\alpha^1$};
+  \node[anchor=west,inner sep=0pt] at ($(b)+(1.8mm,0)$) {$\alpha^2$};
+  \node[anchor=south west,inner sep=0pt] at ($(c)+(1.6mm,1mm)$) {$\alpha^1+\alpha^2$};
+\end{tikzpicture}

@@ -1,0 +1,442 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 3 (book pages 56--67, source PDF 75--86)
+% Source PDF 75
+\chapter{SU(2)}
+\origpage{56}%
+
+The $SU(2)$ algebra is familiar.\fn{We will see below why the name $SU(2)$ is appropriate.}
+\begin{equation}
+[J_j,J_k] = i\epsilon_{jk\ell}J_\ell
+\eqn{3.1}
+\end{equation}
+This is the simplest of the compact Lie algebras because $\epsilon_{ijk}$ for $i,j,k = 1$ to 3 is the simplest possible completely antisymmetric object with three indices. \er{3.1} is equivalent (in units in which $\hbar = 1$) to the angular momentum algebra that you studied in quantum mechanics. In fact we will only do two things differently here. One is to label the generators by 1, 2 and 3 instead of $x$, $y$ and $z$. This is obviously a great step forward. More important is the fact that we will not make any use of the operator $J_aJ_a$. Initially, this will make the analysis slightly more complicated, but it will start us on a path that generalizes beautifully to all the other compact Lie algebras.
+
+\section{\texorpdfstring{$J_3$}{J3} eigenstates}
+
+Our ultimate goal is to completely reduce the Hilbert space of the world to block diagonal form. To start the process, let us think about some finite space, of dimension $N$, and assume that it transforms under some irreducible representation of the algebra. Then we can see what the form of the algebra tells us about the representation. Clearly, we want to diagonalize as many of the elements of the algebra as we can. In this case, since nothing commutes with anything else, we can only diagonalize one element, which we may as well take to be $J_3$. When we have done that, we pick out the states with the highest value of $J_3$ (we can always do that because we have assumed that the space
+% Source PDF 76
+\origpage{57}%
+is finite dimensional). Call the highest value of $J_3$ $j$. Then we have a set of states
+\begin{equation}
+J_3\ket{j,\alpha} = j\ket{j,\alpha}
+\eqn{3.2}
+\end{equation}
+where $\alpha$ is another label, only necessary if there is more than one state of highest $J_3$ (of course, you know that we really don't need $\alpha$ because the highest state is unique, but we haven't shown that yet, so we will keep it). We can also always choose the states so that
+\begin{equation}
+\braket{j,\alpha}{j,\beta} = \delta_{\alpha\beta}
+\eqn{3.3}
+\end{equation}
+
+\section{Raising and lowering operators}
+
+Now, just as in introductory quantum mechanics, we define raising and lowering operators,
+\begin{equation}
+J^\pm = (J_1\pm iJ_2)/\sqrt2
+\eqn{3.4}
+\end{equation}
+satisfying
+\begin{gather}
+[J_3,J^\pm] = \pm J^\pm
+\eqn{3.5}\\
+[J^+,J^-] = J_3
+\eqn{3.6}
+\end{gather}
+so they raise and lower the value of $J_3$ on the states. If
+\begin{equation}
+J_3\ket{m} = m\ket{m}
+\eqn{3.7}
+\end{equation}
+then
+\begin{equation}
+J_3J^\pm\ket{m} = J^\pm J_3\ket{m}\pm J^\pm\ket{m} = (m\pm1)\,J^\pm\ket{m}
+\eqn{3.8}
+\end{equation}
+
+The key idea is that we can use the raising and lowering operators to construct the irreducible representations and to completely reduce reducible representations. This idea is very simple for $SU(2)$, but it is very useful to see how it works in this simple case before we generalize it to an arbitrary compact Lie algebra.
+
+There is no state with $J_3{=}j{+}1$ because we have assumed that $j$ is the highest value of $J_3$. Thus it must be that
+\begin{equation}
+J^+\ket{j,\alpha} = 0\ \forall\ \alpha
+\eqn{3.9}
+\end{equation}
+because any non-zero states would have $J_3{=}j{+}1$. The states obtained by acting with the lowering operator have $J_3{=}j{-}1$, so it makes sense to define
+\begin{equation}
+J^-\ket{j,\alpha}\equiv N_j(\alpha)\ket{j-1,\alpha}
+\eqn{3.10}
+\end{equation}
+% Source PDF 77
+\origpage{58}%
+where $N_j(\alpha)$ is a normalization factor. But we easily see that states with different $\alpha$ are orthogonal, because
+\begin{equation}
+\begin{aligned}
+&N_j(\beta)^*N_j(\alpha)\braket{j-1,\beta}{j-1,\alpha}\\
+&= \me{j,\beta}{J^+J^-}{j,\alpha}\\
+&= \bra{j,\beta}\,[J^+,J^-]\,\ket{j,\alpha}\\
+&= \me{j,\beta}{J_3}{j,\alpha}\\
+&= j\braket{j,\beta}{j,\alpha} = j\ \delta_{\alpha\beta}
+\end{aligned}
+\eqn{3.11}
+\end{equation}
+Thus we can choose the states $\ket{j-1,\alpha}$ to be orthonormal by choosing
+\begin{equation}
+N_j(\alpha) = \sqrt j\equiv N_j
+\eqn{3.12}
+\end{equation}
+Then in addition to \er{3.10}, we have
+\begin{equation}
+\begin{aligned}
+&J^+\ket{j-1,\alpha} = \frac1{N_j}J^+J^-\ket{j,\alpha}\\
+&= \frac1{N_j}\,[J^+,J^-]\,\ket{j,\alpha}\\
+&= \frac j{N_j}\ket{j,\alpha} = N_j\ket{j,\alpha}
+\end{aligned}
+\eqn{3.13}
+\end{equation}
+The point is that because of the algebra, we can define the states so that the raising and lowering operators act without changing $\alpha$. That is why the parameter $\alpha$ is eventually going to go away. Now an analogous argument shows that there are orthonormal states $\ket{j-2,\alpha}$ satisfying
+\begin{equation}
+\begin{gathered}
+J^-\ket{j-1,\alpha} = N_{j-1}\ket{j-2,\alpha}\\
+J^+\ket{j-2,\alpha} = N_{j-1}\ket{j-1,\alpha}
+\end{gathered}
+\eqn{3.14}
+\end{equation}
+Continuing the process, we find a whole tower of orthonormal states, $\ket{j-k,\alpha}$ satisfying
+\begin{equation}
+\begin{gathered}
+J^-\ket{j-k,\alpha} = N_{j-k}\ket{j-k-1,\alpha}\\
+J^+\ket{j-k-1,\alpha} = N_{j-k}\ket{j-k,\alpha}
+\end{gathered}
+\eqn{3.15}
+\end{equation}
+The $N$s can be chosen to be real, and because of the algebra, they satisfy
+\begin{equation}
+\begin{aligned}
+N^2_{j-k}\ &= \me{j-k,\alpha}{J^+J^-}{j-k,\alpha}\\
+&= \bra{j-k,\alpha}\,[J^+,J^-]\,\ket{j-k,\alpha}\\
+&{+}\me{j-k,\alpha}{J^-J^+}{j-k,\alpha}\\
+&= N^2_{j-k+1}+j-k
+\end{aligned}
+\eqn{3.16}
+\end{equation}
+% Source PDF 78
+\origpage{59}%
+This is a recursion relation for the $N$s which is easy to solve by starting with $N_j$:
+\begin{equation}
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{l@{\ \ }c@{\ \ }l@{\ \ }l}
+N^2_j&&&{=}\ j\\
+N^2_{j-1}&-&N^2_j&{=}\ j-1\\
+&\vdots&&\,\vdots\\
+N^2_{j-k}&-&N^2_{j-k+1}&{=}\ j-k\\ \hline
+N^2_{j-k}&=&\multicolumn{2}{l}{(k+1)j-k(k+1)/2}\\
+&=&\multicolumn{2}{l}{\frac12(k+1)(2j-k)}
+\end{array}
+\eqn{3.17}
+\end{equation}
+or setting $k = j-m$
+\begin{equation}
+N_m = \frac1{\sqrt2}\sqrt{(j+m)(j-m+1)}
+\eqn{3.18}
+\end{equation}
+Because the representation is finite dimensional (by assumption --- we haven't proved this) there must be some maximum number of lowering operators, $\ell$, that we can apply to $\ket{j,\alpha}$. We must eventually come to some $m = j-\ell$ such that applying any more lowering operators gives 0. Then $\ell$ is a non-negative integer specifying the number of times we can lower the states with highest $J_3$. Another lowering operator annihilates the state ---
+\begin{equation}
+J^-\ket{j-\ell,\alpha} = 0\,.
+\eqn{3.19}
+\end{equation}
+But then the norm of $J^-\ket{j-\ell,\alpha}$ must vanish, which means that
+\begin{equation}
+N_{j-\ell} = \frac1{\sqrt2}\sqrt{(2j-\ell)(\ell+1)} = 0
+\eqn{3.20}
+\end{equation}
+the factor $\ell+1$ cannot vanish, thus we must have
+\begin{equation}
+\ell = 2j\,.
+\eqn{3.21}
+\end{equation}
+Thus
+\begin{equation}
+j = \frac\ell2\quad\text{for some integer $\ell$.}
+\eqn{3.22}
+\end{equation}
+
+Now we can get rid of $\alpha$. It is now clear that the space breaks up into subspaces that are invariant under the algebra, one for each value of $\alpha$, because the generators do not change $\alpha$. Thus from our original assumption of irreducibility, there must be only one $\alpha$ value, so we can drop the $\alpha$ entirely.
+% Source PDF 79
+\origpage{60}%
+Furthermore, there can be no other states, or the subspace we just constructed would be nontrivial (and invariant). Thus we have learned how the generators act on all the finite dimensional irreducible representations. In fact, though we won't prove it, there are no others --- that is all representations are finite dimensional, so we know all of them.
+
+\section{The standard notation}
+
+We can now switch to the standard notation in which we label the states of the irreducible representations by the highest $J_3$ value in the representation and the $J_3$ value:\fn{Well, not completely standard --- in some books, including the first edition of this one, the $j$ and $m$ are written in the other order.}
+\begin{equation}
+\ket{j,m}
+\eqn{3.23}
+\end{equation}
+and the matrix elements of the generators are determined by the matrix elements of $J_3$ and the raising and lowering operators, $J^\pm$:\fn{The $\sqrt2$ factors are the result of our definition of the raising and lowering operators and are absent in some other treatments.}
+\begin{equation}
+\begin{gathered}
+\me{j,m'}{J_3}{j,m} = m\ \delta_{m'm}\\
+\me{j,m'}{J^+}{j,m} = \sqrt{(j+m+1)(j-m)/2}\ \delta_{m',m+1}\\
+\me{j,m'}{J^-}{j,m} = \sqrt{(j+m)(j-m+1)/2}\ \delta_{m',m-1}
+\end{gathered}
+\eqn{3.24}
+\end{equation}
+These matrix elements define the \textbf{spin} $j$ representation of the $SU(2)$ algebra:
+\begin{equation}
+[J^j_a]_{k\ell} = \me{j,j+1-k}{J_a}{j,j+1-\ell}
+\eqn{3.25}
+\end{equation}
+Here we have written the matrix elements in the conventional language where the rows and columns are labeled from 1 to $2j+1$. In this case, it is often convenient to label the rows and columns directly by their $m$ values, which are just $j+1-\ell$ and $j+1-k$ above in \er{3.25}. In this notation, \er{3.25} would read
+\begin{equation}
+[J^j_a]_{m'm} = \me{j,m'}{J_a}{j,m}
+\eqn{3.26}
+\end{equation}
+where $m$ and $m'$ run from $j$ to $-j$ in steps of $-1$. We will use these interchangeably --- choosing whichever is most convenient for the problem at hand.
+
+% Source PDF 80
+\origpage{61}%
+For example, for $1/2$, this gives the spin 1/2 representation
+\begin{equation}
+\begin{gathered}
+J^{1/2}_1 = \frac12\begin{pmatrix}0&1\\1&0\end{pmatrix} = \frac12\sigma_1\\
+J^{1/2}_2 = \frac12\begin{pmatrix}0&-i\\i&0\end{pmatrix} = \frac12\sigma_2\\
+J^{1/2}_3 = \frac12\begin{pmatrix}1&0\\0&-1\end{pmatrix} = \frac12\sigma_3
+\end{gathered}
+\eqn{3.27}
+\end{equation}
+where the $\sigma$s are the Pauli matrices.
+\begin{equation}
+\sigma_1 = \begin{pmatrix}0&1\\1&0\end{pmatrix}\quad
+\sigma_2 = \begin{pmatrix}0&-i\\i&0\end{pmatrix}\quad
+\sigma_3 = \begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\eqn{3.28}
+\end{equation}
+satisfying
+\begin{equation}
+\sigma_a\sigma_b = \delta_{ab}+i\epsilon_{abc}\sigma_c
+\eqn{3.29}
+\end{equation}
+The spin 1/2 representation is the simplest representation of $SU(2)$. It is called the ``defining'' representation of $SU(2)$, and is responsible for the name $SU$, which is an acronym for ``\textbf{S}pecial \textbf{U}nitary''. Exponentiating the generators of the spin 1/2 representation to get the representation of finite group elements gives matrices of the form
+\begin{equation}
+e^{i\vec\alpha\cdot\vec\sigma/2}
+\eqn{3.30}
+\end{equation}
+which are the most general $2\times2$ unitary matrices with determinant 1. The ``special'', in Special Unitary means that the determinant is 1, rather than an arbitrary complex number of absolute value 1.
+
+All the other irreducible representations can be constructed similarly. For example, the spin 1 representation looks like
+\begin{equation}
+\begin{gathered}
+J^1_1 = \frac1{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}\\
+J^1_2 = \frac1{\sqrt2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix}\\
+J^1_3 = \begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}
+\end{gathered}
+\eqn{3.31}
+\end{equation}
+% Source PDF 81
+\origpage{62}%
+while the spin 3/2 representation\ednote{The off-diagonal entries of $J^{3/2}_1$ and $J^{3/2}_2$ in \er{3.32} are misprinted. By \er{3.24} the printed $\sqrt{3/2}$ should be $\sqrt3/2$ and the printed $2$ should be $1$ throughout; with the printed values the commutation relations \er{3.1} fail.} is
+\begin{equation}
+\begin{gathered}
+J^{3/2}_1 = \begin{bigfracmatrix}
+0&\sqrt{\frac32}&0&0\\
+\sqrt{\frac32}&0&2&0\\
+0&2&0&\sqrt{\frac32}\\
+0&0&\sqrt{\frac32}&0\end{bigfracmatrix}\\
+J^{3/2}_2 = \begin{bigfracmatrix}
+0&-\sqrt{\frac32}i&0&0\\
+\sqrt{\frac32}i&0&-2i&0\\
+0&2i&0&-\sqrt{\frac32}i\\
+0&0&\sqrt{\frac32}i&0\end{bigfracmatrix}\\
+J^{3/2}_3 = \begin{bigfracmatrix}
+\frac32&0&0&0\\
+0&\frac12&0&0\\
+0&0&-\frac12&0\\
+0&0&0&-\frac32\end{bigfracmatrix}
+\end{gathered}
+\eqn{3.32}
+\end{equation}
+
+The construction of the irreducible representations above generalizes to any compact Lie algebra, as we will see. The $J_3$ values are called \textbf{weights}, and the analysis we have just done is called the \textbf{highest weight construction} because it starts with the unique highest weight of the representation. Note that the same construction provides a systematic procedure for bringing an arbitrary finite dimensional representation into block diagonal form. The procedure is as follows:
+\begin{equation}
+\begin{minipage}[b]{.84\linewidth}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,topsep=0pt,itemsep=1ex]
+\item Diagonalize $J_3$.
+\item Find the states with the highest $J_3$ value, $j$.
+\item For each such state, explicitly construct the states of the irreducible spin $j$ representation by applying the lowering operator to the states with highest $J_3$.
+\item Now set aside the subspace spanned by these representations, which is now in canonical form, and concentrate on the subspace orthogonal to it.
+\item Take these remaining states, go to step 2 and start again with the states with next highest $J_3$ value.
+\end{enumerate}
+\end{minipage}
+\eqn{3.33}
+\end{equation}
+% Source PDF 82
+\origpage{63}%
+The end result will be the construction of a basis for the Hilbert space of the form
+\begin{equation}
+\ket{j,m,\alpha}
+\eqn{3.34}
+\end{equation}
+where $m$ and $j$ refer to the $J_3$ value and the representation as usual (as in \er{3.23} and $\alpha$ refers to all the other observables that can be diagonalized to characterize the state. These satisfy
+\begin{equation}
+\braket{j',m',\alpha'}{j,m,\alpha} = \delta_{m'm}\,\delta_{j'j}\,\delta_{\alpha'\alpha}
+\eqn{3.35}
+\end{equation}
+The Kronecker $\delta$s are automatic consequences of our construction. They are also required by Schur's lemma, because the matrix elements satisfy
+\begin{equation}
+\begin{aligned}
+&\me{j',m',\alpha'}{J_a}{j,m,\alpha}\\
+&= [J^{j'}_a]_{m'm''}\braket{j',m'',\alpha'}{j,m,\alpha}\\
+&= \braket{j',m',\alpha'}{j,m'',\alpha}[J^j_a]_{m''m}
+\end{aligned}
+\eqn{3.36}
+\end{equation}
+because we can insert a complete set of intermediate states on either side of $J_a$. Thus $\braket{j',m',\alpha'}{j,m,\alpha}$ commutes with all the elements of an irreducible representation, and is either 0 if $j\neq j'$ or proportional to the identity, $\delta_{m'm}$ if $j = j'$.
+
+\section{Tensor products}
+
+You have probably all used the highest weight scheme, possibly without knowing it, to do what in introductory quantum mechanics is called \textbf{addition of angular momentum}. This occurs when we form a \textbf{tensor product} of two sets of states which transform under the group.\fn{We saw an example of this in the normal modes of the triangle in our discussion of finite groups.} This happens, in turn, whenever a system responds to the group transformation in more than one way. The classic example of this is a particle that carries both spin and orbital angular momentum. In this case, the system can be described in a space that you can think of as built of a product of two different kinds of kets.
+\begin{equation}
+\ket{i,x}\equiv\ket{i}\,\ket{x}
+\eqn{3.37}
+\end{equation}
+where the first states, $\ket{i}$ transforms under representation $D_1$ of the group and the second, $\ket{x}$, under $D_2$. Then the product, called the tensor product,
+% Source PDF 83
+\origpage{64}%
+transforms as follows:
+\begin{equation}
+\begin{gathered}
+D(g)\,\ket{i,x} = \ket{j,y}\,[D_{1\otimes2}(g)]_{jyix}\\
+= \ket{j}\,\ket{y}\,[D_1(g)]_{ji}\,[D_2(g)]_{yx}\\
+= \left(\ket{j}\,[D_1(g)]_{ji}\right)\,\left(\ket{y}\,[D_2(g)]_{yx}\right)
+\end{gathered}
+\eqn{3.38}
+\end{equation}
+In other words, the two kets are just transforming independently under their own representations. If we look at this near the identity, for infinitesimal $\alpha_a$,
+\begin{equation}
+\begin{gathered}
+(1+i\alpha_aJ_a)\,\ket{i,x}\\
+= \ket{j,y}\bra{j,y}\,(1+i\alpha_aJ_a)\,\ket{i,x}\\
+= \ket{j,y}\,\left(\delta_{ji}\delta_{yx}+i\alpha_a[J^{1\otimes2}_a(g)]_{jyix}\right)\\
+= \ket{j,y}\,\left(\delta_{ji}+i\alpha_a[J^1_a]_{ji}\right)\,\left(\delta_{yx}+i\alpha_a[J^2_a]_{yx}\right)
+\end{gathered}
+\eqn{3.39}
+\end{equation}
+Thus identifying first powers of $\alpha_a$
+\begin{equation}
+[J^{1\otimes2}_a(g)]_{jyix} = [J^1_a]_{ji}\delta_{yx}+\delta_{ji}[J^2_a]_{yx}
+\eqn{3.40}
+\end{equation}
+When we multiply the representations, the generators add, in the sense shown in \er{3.40}. This is what happens with addition of angular momenta. We will often write \er{3.40} simply as
+\begin{equation}
+J^{1\otimes2}_a = J^1_a+J^2_a
+\eqn{3.41}
+\end{equation}
+leaving you to figure out from the context where the indices go, and ignoring the $\delta$-functions which, after all, are just identity operators on the appropriate space. In fact, you can think of this in terms of the action of the generators as follows:
+\begin{equation}
+J_a\bigl(\ket{j}\ket{x}\bigr) = \bigl(J_a\ket{j}\bigr)\ket{x}+\ket{j}\bigl(J_a\ket{x}\bigr)
+\eqn{3.42}
+\end{equation}
+
+\section{\texorpdfstring{$J_3$}{J3} values add}
+
+This is particularly simple for the generator $J_3$ because we work in a basis in which $J_3$ is diagonal. Thus \textbf{the $\bm{J_3}$ values of tensor product states are just the sums of the $\bm{J_3}$ values of the factors:}
+\begin{equation}
+J_3\bigl(\ket{j_1,m_1}\ket{j_2,m_2}\bigr) = (m_1+m_2)\,\bigl(\ket{j_1,m_1}\ket{j_2,m_2}\bigr)
+\eqn{3.43}
+\end{equation}
+This is what we would expect, classically, for addition of angular momentum, of course. But in quantum mechanics, we can only make it work for one
+% Source PDF 84
+\origpage{65}%
+component. We can, however, use this in the highest weight construction, \er{3.33}.
+
+Consider, for example, the tensor product of a spin 1/2 and spin 1 representation. The highest weight procedure \er{3.33} is what you would use to decompose the product space into irreducible representations. Let's do it explicitly. There is a unique highest weight state,
+\begin{equation}
+\ket{3/2,3/2} = \ket{1/2,1/2}\ket{1,1}
+\eqn{3.44}
+\end{equation}
+We can now construct the rest of the spin 3/2 states by applying lowering operators to both sides. For example using \er{3.42}
+\begin{equation}
+\begin{gathered}
+J^-\ket{3/2,3/2} = J^-\bigl(\ket{1/2,1/2}\ket{1,1}\bigr)\\
+= \sqrt{\frac32}\ket{3/2,1/2} = \sqrt{\frac12}\ket{1/2,-1/2}\ket{1,1}+\ket{1/2,1/2}\ket{1,0}
+\end{gathered}
+\eqn{3.45}
+\end{equation}
+or
+\begin{equation}
+\ket{3/2,1/2} = \sqrt{\frac13}\ket{1/2,-1/2}\ket{1,1}+\sqrt{\frac23}\ket{1/2,1/2}\ket{1,0}
+\eqn{3.46}
+\end{equation}
+Continuing the process gives
+\begin{equation}
+\begin{gathered}
+\ket{3/2,-1/2} = \sqrt{\frac23}\ket{1/2,-1/2}\ket{1,0}+\sqrt{\frac13}\ket{1/2,1/2}\ket{1,-1}\\
+\ket{3/2,-3/2} = \ket{1/2,-1/2}\ket{1,-1}
+\end{gathered}
+\eqn{3.47}
+\end{equation}
+Then the remaining states are orthogonal to these ---
+\begin{equation}
+\sqrt{\frac23}\ket{1/2,-1/2}\ket{1,1}-\sqrt{\frac13}\ket{1/2,1/2}\ket{1,0}
+\eqn{3.48}
+\end{equation}
+and
+\begin{equation}
+\sqrt{\frac13}\ket{1/2,-1/2}\ket{1,0}-\sqrt{\frac23}\ket{1/2,1/2}\ket{1,-1}
+\eqn{3.49}
+\end{equation}
+applying the highest weight scheme to this reduced space gives
+\begin{equation}
+\begin{gathered}
+\ket{1/2,1/2} = \sqrt{\frac23}\ket{1/2,-1/2}\ket{1,1}-\sqrt{\frac13}\ket{1/2,1/2}\ket{1,0}\\
+\ket{1/2,-1/2} = \sqrt{\frac13}\ket{1/2,-1/2}\ket{1,0}-\sqrt{\frac23}\ket{1/2,1/2}\ket{1,-1}
+\end{gathered}
+\eqn{3.50}
+\end{equation}
+In this case, we have used up all the states, so the process terminates. Note that the signs of the spin 1/2 states were not determined when we found the states orthogonal to the spin 3/2 states, but that the \textbf{relative} sign is fixed because the $J_3 = \pm1/2$ states are related by the raising and lowering operators.
+
+% Source PDF 85
+\origpage{66}%
+\problems
+
+\problem{3.A} Use the highest weight decomposition, \er{3.33}, to show that
+\[
+\{j\}\otimes\{s\} = \sum_{\oplus\ell=|s-j|}^{s+j}\{\ell\}
+\]
+where the $\oplus$ in the summation just means that the sum is a direct sum, and $\{k\}$ denotes the spin $k$ representation of $SU(2)$. To do this problem, you do not need to construct the precise linear combinations of states that appear in each irreducible representation, but you must at least show how the counting of states goes at each stage of the highest weight decomposition.
+
+\problem{3.B} Calculate
+\[
+e^{i\vec r\cdot\vec\sigma}
+\]
+where $\vec\sigma$ are the Pauli matrices. Hint: write $\vec r = |\vec r|\ \hat r$.
+
+\problem{3.C} Show explicitly that the spin 1 representation obtained by the highest weight procedure with $j = 1$ is equivalent to the adjoint representation, with $f_{abc} = \epsilon_{abc}$ by finding the similarity transformation that implements the equivalence.
+
+\problem{3.D} Suppose that $[\sigma_a]_{ij}$ and $[\eta_a]_{xy}$ are Pauli matrices in two different two dimensional spaces. In the four dimensional tensor product space, define the basis
+\[
+\begin{array}{l@{\qquad\quad}l}
+\ket{1} = \ket{i=1}\ket{x=1}&\ket{2} = \ket{i=1}\ket{x=2}\\[1.5ex]
+\ket{3} = \ket{i=2}\ket{x=1}&\ket{4} = \ket{i=2}\ket{x=2}
+\end{array}
+\]
+Write out the matrix elements of $\sigma_2\otimes\eta_1$ in this basis.
+
+\problem{3.E} We will often abbreviate the tensor product notation by leaving out the indices and the identity matrices. This makes for a very compact notation, but you must keep your wits about you to stay in the right space. In the example of problem 3.D, we could write:
+\[
+\begin{array}{r@{\quad}c@{\quad}l}
+[\sigma_a]_{ij}[\eta_b]_{xy}&\text{as}&\sigma_a\eta_b\\[1.2ex]
+{[\sigma_a]_{ij}\delta_{xy}}&\text{as}&\sigma_a\\[1.2ex]
+\delta_{ij}[\eta_b]_{xy}&\text{as}&\eta_b\\[1.2ex]
+% Source PDF 86
+\origpage{67}%
+\delta_{ij}\delta_{xy}&\text{as}&1
+\end{array}
+\]
+So for example, $(\sigma_1)(\sigma_2\eta_1) = i\sigma_3\eta_1$ and $(\sigma_1\eta_2)(\sigma_1\eta_3) = i\eta_1$.
+
+To get some practice with this notation, calculate
+\begin{enumerate}[label=(\alph*),leftmargin=4.5em,labelsep=1.5em,topsep=.3ex,itemsep=0pt]
+\item $[\sigma_a,\sigma_b\eta_c]$\,,
+\item $\Tr\left(\sigma_a\,\{\eta_b,\sigma_c\eta_d\}\right)$\,,
+\item $[\sigma_1\eta_1,\sigma_2\eta_2]$\,.
+\end{enumerate}
+where $\sigma_a$ and $\eta_a$ are independent sets of Pauli matrices and $\{A,B\} = AB+BA$ is the ``anticommutator.''

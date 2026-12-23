@@ -1,0 +1,6 @@
+% Problem 8.C: Dynkin diagram, drawn larger as in the book.
+\begin{tikzpicture}
+  \draw[line width=.6pt] (0,0) -- (1.35,0);
+  \foreach \s in {-1,1} \draw[line width=.6pt] (1.35,.19*\s) -- (2.7,.19*\s);
+  \foreach \i in {1,2,3} {\node[dy,minimum size=6.6mm] at (1.35*\i-1.35,0) {}; \node at (1.35*\i-1.35,.95) {$\alpha^\i$};}
+\end{tikzpicture}
