@@ -2,11 +2,11 @@
 % Chapter 12 (book pages 178--186, source PDF 197--205)
 % \chtwelvex{rows}: a crossed-out tableau; the slash runs a little beyond its corners, as printed.
 \providecommand{\chtwelvex}[1]{\begin{tikzpicture}[baseline={(0,-.5\ybox-.6ex)},x=\ybox,y=-\ybox,line width=.4pt]\youngcells{#1}
-  \draw[line width=.6pt] ([shift={(-.2,.2)}]current bounding box.south west) -- ([shift={(.2,-.2)}]current bounding box.north east);\end{tikzpicture}}
+  \draw[overlay,line width=.6pt] ([shift={(-.2,.2)}]current bounding box.south west) -- ([shift={(.2,-.2)}]current bounding box.north east);\end{tikzpicture}}
 % The trivial tableau, with no boxes.
 \providecommand{\chtwelvedot}{\mathord{\vcenter{\hbox{$\scriptstyle\bullet$}}}}
 % \chtwelvepair{first}{second}: an ordered pair of tableaux in parentheses.
-\providecommand{\chtwelvepair}[2]{\left(\,#1\quad#2\,\right)}
+\providecommand{\chtwelvepair}[2]{\left(\,#1\vphantom{\youngd{1,1}}\quad#2\,\right)}
 % Source PDF 197
 \chapter{Young Tableaux}
 \origpage{178}%
@@ -117,10 +117,10 @@ Finally, here is a useful example which illustrates all of the rules --- $8\otim
 \begin{equation}
 \begin{aligned}[t]
 &\youngt{{{},{}},{{}}}\ \otimes\ \youngt{{a,a},{b}}\ =\\[1.6ex]
-&\youngt{{{},{},a,a},{{}}}\ \to\ \chtwelvex{{{},{},a,a,b},{{}}}\ \oplus\ \youngt{{{},{},a,a},{{},b}}\ \oplus\ \youngt{{{},{},a,a},{{}},{b}}\\[1.6ex]
-&\youngt{{{},{},a},{{},a}}\ \to\ \chtwelvex{{{},{},a,b},{{},a}}\ \oplus\ \youngt{{{},{},a},{{},a,b}}\ \oplus\ \youngt{{{},{},a},{{},a},{b}}\\[1.6ex]
-&\youngt{{{},{},a},{{}},{a}}\ \to\ \chtwelvex{{{},{},a,b},{{}},{a}}\ \oplus\ \youngt{{{},{},a},{{},b},{a}}\ \oplus\ \chtwelvex{{{},{},a},{{}},{a},{b}}\\[1.6ex]
-&\youngt{{{},{}},{{},a},{a}}\ \to\ \chtwelvex{{{},{},b},{{},a},{a}}\ \oplus\ \youngt{{{},{}},{{},a},{a,b}}\ \oplus\ \chtwelvex{{{},{}},{{},a},{a},{b}}\\[1.6ex]
+&\youngt{{{},{},a,a},{{}}}\ \to\ \,\chtwelvex{{{},{},a,a,b},{{}}}\ \,\oplus\ \youngt{{{},{},a,a},{{},b}}\ \oplus\ \youngt{{{},{},a,a},{{}},{b}}\\[1.6ex]
+&\youngt{{{},{},a},{{},a}}\ \to\ \,\chtwelvex{{{},{},a,b},{{},a}}\ \,\oplus\ \youngt{{{},{},a},{{},a,b}}\ \oplus\ \youngt{{{},{},a},{{},a},{b}}\\[1.6ex]
+&\youngt{{{},{},a},{{}},{a}}\ \to\ \,\chtwelvex{{{},{},a,b},{{}},{a}}\ \,\oplus\ \youngt{{{},{},a},{{},b},{a}}\ \oplus\ \,\chtwelvex{{{},{},a},{{}},{a},{b}}\\[1.6ex]
+&\youngt{{{},{}},{{},a},{a}}\ \to\ \,\chtwelvex{{{},{},b},{{},a},{a}}\ \,\oplus\ \youngt{{{},{}},{{},a},{a,b}}\ \oplus\ \,\chtwelvex{{{},{}},{{},a},{a},{b}}\\[1.6ex]
 &\chtwelvex{{{},{}},{{}},{a},{a}}
 \end{aligned}
 \eqn{12.13}
@@ -128,11 +128,11 @@ Finally, here is a useful example which illustrates all of the rules --- $8\otim
 or
 \begin{equation}
 \begin{aligned}[t]
-&\begin{array}[t]{@{}c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{}}
+&\begin{array}[t]{@{}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{}}
 \youngt{{{},{}},{{}}}&\otimes&\youngt{{a,a},{b}}&=&\youngt{{{},{},a,a},{{},b}}&\oplus&\youngt{{{},{},a,a},{{}},{b}}\\[1ex]
 &&&&27&&10
 \end{array}\\[2.4ex]
-&\begin{array}[t]{@{}c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{}}
+&\begin{array}[t]{@{}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{\enspace}c@{}}
 \oplus&\youngt{{{},{},a},{{},a,b}}&\oplus&\youngt{{{},{},a},{{},a},{b}}&\oplus&\youngt{{{},{},a},{{},b},{a}}&\oplus&\youngt{{{},{}},{{},a},{a,b}}\\[1ex]
 &\overline{10}&&8&&8&&1
 \end{array}
@@ -175,8 +175,8 @@ Each representation appears once.
 Now look at the $\overline{3}$. The answer here is obvious, because this is the complex conjugate of the 3. but let us see what it looks like in this language.
 \begin{equation}
 \begin{array}[t]{@{}l@{\qquad}l@{}}
-\youngd{1,1}\ \to&\\[2.2ex]
-\chtwelvepair{\youngd{1,1}}{\chtwelvedot}&1_{2/3}\\[2.2ex]
+\youngd{1,1}\ \to&\\[1.4ex]
+\chtwelvepair{\youngd{1,1}}{\chtwelvedot}&1_{2/3}\\[1.4ex]
 \chtwelvepair{\youngd{1}}{\youngd{1}}&2_{-1/3}
 \end{array}
 \eqn{12.17}
@@ -186,9 +186,9 @@ Again, each representation appears once. Note that we cannot have a column of bo
 Next consider the adjoint representation, where we already know the answer.
 \begin{equation}
 \begin{array}[t]{@{}l@{\qquad}l@{}}
-\youngd{2,1}\ \to&\\[2.2ex]
-\chtwelvepair{\youngd{2,1}}{\chtwelvedot}&2_{1}\\[2.2ex]
-\chtwelvepair{\youngd{1,1}}{\youngd{1}}&1_{0}\\[2.2ex]
+\youngd{2,1}\ \to&\\[1.4ex]
+\chtwelvepair{\youngd{2,1}}{\chtwelvedot}&2_{1}\\[1.4ex]
+\chtwelvepair{\youngd{1,1}}{\youngd{1}}&1_{0}\\[1.4ex]
 \chtwelvepair{\youngd{2}}{\youngd{1}}&3_{0}\\[1.4ex]
 \chtwelvepair{\youngd{1}}{\youngd{2}}&2_{-1}
 \end{array}
@@ -201,14 +201,14 @@ Each representation appears once.
 Now let's do a less trivial one, for the 27 ---
 \begin{equation}
 \begin{array}[t]{@{}l@{\qquad}l@{}}
-\youngd{4,2}\ \to&\\[2.2ex]
-\chtwelvepair{\youngd{4,2}}{\chtwelvedot}&3_{2}\\[2.2ex]
-\chtwelvepair{\youngd{3,2}}{\youngd{1}}&2_{1}\\[2.2ex]
-\chtwelvepair{\youngd{4,1}}{\youngd{1}}&4_{1}\\[2.2ex]
-\chtwelvepair{\youngd{2,2}}{\youngd{2}}&1_{0}\\[2.2ex]
-\chtwelvepair{\youngd{3,1}}{\youngd{2}}&3_{0}\\[2.2ex]
-\chtwelvepair{\youngd{4}}{\youngd{2}}&5_{0}\\[2.2ex]
-\chtwelvepair{\youngd{2,1}}{\youngd{3}}&2_{-1}\\[2.2ex]
+\youngd{4,2}\ \to&\\[1.4ex]
+\chtwelvepair{\youngd{4,2}}{\chtwelvedot}&3_{2}\\[1.4ex]
+\chtwelvepair{\youngd{3,2}}{\youngd{1}}&2_{1}\\[1.4ex]
+\chtwelvepair{\youngd{4,1}}{\youngd{1}}&4_{1}\\[1.4ex]
+\chtwelvepair{\youngd{2,2}}{\youngd{2}}&1_{0}\\[1.4ex]
+\chtwelvepair{\youngd{3,1}}{\youngd{2}}&3_{0}\\[1.4ex]
+\chtwelvepair{\youngd{4}}{\youngd{2}}&5_{0}\\[1.4ex]
+\chtwelvepair{\youngd{2,1}}{\youngd{3}}&2_{-1}\\[1.4ex]
 \chtwelvepair{\youngd{3}}{\youngd{3}}&4_{-1}\\[1.4ex]
 \chtwelvepair{\youngd{2}}{\youngd{4}}&3_{-2}
 \end{array}
