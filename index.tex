@@ -6,9 +6,10 @@
 \begingroup
 \setlength{\parindent}{0pt}
 \setlength{\columnsep}{9mm}
+\hyphenpenalty=10000
 % \ix{entry}{pages}: one line with dot leaders, as printed; \iref{89} links to printed page 89.
 % (pages that do not fit go to a second line, at the right margin).
-\newcommand{\ix}[2]{\par{\parfillskip=0pt\rightskip=0pt\hangindent=1.5em
+\newcommand{\ix}[2]{\par{\parfillskip=0pt\rightskip=0pt plus 6em\hangindent=1.5em
   #1\nobreak\ \dotfill\ \hbox{}\nobreak\hfil\mbox{#2}\par}}
 \newcommand{\iref}[1]{\hyperlink{original.#1}{#1}}
 \small

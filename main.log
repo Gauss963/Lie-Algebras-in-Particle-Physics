@@ -905,11 +905,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Warning: Font shape `T1/qtm/m/sl' in size <10.95> not available
 (Font)              Font shape `T1/qtm/m/it' tried instead on input line 81.
 
-[5] [6])
+[5] [6] [7])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [7] (introduction
+ [8] (introduction
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 7.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -1009,8 +1009,76 @@ Chapter 14.
 Chapter 15.
 [155
 
-] [156] [157] (figures/fig15-17) [158] [159] [160]) [161] (main.aux)
+] [156] [157] (figures/fig15-17) [158] [159] [160]) (chapter16 [161]
+Chapter 16.
+[162
+
+] (figures/fig16-5) [163] [164] [165]) (chapter17 [166]
+Chapter 17.
+[167
+
+] [168]) (chapter18 [169]
+Chapter 18.
+[170
+
+] [171] [172] [173] [174] [175] [176] [177]) (chapter19 [178]
+Chapter 19.
+(figures/fig19-1) [179
+
+] (figures/fig19-8) (figures/fig19-10) [180]
+(figures/fig19-17) [181] [182]) (chapter20 [183]
+Chapter 20.
+[184
+
+] (figures/fig20-1) (figures/fig20-2) (figures/fig20-3) (figures/fig20-5)
+[185] (figures/fig20-6) (figures/fig20-7) (figures/fig20-10) (figures/fig20-11)
+(figures/fig20-12) (figures/fig20-13) [186] (figures/fig20-14) (figures/fig20-a
+) (figures/fig20-b) (figures/fig20-c) (figures/fig20-d) (figures/fig20-a)
+(figures/fig20-b) (figures/fig20-c) (figures/fig20-d) (figures/fig20-na)
+(figures/fig20-nb) (figures/fig20-nc) (figures/fig20-na) (figures/fig20-nb)
+(figures/fig20-nc) [187] (figures/fig20-nd1) (figures/fig20-nd2)
+(figures/fig20-16) (figures/fig20-17) [188] (figures/fig20-18)
+(figures/fig20-20) [189] (figures/fig20-21) [190]) (chapter21 [191]
+Chapter 21.
+(figures/fig21-8) [192
+
+] [193] [194] [195] [196] [197] [198]) (chapter22
+[199]
+Chapter 22.
+(figures/fig22-1) [200
+
+] [201] [202]) (chapter23 [203]
+Chapter 23.
+[204
+
+] [205] [206] [207] (figures/fig23-31) [208] [209] [210] [211]) (chapter24
+[212]
+Chapter 24.
+(figures/fig24-2) [213
+
+] [214] [215] [216] [217] [218]) (chapter25 [219]
+Chapter 25.
+(figures/fig25-7) [220
+
+] (figures/fig25-9) [221] [222] (figures/fig25-19)
+[223]) (chapter26 [224]
+Chapter 26.
+[225
+
+] [226] [227]) (chapter27 [228]
+Chapter 27.
+(figures/fig27-4) [229
+
+] (figures/fig27-8) (figures/fig27-9) [230]
+(figures/fig27-11) (figures/fig27-12) [231] (figures/fig27-16)
+(figures/fig27-17) [232] [233] [234]) [235] (epilogue) (index [236
+
+
+] [237
+
+]
+[238] [239]) [240] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 32FB90E8FBFB6E47D069E689ED28B38B;21147.
+(rerunfilecheck)             Checksum: 7B8EDC41C32D4A0D7A67A798E0497A36;31608.
  )
-Output written on main.xdv (170 pages, 2203336 bytes).
+Output written on main.xdv (250 pages, 3199808 bytes).
