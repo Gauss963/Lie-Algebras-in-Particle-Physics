@@ -1,0 +1,5 @@
+% Regular 7-gon with a vertex on the horizontal axis.
+\begin{tikzpicture}
+  \foreach \k in {0,...,6} \draw[line width=.7pt] ({360*\k/7}:1.16) -- ({360*(\k+1)/7}:1.16);
+  \foreach \k in {0,...,6} \node[vertex] at ({360*\k/7}:1.16) {};
+\end{tikzpicture}

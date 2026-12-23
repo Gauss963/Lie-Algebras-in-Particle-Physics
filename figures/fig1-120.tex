@@ -1,0 +1,12 @@
+% Rotation: displacements along the vector of Eq. (1.119).
+% Equilateral triangle of side 3.85 cm; all three arrows have equal length.
+\begin{tikzpicture}
+  \coordinate (c1) at (3.85,0); \coordinate (c2) at (0,0); \coordinate (c3) at (-60:3.85);
+  \spring{$(c2)+(0:.38)$}{0}{3.09}{8}
+  \spring{$(c1)+(240:.38)$}{240}{3.09}{8}
+  \spring{$(c3)+(120:.38)$}{120}{3.09}{8}
+  \foreach \k in {1,2,3} \node[mass] (m\k) at (c\k) {\k};
+  \draw[motion] (m1) -- ++(120:1.18);
+  \draw[motion] (m2) -- ++(240:1.18);
+  \draw[motion] (m3) -- ++(0:1.18);
+\end{tikzpicture}

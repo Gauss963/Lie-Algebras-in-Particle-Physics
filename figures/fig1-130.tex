@@ -1,0 +1,6 @@
+% Reflection axis of the 7-gon: through the center and a vertex.
+\begin{tikzpicture}
+  \draw[line width=.7pt,dash pattern=on 5pt off 3.5pt] (-1.39,0) -- (1.59,0);
+  \foreach \k in {0,...,6} \draw[line width=.7pt] ({360*\k/7}:1.16) -- ({360*(\k+1)/7}:1.16);
+  \foreach \k in {0,...,6} \node[vertex] at ({360*\k/7}:1.16) {};
+\end{tikzpicture}

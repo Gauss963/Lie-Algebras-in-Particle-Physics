@@ -1,0 +1,1418 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 1 (book pages 2--42, source PDF 21--61)
+% Source PDF 21
+\chapter{Finite Groups}
+\origpage{2}%
+
+We will begin with an introduction to finite group theory. This is not intended to be a self-contained treatment of this enormous and beautiful subject. We will concentrate on a few simple facts that are useful in understanding the compact Lie algebras. We will introduce a lot of definitions, sometimes proving things, but often relying on the reader to prove them.
+
+\section{Groups and representations}
+
+\begin{definition}
+\textbf{A Group}, $G$, is a set with a rule for assigning to every (ordered) pair of elements, a third element, satisfying:
+\begin{axioms}
+\axiom{(1.A.1)} If $f,g\in G$ then $h = fg\in G$.
+\axiom{(1.A.2)} For $f,g,h\in G$, $f(gh) = (fg)h$.
+\axiom{(1.A.3)} There is an identity element, $e$, such that for all $f\in G$, $ef = fe = f$.
+\axiom{(1.A.4)} Every element $f\in G$ has an inverse, $f^{-1}$, such that $ff^{-1} = f^{-1}f = e$.
+\end{axioms}
+\end{definition}
+
+Thus a group is a multiplication table specifying $g_1g_2\ \forall g_1,g_2\in G$. If the group elements are discrete, we can write the multiplication table in the form
+\begin{equation}
+\begin{array}{c||c|c|c|c}
+\backslash & e & g_1 & g_2 & \cdots\\ \hline\hline
+e & e & g_1 & g_2 & \cdots\\ \hline
+g_1 & g_1 & g_1g_1 & g_1g_2 & \cdots\\ \hline
+g_2 & g_2 & g_2g_1 & g_2g_2 & \cdots\\ \hline
+\vdots & \vdots & \vdots & \vdots & \ddots
+\end{array}
+\eqn{1.1}
+\end{equation}
+
+% Source PDF 22
+\origpage{3}%
+\begin{definition}
+\textbf{A Representation} of $G$ is a mapping, $D$ of the elements of $G$ onto a set of linear operators with the following properties:
+\begin{axioms}
+\axiom{1.B.1} $D(e) = 1$, where 1 is the identity operator in the space on which the linear operators act.
+\axiom{1.B.2} $D(g_1)D(g_2) = D(g_1g_2)$, in other words the group multiplication law is mapped onto the natural multiplication in the linear space on which the linear operators act.
+\end{axioms}
+\end{definition}
+
+\section{Example - \texorpdfstring{$Z_3$}{Z3}}
+
+A group is \textbf{finite} if it has a finite number of elements. Otherwise it is \textbf{infinite}. The number of elements in a finite group $G$ is called the \textbf{order} of $G$. Here is a finite group of order 3.
+\begin{equation}
+\begin{array}{c||c|c|c|}
+\backslash & e & a & b\\ \hline\hline
+e & e & a & b\\ \hline
+a & a & b & e\\ \hline
+b & b & e & a\\ \hline
+\end{array}
+\eqn{1.2}
+\end{equation}
+
+This is $Z_3$, the cyclic group of order 3. Notice that every row and column of the multiplication table contains each element of the group exactly once. This must be the case because the inverse exists.
+
+\textbf{An Abelian group} in one in which the multiplication law is commutative
+\begin{equation}
+g_1g_2 = g_2g_1\,.
+\eqn{1.3}
+\end{equation}
+Evidently, $Z_3$ is Abelian.
+
+The following is a representation of $Z_3$
+\begin{equation}
+D(e) = 1\,,\quad D(a) = e^{2\pi i/3}\,,\quad D(b) = e^{4\pi i/3}
+\eqn{1.4}
+\end{equation}
+
+The \textbf{dimension} of a representation is the dimension of the space on which it acts --- the representation \er{1.4} is 1 dimensional.
+
+% Source PDF 23
+\origpage{4}%
+\section{The regular representation}
+
+Here's another representation of $Z_3$
+\begin{equation}
+\begin{gathered}
+D(e) = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\,,\quad
+D(a) = \begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\\
+D(b) = \begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}
+\end{gathered}
+\eqn{1.5}
+\end{equation}
+
+This representation was constructed directly from the multiplication table by the following trick. Take the group elements themselves to form an orthonormal basis for a vector space, $\ket{e}$, $\ket{a}$, and $\ket{b}$. Now define
+\begin{equation}
+D(g_1)\ket{g_2} = \ket{g_1g_2}
+\eqn{1.6}
+\end{equation}
+The reader should show that this is a representation. It is called the \textbf{regular} representation. Evidently, the dimension of the regular representation is the order of the group. The matrices of \er{1.5} are then constructed as follows.
+\begin{gather}
+\ket{e_1}\equiv\ket{e}\,,\quad \ket{e_2}\equiv\ket{a}\,,\quad \ket{e_3}\equiv\ket{b}
+\eqn{1.7}\\
+[D(g)]_{ij} = \me{e_i}{D(g)}{e_j}
+\eqn{1.8}
+\end{gather}
+
+The matrices are the \textbf{matrix elements} of the linear operators. \er{1.8} is a simple, but very general and very important way of going back and forth from operators to matrices. This works for any representation, not just the regular representation. We will use it constantly. The basic idea here is just the insertion of a complete set of intermediate states. The matrix corresponding to a product of operators is the matrix product of the matrices corresponding to the operators ---
+\begin{equation}
+\begin{gathered}
+[D(g_1g_2)]_{ij} = [D(g_1)D(g_2)]_{ij}\\
+= \me{e_i}{D(g_1)D(g_2)}{e_j}\\
+= \sum_k\me{e_i}{D(g_1)}{e_k}\,\me{e_k}{D(g_2)}{e_j}\\
+= \sum_k[D(g_1)]_{ik}[D(g_2)]_{kj}
+\end{gathered}
+\eqn{1.9}
+\end{equation}
+
+Note that the construction of the regular representation is completely general for any finite group. For any finite group, we can define a vector space in which the basis vectors are labeled by the group elements. Then \er{1.6} defines the regular representation. We will see the regular representation of various groups in this chapter.
+
+% Source PDF 24
+\origpage{5}%
+\section{Irreducible representations}
+
+What makes the idea of group representations so powerful is the fact that they live in linear spaces. And the wonderful thing about linear spaces is we are free to choose to represent the states in a more convenient way by making a linear transformation. As long as the transformation is invertible, the new states are just as good as the old. Such a transformation on the states produces a \textbf{similarity transformation} on the linear operators, so that we can always make a new representation of the form
+\begin{equation}
+D(g)\to D'(g) = S^{-1}D(g)S
+\eqn{1.10}
+\end{equation}
+Because of the form of the similarity transformation, the new set of operators has the same multiplication rules as the old one, so $D'$ is a representation if $D$ is. $D'$ and $D$ are said to be \textbf{equivalent} representations because they differ just by a trivial choice of basis.
+
+\textbf{Unitary} operators ($O$ such that $O^\dagger = O^{-1}$) are particularly important. A representation is unitary if all the $D(g)$s are unitary. Both the representations we have discussed so far are unitary. It will turn out that all representations of finite groups are equivalent to unitary representations (we'll prove this later - it is easy and neat).
+
+A representation is \textbf{reducible} if it has an \textbf{invariant subspace}, which means that the action of any $D(g)$ on any vector in the subspace is still in the subspace. In terms of a projection operator $P$ onto the subspace this condition can be written as
+\begin{equation}
+PD(g)P = D(g)P\ \forall g\in G
+\eqn{1.11}
+\end{equation}
+
+For example, the regular representation of $Z_3$ \er{1.5} has an invariant subspace projected on by
+\begin{equation}
+P = \frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}
+\eqn{1.12}
+\end{equation}
+because $D(g)P = P\ \forall g$. The restriction of the representation to the invariant subspace is itself a representation. In this case, it is the \textbf{trivial representation for which} $D(g) = 1$ (the trivial representation, $D(g) = 1$, is always a representation --- every group has one).
+
+A representation is \textbf{irreducible} if it is not reducible.
+
+A representation is \textbf{completely reducible} if it is equivalent to a representation
+% Source PDF 25
+\origpage{6}%
+whose matrix elements have the following form:
+\begin{equation}
+\begin{pmatrix}
+D_1(g) & 0 & \cdots\\
+0 & D_2(g) & \cdots\\
+\vdots & \vdots & \ddots
+\end{pmatrix}
+\eqn{1.13}
+\end{equation}
+where $D_j(g)$ is irreducible $\forall j$. This is called \textbf{block diagonal form.}
+
+A representation in block diagonal form is said to be the \textbf{direct sum} of the subrepresentations, $D_j(g)$,
+\begin{equation}
+D_1\oplus D_2\oplus\cdots
+\eqn{1.14}
+\end{equation}
+
+In transforming a representation to block diagonal form, we are decomposing the original representation into a direct sum of its irreducible components. Thus another way of defining complete reducibility is to say that \textbf{a completely reducible representation can be decomposed into a direct sum of irreducible representations.} This is an important idea. We will use it often.
+
+We will show later that any representation of a finite group is completely reducible. For example, for \er{1.5}, take
+\begin{equation}
+S = \frac13\begin{pmatrix}1&1&1\\1&\omega^2&\omega\\1&\omega&\omega^2\end{pmatrix}
+\eqn{1.15}
+\end{equation}
+where
+\begin{equation}
+\omega = e^{2\pi i/3}
+\eqn{1.16}
+\end{equation}
+then
+\begin{equation}
+\begin{gathered}
+D'(e) = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\qquad
+D'(a) = \begin{pmatrix}1&0&0\\0&\omega&0\\0&0&\omega^2\end{pmatrix}\\
+D'(b) = \begin{pmatrix}1&0&0\\0&\omega^2&0\\0&0&\omega\end{pmatrix}
+\end{gathered}
+\eqn{1.17}
+\end{equation}
+
+\section{Transformation groups}
+
+There is a natural multiplication law for transformations of a physical system. If $g_1$ and $g_2$ are two transformations, $g_1g_2$ means first do $g_2$ and then do $g_1$.
+% Source PDF 26
+\origpage{7}%
+Note that it is purely convention whether we define our composition law to be right to left, as we have done, or left to right. Either gives a perfectly consistent definition of a transformation group.
+
+If this transformation is a symmetry of a quantum mechanical system, then the transformation takes the Hilbert space into an equivalent one. Then for each group element $g$, there is a unitary operator $D(g)$ that maps the Hilbert space into an equivalent one. These unitary operators form a representation of the transformation group because the transformed quantum states represent the transformed physical system. Thus for any set of symmetries, there is a representation of the symmetry group on the Hilbert space --- we say that the Hilbert space transforms according to some representation of the group. Furthermore, because the transformed states have the same energy as the originals, $D(g)$ commutes with the Hamiltonian, $[D(g),H] = 0$. As we will see in more detail later, this means that we can always choose the energy eigenstates to transform like irreducible representations of the group. It is useful to think about this in a simple example.
+
+\section{Application: parity in quantum mechanics}
+
+Parity is the operation of reflection in a mirror. Reflecting twice gets you back to where you started. If $p$ is a group element representing the parity reflection, this means that $p^2 = e$. Thus this is a transformation that together with the identity transformation (that is, doing nothing) forms a very simple group, with the following multiplication law:
+\begin{equation}
+\begin{array}{c||c|c|}
+\backslash & e & p\\ \hline\hline
+e & e & p\\ \hline
+p & p & e\\ \hline
+\end{array}
+\eqn{1.18}
+\end{equation}
+This group is called $Z_2$. For this group there are only two irreducible representations, the trivial one in which $D(p) = 1$ and one in which $D(e) = 1$ and $D(p) = -1$. Any representation is completely reducible. In particular, that means that the Hilbert space of any parity invariant system can be decomposed into states that behave like irreducible representations, that is on which $D(p)$ is either 1 or $-1$. Furthermore, because $D(p)$ commutes with the Hamiltonian, $D(p)$ and $H$ can be simultaneously diagonalized. That is we can assign each energy eigenstate a definite value of $D(p)$. The energy eigenstates on which $D(p) = 1$ are said to transform according to the trivial representation. Those on which $D(p) = -1$ transform according to the other representation. This should be familiar from nonrelativistic quantum mechanics in one dimension. There you know that a particle in a potential that is
+% Source PDF 27
+\origpage{8}%
+symmetric about $x = 0$ has energy eigenfunctions that are either symmetric under $x\to -x$ (corresponding to the trivial representation), or antisymmetric (the representation with $D(p) = -1$).
+
+\section{Example: \texorpdfstring{$S_3$}{S3}}
+
+The \textbf{permutation group} (or \textbf{symmetric group}) on 3 objects, called $S_3$ where
+\begin{equation}
+\begin{gathered}
+a_1 = (1,2,3)\qquad a_2 = (3,2,1)\\
+a_3 = (1,2)\qquad a_4 = (2,3)\qquad a_5 = (3,1)
+\end{gathered}
+\eqn{1.19}
+\end{equation}
+The notation means that $a_1$ is a cyclic permutation of the things in positions 1, 2 and 3; $a_2$ is the inverse, anticyclic permutation; $a_3$ interchanges the objects in positions 1 and 2; and so on. The multiplication law is then determined by the transformation rule that $g_1g_2$ means first do $g_2$ and then do $g_1$. It is
+\begin{equation}
+\begin{array}{c||c|c|c|c|c|c|}
+\backslash & e & a_1 & a_2 & a_3 & a_4 & a_5\\ \hline\hline
+e & e & a_1 & a_2 & a_3 & a_4 & a_5\\ \hline
+a_1 & a_1 & a_2 & e & a_5 & a_3 & a_4\\ \hline
+a_2 & a_2 & e & a_1 & a_4 & a_5 & a_3\\ \hline
+a_3 & a_3 & a_4 & a_5 & e & a_1 & a_2\\ \hline
+a_4 & a_4 & a_5 & a_3 & a_2 & e & a_1\\ \hline
+a_5 & a_5 & a_3 & a_4 & a_1 & a_2 & e\\ \hline
+\end{array}
+\eqn{1.20}
+\end{equation}
+
+We could equally well define it to mean first do $g_1$ and then do $g_2$. These two rules define different multiplication tables, but they are related to one another by simple relabeling of the elements, so they give the same group. There is another possibility of confusion here between whether we are permuting the objects in positions 1, 2 and 3, or simply treating 1, 2 and 3 as names for the three objects. Again these two give different multiplication tables, but only up to trivial renamings. The first is a little more physical, so we will use that. The permutation group is an another example of a \textbf{transformation group} on a physical system.
+
+$S_3$ is \textbf{non-Abelian} because the group multiplication law is not commutative. We will see that it is the lack of commutativity that makes group theory so interesting.
+
+% Source PDF 28
+\origpage{9}%
+Here is a unitary irreducible representation of $S_3$
+\begin{equation}
+\begin{gathered}
+D(e) = \begin{pmatrix}1&0\\0&1\end{pmatrix}\,,\quad
+D(a_1) = \begin{pmatrix}-\frac12&-\frac{\sqrt3}2\\[.4ex] \frac{\sqrt3}2&-\frac12\end{pmatrix}\,,\\
+D(a_2) = \begin{pmatrix}-\frac12&\frac{\sqrt3}2\\[.4ex] -\frac{\sqrt3}2&-\frac12\end{pmatrix}\,,\quad
+D(a_3) = \begin{pmatrix}-1&0\\0&1\end{pmatrix}\,,\\
+D(a_4) = \begin{pmatrix}\frac12&\frac{\sqrt3}2\\[.4ex] \frac{\sqrt3}2&-\frac12\end{pmatrix}\,,\quad
+D(a_5) = \begin{pmatrix}\frac12&-\frac{\sqrt3}2\\[.4ex] -\frac{\sqrt3}2&-\frac12\end{pmatrix}
+\end{gathered}
+\eqn{1.21}
+\end{equation}
+
+The interesting thing is that the irreducible unitary representation is more than 1 dimensional. It is necessary that at least some of the representations of a non-Abelian group must be matrices rather than numbers. Only matrices can reproduce the non-Abelian multiplication law. Not all the operators in the representation can be diagonalized simultaneously. It is this that is responsible for a lot of the power of the theory of group representations.
+
+\section{Example: addition of integers}
+
+The integers form an infinite group under addition.
+\begin{equation}
+xy = x + y
+\eqn{1.22}
+\end{equation}
+This is rather unimaginatively called the additive group of the integers. Since this group is infinite, we can't write down the multiplication table, but the rule above specifies it completely.
+
+Here is a representation:
+\begin{equation}
+D(x) = \begin{pmatrix}1&x\\0&1\end{pmatrix}
+\eqn{1.23}
+\end{equation}
+This representation is reducible, but you can show that it is not completely reducible and it is not equivalent to a unitary representation. It is reducible because
+\begin{equation}
+D(x)P = P
+\eqn{1.24}
+\end{equation}
+where
+\begin{equation}
+P = \begin{pmatrix}1&0\\0&0\end{pmatrix}
+\eqn{1.25}
+\end{equation}
+However,
+\begin{equation}
+D(x)(I-P)\neq(I-P)
+\eqn{1.26}
+\end{equation}
+so it is not completely reducible.
+
+% Source PDF 29
+\origpage{10}%
+The additive group of the integers is infinite, because, obviously, there are an infinite number of integers. For a finite group, all reducible representations are completely reducible, because all representations are equivalent to unitary representations.
+
+\section{Useful theorems}
+
+\begin{thm}{1.1}
+Every representation of a finite group is equivalent to a unitary representation.
+\end{thm}
+
+\Proof Suppose $D(g)$ is a representation of a finite group $G$. Construct the operator
+\begin{equation}
+S = \sum_{g\in G}D(g)^\dagger D(g)
+\eqn{1.27}
+\end{equation}
+$S$ is hermitian and positive semidefinite. Thus it can be diagonalized and its eigenvalues are non-negative:
+\begin{equation}
+S = U^{-1}dU
+\eqn{1.28}
+\end{equation}
+where $d$ is diagonal
+\begin{equation}
+d = \begin{pmatrix}d_1&0&\cdots\\0&d_2&\cdots\\\vdots&\vdots&\ddots\end{pmatrix}
+\eqn{1.29}
+\end{equation}
+where $d_j\geq0\ \forall j$. Because of the group property, all of the $d_j$s are actually positive. Proof --- suppose one of the $d_j$s is zero. Then there is a vector $\lambda$ such that $S\lambda = 0$. But then
+\begin{equation}
+\lambda^\dagger S\lambda = 0 = \sum_{g\in G}||D(g)\lambda||^2\,.
+\eqn{1.30}
+\end{equation}
+Thus $D(g)\lambda$ must vanish for all $g$, which is impossible, since $D(e) = 1$. Therefore, we can construct a square-root of $S$ that is hermitian and invertible
+\begin{equation}
+X = S^{1/2}\equiv U^{-1}\begin{pmatrix}\sqrt{d_1}&0&\cdots\\0&\sqrt{d_2}&\cdots\\\vdots&\vdots&\ddots\end{pmatrix}U
+\eqn{1.31}
+\end{equation}
+$X$ is invertible, because none of the $d_j$s are zero. We can now define
+\begin{equation}
+D'(g) = X\,D(g)\,X^{-1}
+\eqn{1.32}
+\end{equation}
+% Source PDF 30
+\origpage{11}%
+Now, somewhat amazingly, this representation is unitary!
+\begin{equation}
+D'(g)^\dagger D'(g) = X^{-1}D(g)^\dagger SD(g)X^{-1}
+\eqn{1.33}
+\end{equation}
+but
+\begin{equation}
+\begin{gathered}
+D(g)^\dagger SD(g) = D(g)^\dagger\left(\sum_{h\in G}D(h)^\dagger D(h)\right)D(g)\\
+= \sum_{h\in G}D(hg)^\dagger D(hg)\\
+= \sum_{h\in G}D(h)^\dagger D(h) = S = X^2
+\end{gathered}
+\eqn{1.34}
+\end{equation}
+where the last line follows because $hg$ runs over all elements of $G$ when $h$ does. QED.
+
+We saw in the representation \er{1.23} of the additive group of the integers an example of a reducible but not completely reducible representation. The way it works is that there is a $P$ that projects onto an invariant subspace, but $(1-P)$ does not. This is impossible for a unitary representation, and thus representations of finite groups are always completely reducible. Let's prove it.
+
+\begin{thm}{1.2}
+Every representation of a finite group is completely reducible.
+\end{thm}
+
+\Proof By the previous theorem, it is sufficient to consider unitary representations. If the representation is irreducible, we are finished because it is already in block diagonal form. If it is reducible, then $\exists$ a projector $P$ such that $PD(g)P = D(g)P\ \forall g\in G$. This is the condition that $P$ be an invariant subspace. Taking the adjoint gives $PD(g)^\dagger P = PD(g)^\dagger\ \forall g\in G$. But because $D(g)$ is unitary, $D(g)^\dagger = D(g)^{-1} = D(g^{-1})$ and thus since $g^{-1}$ runs over all $G$ when $g$ does, $PD(g)P = PD(g)\ \forall g\in G$. But this implies that $(1-P)D(g)(1-P) = D(g)(1-P)\ \forall g\in G$ and thus $1-P$ projects onto an invariant subspace. Thus we can keep going by induction and eventually completely reduce the representation.
+
+\section{Subgroups}
+
+A group $H$ whose elements are all elements of a group $G$ is called a \textbf{subgroup} of $G$. The identity, and the group $G$ are \textbf{trivial subgroups} of $G$. But many groups have \textbf{nontrivial subgroups} (which just means some subgroup other than $G$ or $e$) as well. For example, the permutation group, $S_3$, has a $Z_3$ subgroup formed by the elements $\{e,a_1,a_2\}$.
+
+% Source PDF 31
+\origpage{12}%
+We can use a subgroup to divide up the elements of the group into subsets called cosets. A \textbf{right-coset of the subgroup $\bm{H}$ in the group $\bm{G}$} is a set of elements formed by the action of the elements of $H$ on the left on a given element of $G$, that is all elements of the form $Hg$ for some fixed $g$. You can define left-cosets as well.
+
+For example, $\{a_3,a_4,a_5\}$ is a coset of $Z_3$ in $S_3$ in \er{1.20} above. The number of elements in each coset is the order of $H$. Every element of $G$ must belong to one and only one coset. Thus for finite groups, the order of a subgroup $H$ must be a factor of order of $G$. It is also sometimes useful to think about the \textbf{coset-space,} $G/H$ defined by regarding each coset as a single element of the space.
+
+A subgroup $H$ of $G$ is called an \textbf{invariant} or \textbf{normal subgroup} if for every $g\in G$
+\begin{equation}
+gH = Hg
+\eqn{1.35}
+\end{equation}
+which is (we hope) an obvious short-hand for the following: for every $g\in G$ and $h_1\in H$ there exists an $h_2\in H$ such that $h_1g = gh_2$, or $gh_2g^{-1} = h_1$. The trivial subgroups $e$ and $G$ are invariant for any group. It is less obvious but also true of the subgroup $Z_3$ of $S_3$ in \er{1.20} (you can see this by direct computation or notice that the elements of $Z_3$ are those permutations that involve an even number of interchanges). However, the set $\{e,a_4\}$ is a subgroup of $G$ which is not invariant. $a_5\{e,a_4\} = \{a_5,a_1\}$ while $\{e,a_4\}a_5 = \{a_5,a_2\}$.
+
+If $H$ is invariant, then we can regard the coset space as a group. The multiplication law in $G$ gives the natural multiplication law on the cosets, $Hg$:
+\begin{equation}
+(Hg_1)(Hg_2) = (Hg_1Hg_1^{-1})(g_1g_2)
+\eqn{1.36}
+\end{equation}
+But if $H$ is invariant $Hg_1Hg_1^{-1} = H$, so the product of elements in two cosets is in the coset represented by the product of the elements. In this case, the coset space, $G/H$, is called the \textbf{factor group of $\bm{G}$ by $\bm{H}$.}
+
+What is the factor group $S_3/Z_3$? The answer is $Z_2$.
+
+The \textbf{center} of a group $G$ is the set of all elements of $G$ that commute with all elements of $G$. The center is always an Abelian, invariant subgroup of $G$. However, it may be trivial, consisting only of the identity, or of the whole group.
+
+There is one other concept, related to the idea of an invariant subgroup, that will be useful. Notice that the condition for a subgroup to be invariant can be rewritten as
+\begin{equation}
+gHg^{-1} = H\ \forall g\in G
+\eqn{1.37}
+\end{equation}
+% Source PDF 32
+\origpage{13}%
+This suggests that we consider sets rather than subgroups satisfying same condition.
+\begin{equation}
+g^{-1}Sg = S\ \forall g\in G
+\eqn{1.38}
+\end{equation}
+Such sets are called conjugacy classes. We will see later that there is a one-to-one correspondence between them and irreducible representations. A subgroup that is a union of conjugacy classes is invariant.
+
+\textbf{Example ---}
+
+The conjugacy classes of $S_3$ are $\{e\}$, $\{a_1,a_2\}$ and $\{a_3,a_4,a_5\}$.
+
+The mapping
+\begin{equation}
+G\to gGg^{-1}
+\eqn{1.39}
+\end{equation}
+for a fixed $g$ is also interesting. It is called an \textbf{inner automorphism}. An \textbf{isomorphism} is a one-to-one mapping of one group onto another that preserves the multiplication law. An \textbf{automorphism} is a one-to-one mapping of a group onto itself that preserves the multiplication law. It is easy to see that \er{1.39} is an automorphism. Because $g^{-1}g_1g\,g^{-1}g_2g = g^{-1}g_1g_2g$, it preserves the multiplication law. Since $g^{-1}g_1g = g^{-1}g_2g\Rightarrow g_1 = g_2$, it is one to one. An automorphism of the form \er{1.39} where $g$ is a group element is called an \textbf{inner automorphism}). An \textbf{outer automorphism} is one that cannot be written as $g^{-1}Gg$ for any group element $g$.
+
+\section{Schur's lemma}
+
+\begin{thm}{1.3}
+If $D_1(g)A = AD_2(g)\ \forall g\in G$ where $D_1$ and $D_2$ are inequivalent, irreducible representations, then $A = 0$.
+\end{thm}
+
+\Proof This is part of \textbf{Schur's lemma}. First suppose that there is a vector $\ket{\mu}$ such that $A\ket{\mu} = 0$. Then there is a non-zero projector, $P$, onto the subspace that annihilates $A$ on the right. But this subspace is invariant with respect to the representation $D_2$, because
+\begin{equation}
+AD_2(g)P = D_1(g)AP = 0\ \forall g\in G
+\eqn{1.40}
+\end{equation}
+
+But because $D_2$ is irreducible, $P$ must project onto the whole space, and $A$ must vanish. If $A$ annihilates one state, it must annihilate them all. A similar argument shows that $A$ vanishes if there is a $\bra{\nu}$ which annihilates $A$. If no vector annihilates $A$ on either side, then it must be an invertible square matrix. It must be square, because, for example, if the number of rows were larger than the number of columns, then the rows could not be a complete set of states, and there would be a vector that annihilates $A$ on the
+% Source PDF 33
+\origpage{14}%
+right. A square matrix is invertible unless its determinant vanishes. But if the determinant vanishes, then the set of homogeneous linear equations
+\begin{equation}
+A\ket{\mu} = 0
+\eqn{1.41}
+\end{equation}
+has a nontrivial solution, which again means that there is a vector that annihilates $A$. But if $A$ is square and invertible, then
+\begin{equation}
+A^{-1}D_1(g)A = D_2(g)\ \forall g\in G
+\eqn{1.42}
+\end{equation}
+so $D_1$ and $D_2$ are equivalent, contrary to assumption. QED.
+
+The more important half of Schur's lemma applies to the situation where $D_1$ and $D_2$ above are equivalent representations. In this case, we might as well take $D_1 = D_2 = D$, because we can do so by a simple change of basis. The other half of Schur's lemma is the following.
+
+\begin{thm}{1.4}
+If $D(g)A = AD(g)\ \forall g\in G$ where $D$ is a finite dimensional irreducible representation, then $A\propto I$.
+\end{thm}
+
+\noindent In words, if a matrix commutes with all the elements of a finite dimensional irreducible representation, it is proportional to the identity.
+
+\Proof Note that here the restriction to a finite dimensional representation is important. We use the fact that any finite dimensional matrix has at least one eigenvalue, because the characteristic equation $\det(A-\lambda I) = 0$ has at least one root, and then we can solve the homogeneous linear equations for the components of the eigenvector $\ket{\mu}$. But then $D(g)(A-\lambda I) = (A-\lambda I)D(g)\ \forall g\in G$ and $(A-\lambda I)\ket{\mu} = 0$. Thus the same argument we used in the proof of the previous theorem implies $(A-\lambda I) = 0$. QED.
+
+A consequence of Schur's lemma is that the form of the basis states of an irreducible representation are essentially unique. We can rewrite theorem~\tr{1.4} as the statement
+\begin{equation}
+A^{-1}D(g)A = D(g)\ \forall g\in G\Rightarrow A\propto I
+\eqn{1.43}
+\end{equation}
+for any irreducible representation $D$. This means once the form of $D$ is fixed, there is no further freedom to make nontrivial similarity transformations on the states. The only unitary transformation you can make is to multiply all the states by the same phase factor.
+
+In quantum mechanics, Schur's lemma has very strong consequences for the matrix elements of any operator, $O$, corresponding to an observable that is invariant under the symmetry transformations. This is because the matrix elements $\me{a,j,x}{O}{b,k,y}$ behave like the $A$ operator in \er{1.40}. To see this,
+% Source PDF 34
+\origpage{15}%
+let's consider the complete reduction of the Hilbert space in more detail. The symmetry group gets mapped into a unitary representation
+\begin{equation}
+g\to D(g)\ \forall g\in G
+\eqn{1.44}
+\end{equation}
+where $D$ is the (in general very reducible) unitary representation of $G$ that acts on the entire Hilbert space of the quantum mechanical system. But if the representation is completely reducible, we know that we can choose a basis in which $D$ has block diagonal form with each block corresponding to some unitary irreducible representation of $G$. We can write the orthonormal basis states as
+\begin{equation}
+\ket{a,j,x}
+\eqn{1.45}
+\end{equation}
+satisfying
+\begin{equation}
+\langle a,j,x\mid b,k,y\rangle = \delta_{ab}\,\delta_{jk}\,\delta_{xy}
+\eqn{1.46}
+\end{equation}
+where $a$ labels the irreducible representation, $j = 1$ to $n_a$ labels the state within the representation, and $x$ represents whatever other physical parameters there are.
+
+Implicit in this treatment is an important assumption that we will almost always make without talking about it. We assume that have chosen a basis in which all occurences of each irreducible representation $a$, is described by the same set of unitary representation matrices, $D_a(g)$. In other words, for each irreducible representation, we choose a canonical form, and use it exclusively
+
+In this special basis, the matrix elements of $D(g)$ are
+\begin{equation}
+\bra{a,j,x}\,D(g)\,\ket{b,k,y} = \delta_{ab}\,\delta_{xy}\,[D_a(g)]_{jk}
+\eqn{1.47}
+\end{equation}
+This is just a rewriting of \er{1.13} with explicit indices rather than as a matrix. We can now check that our treatment makes sense by writing the representation $D$ in this basis by inserting a complete set of intermediate states on both sides:
+\begin{equation}
+I = \sum_{a,j,x}\ket{a,j,x}\bra{a,j,x}
+\eqn{1.48}
+\end{equation}
+Then we can write
+\begin{equation}
+\begin{gathered}
+D(g) = \sum_{a,j,x}\ket{a,j,x}\bra{a,j,x}\,D(g)\,\sum_{b,k,y}\ket{b,k,y}\bra{b,k,y}\\
+= \sum_{\substack{a,j,x\\b,k,y}}\ket{a,j,x}\,\delta_{ab}\,\delta_{xy}\,[D_a(g)]_{jk}\,\bra{b,k,y}\\
+= \sum_{a,j,k,x}\ket{a,j,x}\,[D_a(g)]_{jk}\,\bra{a,k,x}
+\end{gathered}
+\eqn{1.49}
+\end{equation}
+% Source PDF 35
+\origpage{16}%
+This is another way of writing a representation that is in block diagonal form. Note that if a particular irreducible representation appears only once in $D$, then we don't actually need the $x$ variable to label its states. But typically, in the full quantum mechanical Hilbert space, each irreducible representation will appear many times, and then the physical $x$ variable distinguish states that have the same symmetry properties, but different physics. The important fact, however, is that the dependence on the physics in \er{1.47} is rather trivial --- only that the states are orthonormal --- all the group theory is independent of $x$ and $y$.
+
+Under the symmetry transformation, since the states transform like
+\begin{equation}
+\ket{\mu}\to D(g)\,\ket{\mu}\qquad \bra{\mu}\to\bra{\mu}\,D(g)^\dagger
+\eqn{1.50}
+\end{equation}
+operators transform like
+\begin{equation}
+O\to D(g)\,O\,D(g)^\dagger
+\eqn{1.51}
+\end{equation}
+in order that all matrix element remain unchanged. Thus an invariant observable satisfies
+\begin{equation}
+O\to D(g)\,O\,D(g)^\dagger = O
+\eqn{1.52}
+\end{equation}
+which implies that $O$ commutes with $D(g)$
+\begin{equation}
+[O,D(g)] = 0\ \forall g\in G\,.
+\eqn{1.53}
+\end{equation}
+Then we can constrain the matrix element
+\begin{equation}
+\me{a,j,x}{O}{b,k,y}
+\eqn{1.54}
+\end{equation}
+by arguing as follows:
+\begin{equation}
+\begin{gathered}
+0 = \me{a,j,x}{[O,D(g)]}{b,k,y}\\
+= \sum_{k'}\me{a,j,x}{O}{b,k',y}\me{b,k',y}{D(g)}{b,k,y}\\
+- \sum_{j'}\me{a,j,x}{D(g)}{a,j',x}\me{a,j',x}{O}{b,k,y}
+\end{gathered}
+\eqn{1.55}
+\end{equation}
+Now we use \er{1.47}, which exhibits the fact that the matrix elements of $D(g)$ have only trivial dependence on the physics, to write
+\begin{equation}
+\begin{gathered}
+0 = \me{a,j,x}{[O,D(g)]}{b,k,y}\\
+= \sum_{k'}\me{a,j,x}{O}{b,k',y}[D_b(g)]_{k'k}\\
+- \sum_{j'}[D_a(g)]_{jj'}\me{a,j',x}{O}{b,k,y}
+\end{gathered}
+\eqn{1.56}
+\end{equation}
+% Source PDF 36
+\origpage{17}%
+Thus the matrix element \er{1.54} satisfies the hypotheses of Schur's lemma. It must vanish if $a\neq b$. It must be proportional to the identity (in indices, that is $\delta_{jk}$) for $a = b$. However, the symmetry doesn't tell us anything about the dependence on the physical parameters, $x$ and $y$. Thus we can write
+\begin{equation}
+\me{a,j,x}{O}{b,k,y} = f_a(x,y)\,\delta_{ab}\,\delta_{jk}
+\eqn{1.57}
+\end{equation}
+The importance of this is that the physics is all contained in the function $f_a(x,y)$ --- all the dependence on the group theory labels is completely fixed by the symmetry. As we will see, this can be very powerful. This is a simple example of the Wigner-Eckart theorem, which we will discuss in much more generality later.
+
+\section{* Orthogonality relations}
+
+The same kind of summation over the group elements that we used in the proof of theorem~\tr{1.1}, can be used together with Schur's lemma to show some more remarkable properties of the irreducible representations. Consider the following linear operator (written as a ``dyadic'')
+\begin{equation}
+A^{ab}_{j\ell}\equiv\sum_{g\in G}D_a(g^{-1})\ket{a,j}\bra{b,\ell}D_b(g)
+\eqn{1.58}
+\end{equation}
+where $D_a$ and $D_b$ are finite dimensional irreducible representations of $G$. Now look at
+\begin{gather}
+D_a(g_1)A^{ab}_{j\ell} = \sum_{g\in G}D_a(g_1)D_a(g^{-1})\ket{a,j}\bra{b,\ell}D_b(g)
+\eqn{1.59}\\
+= \sum_{g\in G}D_a(g_1g^{-1})\ket{a,j}\bra{b,\ell}D_b(g)
+\eqn{1.60}\\
+= \sum_{g\in G}D_a((gg_1^{-1})^{-1})\ket{a,j}\bra{b,\ell}D_b(g)
+\eqn{1.61}
+\end{gather}
+Now let $g' = gg_1^{-1}$
+\begin{gather}
+= \sum_{g'\in G}D_a(g'^{-1})\ket{a,j}\bra{b,\ell}D_b(g'g_1)
+\eqn{1.62}\\
+= \sum_{g'\in G}D_a(g'^{-1})\ket{a,j}\bra{b,\ell}D_b(g')D_b(g_1) = A^{ab}_{j\ell}D_b(g_1)
+\eqn{1.63}
+\end{gather}
+
+% Source PDF 37
+\origpage{18}%
+Now Schur's lemma (theorems \tr{1.3} and \tr{1.4}) implies $A^{ab}_{j\ell} = 0$ if $D_a$ and $D_b$ are different, and further that if they are the same (remember that we have chosen a canonical form for each representation so equivalent representations are written in exactly the same way) $A^{ab}_{j\ell}\propto I$. Thus we can write
+\begin{equation}
+A^{ab}_{j\ell}\equiv\sum_{g\in G}D_a(g^{-1})\ket{a,j}\bra{b,\ell}D_b(g) = \delta_{ab}\,\lambda^a_{j\ell}\,I
+\eqn{1.64}
+\end{equation}
+To compute $\lambda^a_{j\ell}$, compute the trace of $A^{ab}_{j\ell}$ (in the Hilbert space, not the indices) in two different ways. We can write
+\begin{equation}
+\Tr A^{ab}_{j\ell} = \delta_{ab}\,\Tr\left(\lambda^a_{j\ell}\,I\right) = \delta_{ab}\,\lambda^a_{j\ell}\,\Tr I = \delta_{ab}\,\lambda^a_{j\ell}\,n_a
+\eqn{1.65}
+\end{equation}
+where $n_a$ is the dimension of $D_a$. But we can also use the cyclic property of the trace and the fact that $A^{ab}_{jk}\propto\delta_{ab}$ to write
+\begin{equation}
+\Tr A^{ab}_{j\ell} = \delta_{ab}\sum_{g\in G}\me{a,\ell}{D_a(g)D_a(g^{-1})}{a,j} = N\,\delta_{ab}\,\delta_{j\ell}
+\eqn{1.66}
+\end{equation}
+where $N$ is the order of the group. Thus $\lambda^a_{j\ell} = N\delta_{j\ell}/n_a$ and we have shown
+\begin{equation}
+\sum_{g\in G}D_a(g^{-1})\ket{a,j}\bra{b,\ell}D_b(g) = \frac{N}{n_a}\,\delta_{ab}\,\delta_{j\ell}I
+\eqn{1.67}
+\end{equation}
+Taking the matrix elements of these relations yields orthogonality relations for the matrix elements of irreducible representations.
+\begin{equation}
+\sum_{g\in G}\frac{n_a}{N}[D_a(g^{-1})]_{kj}[D_b(g)]_{\ell m} = \delta_{ab}\delta_{j\ell}\delta_{km}
+\eqn{1.68}
+\end{equation}
+
+For unitary irreducible representations, we can write
+\begin{equation}
+\sum_{g\in G}\frac{n_a}{N}[D_a(g)]^*_{jk}[D_b(g)]_{\ell m} = \delta_{ab}\delta_{j\ell}\delta_{km}
+\eqn{1.69}
+\end{equation}
+so that with proper normalization, the matrix elements of the inequivalent unitary irreducible representations
+\begin{equation}
+\sqrt{\frac{n_a}{N}}[D_a(g)]_{jk}
+\eqn{1.70}
+\end{equation}
+are orthonormal functions of the group elements, $g$. Because the matrix elements are orthonormal, they must be linearly independent. We can also show
+% Source PDF 38
+\origpage{19}%
+that they are a complete set of functions of $g$, in the sense that an arbitrary function of $g$ can be expanded in them. An arbitrary function of $g$ can be written in terms of a bra vector in the space on which the regular representation acts:
+\begin{equation}
+F(g) = \braket{F}{g} = \me{F}{D_R(g)}{e}
+\eqn{1.71}
+\end{equation}
+where
+\begin{equation}
+\bra{F} = \sum_{g'\in G}F(g')\bra{g'}
+\eqn{1.72}
+\end{equation}
+and $D_R$ is the regular representation. Thus an arbitrary $F(g)$ can be written as a linear combination of the matrix elements of the regular representation.
+\begin{equation}
+F(g) = \sum_{g'\in G}F(g')\me{g'}{D_R(g)}{e} = \sum_{g'\in G}F(g')[D_R(g)]_{g'e}
+\eqn{1.73}
+\end{equation}
+But since $D_R$ is completely reducible, this can be rewritten as a linear combination of the matrix elements of the irreducible representations. Note that while this shows that the matrix elements of the inequivalent irreducible representations are complete, it doesn't tell us how to actually find what they are. The orthogonality relations are the same. They are useful only once we actually know explicitly what the representation look like. Putting these results together, we have proved
+
+\begin{thm}{1.5}
+The matrix elements of the unitary, irreducible representations of $G$ are a complete orthonormal set for the vector space of the regular representation, or alternatively, for functions of $g\in G$.
+\end{thm}
+
+An immediate corollary is a result that is rather amazing:
+\begin{equation}
+N = \sum_i n_i^2
+\eqn{1.74}
+\end{equation}
+--- the order of the group $N$ is the sum of the squares of the dimensions of the irreducible representations $n_i$ just because this is the number of components of the matrix elements of the irreducible representations. You can check that this works for all the examples we have seen.
+
+\noindent\textbf{Example:}\enspace Fourier series --- cyclic group $Z_N$ with elements $a_j$ for $j = 0$ to $N-1$ (with $a_0 = e$)
+\begin{equation}
+a_ja_k = a_{(j+k)\bmod N}
+\eqn{1.75}
+\end{equation}
+
+The irreducible representations of $Z_N$ are
+\begin{equation}
+D_n(a_j) = e^{2\pi inj/N}
+\eqn{1.76}
+\end{equation}
+% Source PDF 39
+\origpage{20}%
+all 1-dimensional.\fn{We will prove below that Abelian finite groups have only 1-dimensional irreducible representations.} Thus \er{1.69} gives
+\begin{equation}
+\frac1N\sum_{j=0}^{N-1}e^{-2\pi in'j/N}e^{2\pi inj/N} = \delta_{n'n}
+\eqn{1.77}
+\end{equation}
+which is the fundamental relation for Fourier series.
+
+\section{Characters}
+
+The characters $\chi_D(g)$ of a group representation $D$ are the traces of the linear operators of the representation or their matrix elements:
+\begin{equation}
+\chi_D(g)\equiv\Tr D(g) = \sum_i[D(g)]_{ii}
+\eqn{1.78}
+\end{equation}
+The advantage of the characters is that because of the cyclic property of the trace $\Tr(AB) = \Tr(BA)$, they are unchanged by similarity transformations, thus all equivalent representations have the same characters. The characters are also different for each inequivalent irreducible representation, $D_a$ --- in fact, they are orthonormal up to an overall factor of $N$ --- to see this just sum \er{1.69} over $j = k$ and $\ell = m$
+\[
+\sum_{\substack{g\in G\\j=k\\\ell=m}}\frac1N[D_a(g)]^*_{jk}[D_b(g)]_{\ell m} = \sum_{\substack{j=k\\\ell=m}}\frac1{n_a}\delta_{ab}\delta_{j\ell}\delta_{km} = \delta_{ab}
+\]
+or
+\begin{equation}
+\frac1N\sum_{g\in G}\chi_{D_a}(g)^*\chi_{D_b}(g) = \delta_{ab}
+\eqn{1.79}
+\end{equation}
+Since the characters of different irreducible representations are orthogonal, they are different.
+
+The characters are constant on conjugacy classes because
+\begin{equation}
+\Tr D(g^{-1}g_1g) = \Tr(D(g^{-1})\,D(g_1)\,D(g)) = \Tr D(g_1)
+\eqn{1.80}
+\end{equation}
+It is less obvious, but also true that the characters are a complete basis for functions that are constant on the conjugacy classes and we can see this by explicit calculation. Suppose that $F(g_1)$ is such a function. We already know
+% Source PDF 40
+\origpage{21}%
+that $F(g_1)$ can be expanded in terms of the matrix elements of the irreducible representations ---
+\begin{equation}
+F(g_1) = \sum_{a,j,k}c^a_{jk}[D_a(g_1)]_{jk}
+\eqn{1.81}
+\end{equation}
+but since $F$ is constant on conjugacy classes, we can write it as
+\begin{equation}
+F(g_1) = \frac1N\sum_{g\in G}F(g^{-1}g_1g) = \frac1N\sum_{a,j,k}c^a_{jk}[D_a(g^{-1}g_1g)]_{jk}
+\eqn{1.82}
+\end{equation}
+and thus
+\begin{equation}
+F(g_1) = \frac1N\sum_{\substack{a,j,k\\g,\ell,m}}c^a_{jk}[D_a(g^{-1})]_{j\ell}[D_a(g_1)]_{\ell m}[D_a(g)]_{mk}
+\eqn{1.83}
+\end{equation}
+But now we can do the sum over $g$ explicitly using the orthogonality relation, \er{1.68}.
+\begin{equation}
+F(g_1) = \sum_{\substack{a,j,k\\\ell,m}}\frac1{n_a}c^a_{jk}[D_a(g_1)]_{\ell m}\delta_{jk}\delta_{\ell m}
+\eqn{1.84}
+\end{equation}
+or
+\begin{equation}
+F(g_1) = \sum_{a,j,\ell}\frac1{n_a}c^a_{jj}[D_a(g_1)]_{\ell\ell} = \sum_{a,j}\frac1{n_a}c^a_{jj}\chi_a(g_1)
+\eqn{1.85}
+\end{equation}
+This was straightforward to get from the orthogonality relation, but it has an important consequence. The characters, $\chi_a(g)$, of the independent irreducible representations form a complete, orthonormal basis set for the functions that are constant on conjugacy classes. Thus the number of irreducible representations is equal to the number of conjugacy classes. We will use this frequently.
+
+This also implies that there is an orthogonality condition for a sum over representations. To see this, label the conjugacy classes by an integer $\alpha$, and let $k_\alpha$ be the number of elements in the conjugacy class. Then define the matrix $V$ with matrix elements
+\begin{equation}
+V_{\alpha a} = \sqrt{\frac{k_\alpha}{N}}\;\chi_{D_a}(g_\alpha)
+\eqn{1.86}
+\end{equation}
+where $g_\alpha$ is the conjugacy class $\alpha$. Then the orthogonality relation \er{1.79} can be written as $V^\dagger V = 1$. But $V$ is a square matrix, so it is unitary, and thus we also have $VV^\dagger = 1$, or
+\begin{equation}
+\sum_a\chi_{D_a}(g_\alpha)^*\chi_{D_a}(g_\beta) = \frac{N}{k_\alpha}\delta_{\alpha\beta}
+\eqn{1.87}
+\end{equation}
+
+% Source PDF 41
+\origpage{22}%
+\noindent\textbf{Consequences:} Let $D$ be any representation (not necessarily irreducible). In its completely reduced form, it will contain each of the irreducible representations some integer number of times, $m_a$. We can compute $m_a$ simply by using the orthogonality relation for the characters \er{1.79}
+\begin{equation}
+\frac1N\sum_{g\in G}\chi_{D_a}(g)^*\chi_D(g) = m^D_a
+\eqn{1.88}
+\end{equation}
+The point is that $D$ is a direct sum
+\begin{equation}
+\sum_a\overbrace{D_a\oplus\cdots\oplus D_a}^{m^D_a\text{ times}}
+\eqn{1.89}
+\end{equation}
+For example, consider the regular representation. It's characters are
+\begin{equation}
+\chi_R(e) = N\quad \chi_R(g) = 0\text{ for }g\neq e
+\eqn{1.90}
+\end{equation}
+Thus
+\begin{equation}
+m^R_a = \chi_a(e) = n_a
+\eqn{1.91}
+\end{equation}
+Each irreducible representation appears in the regular representation a number of times equal to its dimension. Note that this is consistent with \er{1.74}. Note also that $m_a$ is uniquely determined, independent of the basis.
+
+\noindent\textbf{Example:}\enspace Back to $S_3$ once more. Let's determine the characters without thinking about the 2-dimensional representation explicitly, but knowing the conjugacy classes, $\{e\}$, $\{a_1,a_2\}$ and $\{a_3,a_4,a_5\}$. It is easiest to start with the one representation we know every group has --- the trivial representation, $D_0$ for which $D_0(g) = 1$ for all $g$. This representation has characters $\chi_0(g) = 1$. Note that this is properly normalized. It follows from the condition $\sum n_a^2 = N$ that the other two representations have dimensions 1 and 2. It is almost equally easy to write down the characters for the other 1-dimensional representation. In general, when there is an invariant subgroup $H$ of $G$, there are representations of $G$ that are constant on $H$, forming a representation of the factor group, $G/H$. In this case, the factor group is $Z_2$, with nontrivial representation 1 for $H = \{e,a_1,a_2\}$ and $-1$ for $\{a_3,a_4,a_5\}$. We know that for the 2 dimensional representation, $\chi_3(e) = n_3 = 2$, thus so far the character table looks like
+\begin{equation}
+\begin{classtable}
+0 & 1 & 1 & 1\\ \hline
+1 & 1 & 1 & -1\\ \hline
+2 & 2 & ? & ?\\ \hline
+\end{classtable}
+\eqn{1.92}
+\end{equation}
+
+% Source PDF 42
+\origpage{23}%
+But then we can fill in the last two entries using orthogonality. We could actually have just used orthogonality without even knowing about the second representation, but using the $Z_2$ makes the algebra trivial.
+\begin{equation}
+\begin{classtable}
+0 & 1 & 1 & 1\\ \hline
+1 & 1 & 1 & -1\\ \hline
+2 & 2 & -1 & 0\\ \hline
+\end{classtable}
+\eqn{1.93}
+\end{equation}
+
+We can use the characters not just to find out how many irreducible representations appear in a particular reducible one, but actually to explicitly decompose the reducible representation into its irreducible components. It is easy to see that if $D$ is an arbitrary representation, the sum
+\begin{equation}
+P_a = \frac{n_a}N\sum_{g\in G}\chi_{D_a}(g)^*D(g)
+\eqn{1.94}
+\end{equation}
+is a projection operator onto the subspace that transforms under the representation $a$. To see this, note that if we set $j = k$ and sum in the orthogonality relation \er{1.69}, we find
+\begin{equation}
+\frac{n_a}N\sum_{g\in G}\chi_{D_a}(g)^*[D_b(g)]_{\ell m} = \delta_{ab}\delta_{\ell m}
+\eqn{1.95}
+\end{equation}
+Thus when $D$ is written in block diagonal form, the sum in \er{1.95} gives 1 on the subspaces that transform like $D_a$ and 0 on all the rest --- thus it is the projection operator as promised. The point, however, is that \er{1.94} gives us the projection operator in the original basis. We did not have to know how to transform to block diagonal form. An example may help to clarify this.
+
+\noindent\textbf{Example --- $\bm{S_3}$ again}
+
+Here's a three dimensional representation of $S_3$
+\begin{equation}
+\begin{gathered}
+D_3(e) = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}\,,\quad
+D_3(a_1) = \begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\\
+D_3(a_2) = \begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\,,\quad
+D_3(a_3) = \begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\\
+D_3(a_4) = \begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\,,\quad
+D_3(a_5) = \begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}
+\end{gathered}
+\eqn{1.96}
+\end{equation}
+
+% Source PDF 43
+\origpage{24}%
+More precisely, as usual when we write down a set of matrices to represent linear operators, these are matrices which have the same \textbf{matrix elements ---} that is
+\begin{equation}
+[D_3(g)]_{jk} = \me{j}{D_3}{k}
+\eqn{1.97}
+\end{equation}
+One could use a different symbol to represent the operators and the matrices, but its always easy to figure out which is which from the context. The important point is that the way this acts on the states, $\ket{j}$ is by matrix multiplication \textbf{on the right}, because we can insert a complete set of intermediate states
+\begin{equation}
+D_3(g)\ket{j} = \sum_k\ket{k}\me{k}{D_3(g)}{j} = \sum_k\ket{k}[D_3(g)]_{kj}
+\eqn{1.98}
+\end{equation}
+
+This particular representation is an important one because it is the defining representation for the group --- it actually implements the permutations on the states. For example
+\begin{equation}
+\begin{gathered}
+D_3(a_1)\ket{1} = \sum_k\ket{k}[D_3(a_1)]_{k1} = \ket{2}\\
+D_3(a_1)\ket{2} = \sum_k\ket{k}[D_3(a_1)]_{k2} = \ket{3}\\
+D_3(a_1)\ket{3} = \sum_k\ket{k}[D_3(a_1)]_{k3} = \ket{1}
+\end{gathered}
+\eqn{1.99}
+\end{equation}
+thus this implements the cyclic transformation (1,2,3), or $1\to2\to3\to1$.
+
+Now if we construct the projection operators, we find
+\begin{gather}
+P_0 = \frac16\left(D_3(e)+\sum_{j=1}^5D_3(a_j)\right) = \frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}
+\eqn{1.100}\\
+P_1 = \frac16\left(D_3(e)+\sum_{j=1}^2D_3(a_j)-\sum_{j=3}^5D_3(a_j)\right) = 0
+\eqn{1.101}\\
+P_2 = \frac26\left(2D_3(e)-\sum_{j=1}^2D_3(a_j)\right) = \frac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}
+\eqn{1.102}
+\end{gather}
+This makes good sense. $P_0$ projects onto the invariant combination $(\ket{1}+\ket{2}+\ket{3})/\sqrt3$, which transforms trivially, while $P_2$ projects onto the two dimensional subspace spanned by the differences of pairs of components, $\ket{1}-\ket{2}$, etc, which transforms according to $D_3$.
+
+This constructions shows that the representation $D_3$ decomposes into a direct sum of the irreducible representations,
+\begin{equation}
+D_3 = D_0\oplus D_2
+\eqn{1.103}
+\end{equation}
+
+% Source PDF 44
+\origpage{25}%
+\section{Eigenstates}
+
+In quantum mechanics, we are often interested in the eigenstates of an invariant hermitian operator, in particular the Hamiltonian, $H$. We can always take these eigenstates to transform according to irreducible representations of the symmetry group. To prove this, note that we can divide up the Hilbert space into subspaces with different eigenvalues of $H$. Each subspace furnishes a representation of the symmetry group because $D(g)$, the group representation on the full Hilbert space, cannot change the $H$ eigenvalue (because $[D(g),H] = 0$). But then we can completely reduce the representation in each subspace.
+
+A related fact is that if some irreducible representation appears only once in the Hilbert space, then the states in that representation must be eigenstates of $H$ (and any other invariant operator). This is true because $H\ket{a,j,x}$ must be in the same irreducible representation, thus
+\begin{equation}
+H\,\ket{a,j,x} = \sum_yc_y\,\ket{a,j,y}
+\eqn{1.104}
+\end{equation}
+and if $x$ and $y$ take only one value, then $\ket{a,j,x}$ is an eigenstate.
+
+This is sufficiently important to say again in the form of a theorem:
+
+\begin{thm}{1.6}
+If a hermitian operator, $H$, commutes with all the elements, $D(g)$, of a representation of the group $G$, then you can choose the eigenstates of $H$ to transform according to irreducible representations of $G$. If an irreducible representation appears only once in the Hilbert space, every state in the irreducible representation is an eigenstate of $H$ with the same eigenvalue.
+\end{thm}
+
+Notice that for Abelian groups, this procedure of choosing the $H$ eigenstates to transform under irreducible representations is analogous to simultaneously diagonalizing $H$ and $D(g)$. For example, for the group $Z_2$ associated with parity, it is the statement that we can always choose the $H$ eigenstates to be either symmetric or antisymmetric.
+
+In the case of parity, the linear operator representing parity is hermitian, so we know that it can be diagonalized. But in general, while we have shown that operators representing finite group elements can be chosen to be unitary, they will not be hermitian. Nevertheless, we can show that for an Abelian group that commutes with the $H$, the group elements can simultaneously diagonalized along with $H$. The reason is the following theorem:
+
+\begin{thm}{1.7}
+All of the irreducible representations of a finite Abelian group are 1-dimensional.
+\end{thm}
+
+% Source PDF 45
+\origpage{26}%
+\noindent One proof of this follows from our discussion of conjugacy classes and from \er{1.74}. For an Abelian group, conjugation does nothing, because $g\,g'\,g^{-1} = g'$ for all $g$ and $g'$. Therefore, each element is in a conjugacy class all by itself. Because there is one irreducible representation for each conjugacy class, the number of irreducible representations is equal to the order of the group. Then the only way to satisfy \er{1.74} is to have all of the $n_i$s equal to one. This proves the theorem, and it means that decomposing a representation of an Abelian group into its irreducible representations amounts to just diagonalizing all the representation matrices for all the group elements.
+
+For a non-Abelian group, we cannot simultaneously diagonalize all of the $D(g)$s, but the procedure of completely reducing the representation on each subspace of constant $H$ is the next best thing.
+
+A classical problem which is quite analogous to the problem of diagonalizing the Hamiltonian in quantum mechanics is the problem of finding the normal modes of small oscillations of a mechanical system about a point of stable equilibrium. Here, the square of the angular frequency is the eigenvalue of the $M^{-1}K$ matrix and the normal modes are the eigenvectors of $M^{-1}K$. In the next three sections, we will work out an example.
+
+\section{Tensor products}
+
+We have seen that we can take reducible representations apart into direct sums of smaller representations. We can also put representations together into larger representations. Suppose that $D_1$ is an $m$ dimensional representation acting on a space with basis vectors $\ket{j}$ for $j = 1$ to $m$ and $D_2$ is an $n$ dimensional representation acting on a space with basis vectors $\ket{x}$ for $x = 1$ to $n$. We can make an $m\times n$ dimensional space called the \textbf{tensor product space} by taking basis vectors labeled by both $j$ and $x$ in an ordered pair --- $\ket{j,x}$. Then when $j$ goes from 1 to $m$ and $x$ goes from 1 to $n$, the ordered pair $(j,x)$ runs over $m\times n$ different combinations. On this large space, we can define a new representation called the \textbf{tensor product representation} $D_1\otimes D_2$ by multiplying the two smaller representations. More precisely, the matrix elements of $D_{D_1\otimes D_2}(g)$ are products of those of $D_1(g)$ and $D_2(g)$:
+\begin{equation}
+\bra{j,x}\,D_{D_1\otimes D_2}(g)\,\ket{k,y}\equiv\bra{j}\,D_1(g)\,\ket{k}\,\bra{x}\,D_2(g)\,\ket{y}
+\eqn{1.105}
+\end{equation}
+It is easy to see that this defines a representation of $G$. In general, however, it will not be an irreducible representation. One of our favorite pastimes in what follows will be to decompose reducible tensor product representations into irreducible representations.
+
+% Source PDF 46
+\origpage{27}%
+\section{Example of tensor products}
+
+Consider the following physics problem. Three blocks are connected by springs in a triangle as shown
+\begin{equation}
+\diagram{fig1-106}
+\eqn{1.106}
+\end{equation}
+Suppose that these are free to slide on a frictionless surface. What can we say about the normal modes of this system. The point is that there is an $S_3$ symmetry of the system, and we can learn a lot about the system by using the symmetry and applying theorem~\tr{1.6}. The system has 6 degrees of freedom, described by the $x$ and $y$ coordinates of the three blocks:
+\begin{equation}
+\begin{pmatrix}x_1&y_1&x_2&y_2&x_3&y_3\end{pmatrix}
+\eqn{1.107}
+\end{equation}
+This has the structure of a \textbf{tensor product} --- the 6 dimensional space is a product of a 3 dimensional space of the blocks, and the 2 dimensional space of the $x$ and $y$ coordinates. We can think of these coordinates as having two indices. It is three two dimensional vectors, $\vec r_i$, each of the vector indices has two components. So we can write the components as $r_{j\mu}$ where $j$ labels the mass and runs from 1 to 3 and $\mu$ labels the $x$ or $y$ component and runs from 1 to 2, with the connection
+\begin{equation}
+\begin{gathered}
+\begin{pmatrix}x_1&y_1&x_2&y_2&x_3&y_3\end{pmatrix} =\\
+\begin{pmatrix}r_{11}&r_{12}&r_{21}&r_{22}&r_{31}&r_{32}\end{pmatrix}
+\end{gathered}
+\eqn{1.108}
+\end{equation}
+The 3 dimensional space transforms under $S_3$ by the representation $D_3$. The 2 dimensional space transforms by the representation $D_2$ below:
+\begin{equation}
+\begin{gathered}
+D_2(e) = \begin{pmatrix}1&0\\0&1\end{pmatrix}\,,\quad
+D_2(a_1) = \begin{pmatrix}-\frac12&-\frac{\sqrt3}2\\[.4ex] \frac{\sqrt3}2&-\frac12\end{pmatrix}\,,\\
+D_2(a_2) = \begin{pmatrix}-\frac12&\frac{\sqrt3}2\\[.4ex] -\frac{\sqrt3}2&-\frac12\end{pmatrix}\,,\quad
+D_2(a_3) = \begin{pmatrix}-1&0\\0&1\end{pmatrix}\,,\\
+D_2(a_4) = \begin{pmatrix}\frac12&\frac{\sqrt3}2\\[.4ex] \frac{\sqrt3}2&-\frac12\end{pmatrix}\,,\quad
+D_2(a_5) = \begin{pmatrix}\frac12&-\frac{\sqrt3}2\\[.4ex] -\frac{\sqrt3}2&-\frac12\end{pmatrix}
+\end{gathered}
+\eqn{1.109}
+\end{equation}
+
+% Source PDF 47
+\origpage{28}%
+\noindent This is the same as \er{1.21}. Then, using \er{1.105}, the 6 dimensional representation of the coordinates is simply the product of these two representations:
+\begin{equation}
+[D_6(g)]_{j\mu k\nu} = [D_3(g)]_{jk}[D_2(g)]_{\mu\nu}
+\eqn{1.110}
+\end{equation}
+Thus, for example,
+\begin{equation}
+D_6(a_1) = \begin{bigfracmatrix}
+0&0&0&0&-\frac12&-\frac{\sqrt3}2\\
+0&0&0&0&\frac{\sqrt3}2&-\frac12\\
+-\frac12&-\frac{\sqrt3}2&0&0&0&0\\
+\frac{\sqrt3}2&-\frac12&0&0&0&0\\
+0&0&-\frac12&-\frac{\sqrt3}2&0&0\\
+0&0&\frac{\sqrt3}2&-\frac12&0&0
+\end{bigfracmatrix}
+\eqn{1.111}
+\end{equation}
+This has the structure of 3 copies of $D_2(a_1)$ in place of the 1's in $D_3(a_1)$. The other generators are similar in structure.
+
+Because the system has the $S_3$ symmetry, the normal modes of the system must transform under definite irreducible representations of the symmetry. Thus if we construct the projectors onto these representations, we will have gone some way towards finding the normal modes. In particular, if an irreducible representation appears only once, it must be a normal mode by theorem~\tr{1.6}. If a representation appears more than once, then we need some additional information to determine the modes.
+
+We can easily determine how many times each irreducible representation appears in $D_6$ by finding the characters of $D_6$ and using the orthogonality relations. To find the characters of $D_6$, we use an important general result. The character of the tensor product of two representations is the product of the characters of the factors. This follows immediately from the definition of the tensor product and the trace.
+\begin{equation}
+\chi_{D_1\times D_2} = \chi_{D_1}\,\chi_{D_2}
+\eqn{1.112}
+\end{equation}
+So in this case,
+\begin{equation}
+\begin{gathered}
+\chi_6(g) = \sum_{j\mu}[D_6(g)]_{j\mu j\mu}\\
+= [D_3(g)]_{jj}[D_2(g)]_{\mu\mu} = \chi_3(g)\chi_2(g)
+\end{gathered}
+\eqn{1.113}
+\end{equation}
+% Source PDF 48
+\origpage{29}%
+so that the product is as shown in the table below:
+\begin{equation}
+\begin{classtable}
+D_3 & 3 & 0 & 1\\ \hline
+D_2 & 2 & -1 & 0\\ \hline
+D_6 & 6 & 0 & 0\\ \hline
+\end{classtable}
+\eqn{1.114}
+\end{equation}
+This is the same as the characters of the regular representation, thus this representation is equivalent to the regular representation, and contains $D_0$ and $D_1$ once and $D_2$ twice.
+
+Note that \er{1.113} is an example of a simple but important general relation, which we might as well dignify by calling it a theorem ---
+
+\begin{thm}{1.8}
+The characters of a tensor product representation are the products of the characters of the factors.
+\end{thm}
+
+With these tools, we can use group theory to find the normal modes of the system.
+
+\section{* Finding the normal modes}
+
+The projectors onto $D_0$ and $D_1$ will be 1 dimensional.
+
+$P_0$ is
+\begin{equation}
+\begin{gathered}
+P_0 = \frac16\sum_{g\in G}\chi_0(g)^*D_6(g)\\
+= \begin{bigfracmatrix}
+\frac14&\frac{\sqrt3}{12}&-\frac14&\frac{\sqrt3}{12}&0&-\frac{\sqrt3}6\\
+\frac{\sqrt3}{12}&\frac1{12}&-\frac{\sqrt3}{12}&\frac1{12}&0&-\frac{\sqrt3}6\\
+-\frac14&-\frac{\sqrt3}{12}&\frac14&-\frac{\sqrt3}{12}&0&\frac{\sqrt3}6\\
+\frac{\sqrt3}{12}&\frac1{12}&-\frac{\sqrt3}{12}&\frac1{12}&0&-\frac{\sqrt3}6\\
+0&0&0&0&0&0\\
+-\frac{\sqrt3}6&-\frac16&\frac{\sqrt3}6&-\frac16&0&\frac13
+\end{bigfracmatrix}
+\end{gathered}
+\eqn{1.115}
+\end{equation}
+\begin{equation}
+= \begin{bigfracmatrix}\frac12\\\frac{\sqrt3}6\\-\frac12\\\frac{\sqrt3}6\\0\\-\frac1{\sqrt3}\end{bigfracmatrix}
+\begin{pmatrix}\frac12&\frac{\sqrt3}6&-\frac12&\frac{\sqrt3}6&0&-\frac1{\sqrt3}\end{pmatrix}
+\eqn{1.116}
+\end{equation}
+% Source PDF 49
+\origpage{30}%
+corresponding to the motion
+\begin{equation}
+\diagram{fig1-117}
+\eqn{1.117}
+\end{equation}
+the so-called ``breathing mode'' in which the triangle grows and shrinks while retaining its shape.
+
+$P_1$ is
+\begin{equation}
+\begin{gathered}
+P_1 = \frac16\sum_{g\in G}\chi_1(g)^*D_6(g)\\
+= \begin{bigfracmatrix}
+\frac1{12}&-\frac{\sqrt3}{12}&\frac1{12}&\frac{\sqrt3}{12}&-\frac16&0\\
+-\frac{\sqrt3}{12}&\frac14&-\frac{\sqrt3}{12}&-\frac14&\frac{\sqrt3}6&0\\
+\frac1{12}&-\frac{\sqrt3}{12}&\frac1{12}&\frac{\sqrt3}{12}&-\frac16&0\\
+\frac{\sqrt3}{12}&-\frac14&\frac{\sqrt3}{12}&\frac14&-\frac{\sqrt3}6&0\\
+-\frac16&\frac{\sqrt3}6&-\frac16&-\frac{\sqrt3}6&\frac13&0\\
+0&0&0&0&0&0
+\end{bigfracmatrix}
+\end{gathered}
+\eqn{1.118}
+\end{equation}
+\begin{equation}
+= \begin{bigfracmatrix}-\frac{\sqrt3}6\\\frac12\\-\frac{\sqrt3}6\\-\frac12\\\frac1{\sqrt3}\\0\end{bigfracmatrix}
+\begin{pmatrix}-\frac{\sqrt3}6&\frac12&-\frac{\sqrt3}6&-\frac12&\frac1{\sqrt3}&0\end{pmatrix}
+\eqn{1.119}
+\end{equation}
+% Source PDF 50
+\origpage{31}%
+corresponding to the motion
+\begin{equation}
+\diagram{fig1-120}
+\eqn{1.120}
+\end{equation}
+the mode in which the triangle rotates --- this is a normal mode with zero frequency because there is no restoring force.
+
+Notice, again, that we found these two normal modes without putting in any physics at all except the symmetry!
+
+Finally, $P_2$ is
+\begin{equation}
+\begin{gathered}
+P_2 = \frac26\sum_{g\in G}\chi_2(g)^*D_6(g)\\
+= \begin{bigfracmatrix}
+\frac23&0&\frac16&-\frac{\sqrt3}6&\frac16&\frac{\sqrt3}6\\
+0&\frac23&\frac{\sqrt3}6&\frac16&-\frac{\sqrt3}6&\frac16\\
+\frac16&\frac{\sqrt3}6&\frac23&0&\frac16&-\frac{\sqrt3}6\\
+-\frac{\sqrt3}6&\frac16&0&\frac23&\frac{\sqrt3}6&\frac16\\
+\frac16&-\frac{\sqrt3}6&\frac16&\frac{\sqrt3}6&\frac23&0\\
+\frac{\sqrt3}6&\frac16&-\frac{\sqrt3}6&\frac16&0&\frac23
+\end{bigfracmatrix}
+\end{gathered}
+\eqn{1.121}
+\end{equation}
+As expected, this is a rank 4 projection operator ($\Tr P_2 = 4$). We need some dynamical information. Fortunately, two modes are easy to get --- translations of the whole triangle.
+
+Translations in the $x$ direction, for example, are projected by
+\begin{equation}
+T_x = \begin{bigfracmatrix}
+\frac13&0&\frac13&0&\frac13&0\\
+0&0&0&0&0&0\\
+\frac13&0&\frac13&0&\frac13&0\\
+0&0&0&0&0&0\\
+\frac13&0&\frac13&0&\frac13&0\\
+0&0&0&0&0&0
+\end{bigfracmatrix}
+\eqn{1.122}
+\end{equation}
+% Source PDF 51
+\origpage{32}%
+and those in the $y$ direction by
+\begin{equation}
+T_y = \begin{bigfracmatrix}
+0&0&0&0&0&0\\
+0&\frac13&0&\frac13&0&\frac13\\
+0&0&0&0&0&0\\
+0&\frac13&0&\frac13&0&\frac13\\
+0&0&0&0&0&0\\
+0&\frac13&0&\frac13&0&\frac13
+\end{bigfracmatrix}
+\eqn{1.123}
+\end{equation}
+
+So the nontrivial modes are projected by
+\begin{equation}
+\begin{gathered}
+P_2-T_x-T_y =\\
+\begin{bigfracmatrix}
+\frac13&0&-\frac16&-\frac{\sqrt3}6&-\frac16&\frac{\sqrt3}6\\
+0&\frac13&\frac{\sqrt3}6&-\frac16&-\frac{\sqrt3}6&-\frac16\\
+-\frac16&\frac{\sqrt3}6&\frac13&0&-\frac16&-\frac{\sqrt3}6\\
+-\frac{\sqrt3}6&-\frac16&0&\frac13&\frac{\sqrt3}6&-\frac16\\
+-\frac16&-\frac{\sqrt3}6&-\frac16&\frac{\sqrt3}6&\frac13&0\\
+\frac{\sqrt3}6&-\frac16&-\frac{\sqrt3}6&-\frac16&0&\frac13
+\end{bigfracmatrix}
+\end{gathered}
+\eqn{1.124}
+\end{equation}
+
+To see what the corresponding modes look like, act with this on the vector $\begin{pmatrix}0&0&0&0&0&1\end{pmatrix}$ to get
+\begin{equation}
+\begin{pmatrix}\frac{\sqrt3}6&-\frac16&-\frac{\sqrt3}6&-\frac16&0&\frac13\end{pmatrix}
+\eqn{1.125}
+\end{equation}
+corresponding to the motion
+\begin{equation}
+\diagram{fig1-126}
+\eqn{1.126}
+\end{equation}
+Then rotating by $2\pi/3$ gives a linearly independent mode.
+
+% Source PDF 52
+\origpage{33}%
+\section{* Symmetries of \texorpdfstring{$2n$}{2n}+1-gons}
+
+This is a nice simple example of a transformation group for which we can work out the characters (and actually the whole set of irreducible representations) easily. Consider a regular polygon with $2n+1$ vertices, like the 7-gon shown below.
+\begin{equation}
+\diagram{fig1-127}
+\eqn{1.127}
+\end{equation}
+
+The group of symmetries of the $2n$+1-gon consists of the identity, the $2n$ rotations by $\frac{\pm2\pi j}{2n+1}$ for $j = 1$ to $n$,
+\begin{equation}
+\text{rotations by }\frac{\pm2\pi j}{2n+1}\text{ for }j = 1\text{ to }n
+\eqn{1.128}
+\end{equation}
+and the $2n$+1 reflections about lines through the center and a vertex, as show below:
+\begin{equation}
+\text{reflections about lines through center and vertex}
+\eqn{1.129}
+\end{equation}
+\begin{equation}
+\diagram{fig1-130}
+\eqn{1.130}
+\end{equation}
+Thus the order of the group of symmetries is $N = 2\times(2n+1)$.
+
+There are $n+2$ conjugacy classes:
+\begin{description}[font=\bfseries,leftmargin=2.4em,labelsep=.8em]
+\item[1 ---] the identity, $e$;
+\item[2 ---] the $2n$+1 reflections;
+\item[3 to $\bm{n}$+2 ---] the rotations by $\frac{\pm2\pi j}{2n+1}$ for $j = 1$ to $n$ --- each value of $j$ is a separate conjugacy class.
+\end{description}
+
+The way this works is that the reflections are all in the same conjugacy class because by conjugating with rotations, you can get from any one reflection to any other. The rotations are unchanged by conjugation by rotations, but a conjugation by a reflection changes the sign of the rotation, so there is a $\pm$ pair in each conjugacy class.
+
+% Source PDF 53
+\origpage{34}%
+Furthermore, the $n$ conjugacy classes of rotations are equivalent under cyclic permutations and relabeling of the vertices, as shown below:
+\begin{gather}
+\diagram{fig1-131}
+\eqn{1.131}\\[1ex]
+\diagram{fig1-132}
+\eqn{1.132}
+\end{gather}
+
+The characters look like
+\begin{equation}
+\renewcommand{\arraystretch}{1.5}
+\begin{array}{|c|c|c|c|c|c|}\hline
+e & r & j=1 & j=2 & \cdots & j=n\\ \hline\hline
+1 & 1 & 1 & 1 & \cdots & 1\\ \hline
+1 & -1 & 1 & 1 & \cdots & 1\\ \hline
+2 & 0 & 2\cos\frac{2\pi m}{2n+1} & 2\cos\frac{4\pi m}{2n+1} & \cdots & 2\cos\frac{2n\pi m}{2n+1}\\ \hline
+\end{array}
+\eqn{1.133}
+\end{equation}
+In the last line, the different values of $m$ give the characters of the $n$ \emph{different} 2-dimensional representations.
+
+\section{Permutation group on \texorpdfstring{$n$}{n} objects}
+
+Any element of the permutation group on $n$ objects, called $S_n$, can be written in term of cycles, where a cycle is a cyclic permutation of a subset. We will use a notation that makes use of this, where each cycle is written as a set of numbers in parentheses, indicating the set of things that are cyclicly permuted. For example:
+
+(1) means $x_1\to x_1$
+
+(1372) means $x_1\to x_3\to x_7\to x_2\to x_1$
+
+Each element of $S_n$ involves each integer from 1 to $n$ in exactly one cycle.
+
+Examples:
+
+The identity element looks like $e$ =\textbf{(1)(2)$\cdots$(n)} --- $n$ 1-cycles --- there is only one of these.
+
+% Source PDF 54
+\origpage{35}%
+An interchange of two elements looks like \textbf{(12)(3)$\cdots$(n)} --- a 2-cycle and $n-2$ 1-cycles --- there are $n(n-1)/2$ of these --- $(j_1j_2)(j_3)\cdots(j_n)$.
+
+An arbitrary element has $k_j$ j-cycles, where
+\begin{equation}
+\sum_{j=1}^nj\,k_j = n
+\eqn{1.134}
+\end{equation}
+For example, the permutation \textbf{(123)(456)(78)(9)} has two 3-cycles, 1 2-cycle and a 1-cycle, so $k_1 = k_2 = 1$ and $k_3 = 2$.
+
+There is an simple (but reducible) $n$ dimensional representation of $S_n$ called the \textbf{defining representation} where the ``objects'' being permuted are just the basis vectors of an $n$ dimensional vector space,
+\begin{equation}
+\ket{1}\,,\ \ket{2}\,,\cdots\ket{n}
+\eqn{1.135}
+\end{equation}
+If the permutation takes $x_j$ to $x_k$, the corresponding representation operator $D$ takes $\ket{j}$ to $\ket{k}$, so that
+\begin{equation}
+D\,\ket{j} = \ket{k}
+\eqn{1.136}
+\end{equation}
+and thus
+\begin{equation}
+\bra{\ell}\,D\,\ket{j} = \delta_{k\ell}
+\eqn{1.137}
+\end{equation}
+Each matrix in the representation has a single 1 in each row and column.
+
+\section{Conjugacy classes}
+
+The conjugacy classes are just the cycle structure, that is they can be labeled by the integers $k_j$. For example, all interchanges are in the same conjugacy class --- it is enough to check that the inner automorphism $gg_1g^{-1}$ doesn't change the cycle structure of $g_1$ when $g$ is an interchange, because we can build up any permutation from interchanges. Let us see how this works in some examples. In particular, we will see that conjugating an arbitrary permutation by the interchange (12)(3)$\cdots$ just interchanges 1 and 2 without changing the cycle structure
+
+Examples --- \textbf{(12)(3)(4)$\cdot$(1)(23)(4)$\cdot$(12)(3)(4)}\enspace (note that an interchange
+% Source PDF 55
+\origpage{36}%
+is its own inverse)
+\begin{equation}
+\conjugation{2134}{(1)(23)(4)}{2314}{3214}{(2)(13)(4)}
+\eqn{1.138}
+\end{equation}
+
+\textbf{(12)(3)(4)$\cdot$(1)(234)$\cdot$(12)(3)(4)}
+\begin{equation}
+\conjugation{2134}{(1)(234)}{2341}{3241}{(2)(134)}
+\eqn{1.139}
+\end{equation}
+
+If 1 and 2 are in different cycles, they just get interchanged by conjugation by (12), as promised.
+
+The same thing happens when 1 and 2 are in the same cycle. For example
+\begin{equation}
+\conjugation{2134}{(123)(4)}{1324}{3124}{(213)(4)}
+\eqn{1.140}
+\end{equation}
+
+Again, in the same cycle this time, 1 and 2 just get interchanged.
+
+Another way of seeing this is to notice that the conjugation is analogous to a similarity transformation. In fact, in the defining, $n$ dimensional representation of \er{1.135} the conjugation by the interchange (12) is just a change of basis that switches $\ket{1}\leftrightarrow\ket{2}$. Then it is clear that conjugation
+% Source PDF 56
+\origpage{37}%
+does not change the cycle structure, but simply interchanges what the permutation does to 1 and 2. Since we can put interchanges together to form an arbitrary permutation, and since by repeated conjugations by interchanges, we can get from any ordering of the integers in the given cycle structure to any other, \textbf{the conjugacy classes must consist of all possible permutations with a particular cycle structure.}
+
+Now let us count the number of group elements in each conjugacy class. Suppose a conjugacy class consists of permutations of the form of $k_1$ 1-cycles, $k_2$ 2-cycles, etc, satisfying \er{1.134}. The number of different permutations in the conjugacy class is
+\begin{equation}
+\frac{n!}{\prod_jj^{k_j}k_j!}
+\eqn{1.141}
+\end{equation}
+because each permutation of number 1 to $n$ gives a permutation in the class, but cyclic order doesn't matter within a cycle
+\begin{equation}
+(123)\text{ is the same as }(231)
+\eqn{1.142}
+\end{equation}
+and order doesn't matter at all between cycles of the same length
+\begin{equation}
+(12)(34)\text{ is the same as }(34)(12)
+\eqn{1.143}
+\end{equation}
+
+\section{Young tableaux}
+
+It is useful to represent each $j$-cycle by a column of boxes of length $j$, top-justified and arranged in order of decreasing $j$ as you go to the right. The total number of boxes is $n$. Here is an example:
+\begin{equation}
+\youngd{4}
+\eqn{1.144}
+\end{equation}
+is four 1-cycles in $S_4$ --- that is the identity element --- always a conjugacy class all by itself. Here's another:
+\begin{equation}
+\youngd{3,2,2,1}
+\eqn{1.145}
+\end{equation}
+is a 4-cycle, a 3-cycle and a 1-cycle in $S_8$. These collections of boxes are called Young tableaux. Each different tableaux represents a different conjugacy class, and therefore the tableaux are in one-to-one correspondence with the irreducible representations.
+
+% Source PDF 57
+\origpage{38}%
+\section{Example --- our old friend \texorpdfstring{$S_3$}{S3}}
+
+The conjugacy classes are
+\begin{equation}
+\youngrow{3}\qquad\youngrow{2,1}\qquad\youngrow{1,1,1}
+\eqn{1.146}
+\end{equation}
+with numbers of elements
+\begin{equation}
+\frac{3!}{3!} = 1\qquad\frac{3!}{2} = 3\qquad\frac{3!}{3} = 2
+\eqn{1.147}
+\end{equation}
+
+\section{Another example --- \texorpdfstring{$S_4$}{S4}}
+
+\begin{equation}
+\youngrow{4}\quad\youngrow{3,1}\quad\youngrow{2,2}\quad\youngrow{2,1,1}\quad\youngrow{1,1,1,1}
+\eqn{1.148}
+\end{equation}
+with numbers of elements
+\begin{equation}
+\frac{4!}{4!} = 1\quad\frac{4!}{4} = 6\quad\frac{4!}{8} = 3\quad\frac{4!}{3} = 8\quad\frac{4!}{4} = 6
+\eqn{1.149}
+\end{equation}
+
+The characters of $S_4$ look like this (with the conjugacy classes which label the columns in the same order as in \er{1.148}):
+\begin{equation}
+\begin{array}{c}
+\text{conjugacy classes}\\
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{|c|c|c|c|c|}\hline
+1&1&1&1&1\\ \hline
+3&1&-1&0&-1\\ \hline
+2&0&2&-1&0\\ \hline
+3&-1&-1&0&1\\ \hline
+1&-1&1&1&-1\\ \hline
+\end{array}
+\end{array}
+\eqn{1.150}
+\end{equation}
+The first row represents the trivial representation.
+
+\section{* Young tableaux and representations of \texorpdfstring{$S_n$}{Sn}}
+
+We have seen that a Young tableau with $n$ boxes is associated with an irreducible representation of $S_n$. We can actually use the tableau to explicitly construct the irreducible representation by identifying an appropriate subspace of the regular representation of $S_n$.
+
+% Source PDF 58
+\origpage{39}%
+To see what the irreducible representation is, we begin by putting the integers from 1 to $n$ in the boxes of the tableau in all possible ways. There are $n!$ ways to do this. We then identify each assignment of integers 1 to $n$ to the boxes with a state in the regular representation of $S_n$ by defining a standard ordering, say from left to right and then top down (like reading words on a page) to translate from integers in the boxes to a state associated with a particular permutation. So for example
+\begin{equation}
+\young{{6,5,3,2},{1,7},{4}}\to\ket{6532174}
+\eqn{1.151}
+\end{equation}
+where $\ket{6532174}$ is the state corresponding to the permutation
+\begin{equation}
+1234567\to6532174
+\eqn{1.152}
+\end{equation}
+Now each of the $n!$ assignment of boxes to the tableau describes one of the $n!$ states of the regular representation.
+
+Next, for a particular tableau, symmetrize the corresponding state in the numbers in each row, and antisymmetrize in the numbers in each column. For example
+\begin{equation}
+\young{{1,2}}\to\ket{12}+\ket{21}
+\eqn{1.153}
+\end{equation}
+and
+\begin{equation}
+\young{{1,2},{3}}\to\ket{123}+\ket{213}-\ket{321}-\ket{231}
+\eqn{1.154}
+\end{equation}
+
+Now the set of states constructed in this ways spans some subspace of the regular representation. We can construct the states explicitly, and we know how permutations act on these states. That the subspace constructed in this way is a representation of $S_n$, because a permutation just corresponds to starting with a different assignment of numbers to the tableau, so acting with the permutation on any state in the subspace gives another state in the subspace. In fact, this representation is irreducible, and is the irreducible representation we say is associated with the Young tableau.
+
+Consider the example of $S_3$. The tableau
+\begin{equation}
+\youngd{3}
+\eqn{1.155}
+\end{equation}
+gives completely symmetrized states, and so is associated with a one dimensional subspace that transforms under the trivial representation. The tableau
+\begin{equation}
+\youngd{1,1,1}
+\eqn{1.156}
+\end{equation}
+% Source PDF 59
+\origpage{40}%
+gives completely antisymmetrized states, and so, again is associated with a one dimensional subspace, this time transforming under the representation in which interchanges are represented by $-1$. Finally
+\begin{equation}
+\youngd{2,1}
+\eqn{1.157}
+\end{equation}
+gives the following states:
+\begin{gather}
+\young{{1,2},{3}}\to\ket{123}+\ket{213}-\ket{321}-\ket{231}
+\eqn{1.158}\\[.6ex]
+\young{{3,2},{1}}\to\ket{321}+\ket{231}-\ket{123}-\ket{213}
+\eqn{1.159}\\[.6ex]
+\young{{2,3},{1}}\to\ket{231}+\ket{321}-\ket{132}-\ket{312}
+\eqn{1.160}\\[.6ex]
+\young{{1,3},{2}}\to\ket{132}+\ket{312}-\ket{231}-\ket{321}
+\eqn{1.161}\\[.6ex]
+\young{{3,1},{2}}\to\ket{312}+\ket{132}-\ket{213}-\ket{123}
+\eqn{1.162}\\[.6ex]
+\young{{2,1},{3}}\to\ket{213}+\ket{123}-\ket{312}-\ket{132}
+\eqn{1.163}
+\end{gather}
+Note that interchanging two numbers in the same column of a tableau just changes the sign of the state. This is generally true. Furthermore, you can see explicitly that the sum of three states related by cyclic permutations vanishes. Thus the subspace is two dimensional and transforms under the two dimensional irreducible representation of $S_3$.
+
+It turns out that the dimension of the representation constructed in this way is
+\begin{equation}
+\frac{n!}{H}
+\eqn{1.164}
+\end{equation}
+where the quantity $H$ is the ``hooks'' factor for the Young tableau, computed as follows. A hook is a line passing vertically up through the bottom of some column of boxes, making a right hand turn in some box and passing out through the row of boxes. There is one hook for each box. Call the number of boxes the hook passes through $h$. Then $H$ is the product of the $h$s for all hooks. We will come back to hooks when we discuss the application of Young tableaux to the representations of $SU(N)$ in chapter $XIII$.
+
+This procedure for constructing the irreducible representations of $S_n$ is entirely mechanical (if somewhat tedious) and can be used to construct all the representations of $S_n$ from the Young tableaux with $n$ boxes.
+
+% Source PDF 60
+\origpage{41}%
+We could say much more about finite groups and their representations, but our primary subject is continuous groups, so we will leave finite groups for now. We will see, however, that the representations of the permutation groups play an important role in the representations of continuous groups. So we will come back to $S_n$ now and again.
+
+\problems
+
+\problem{1.A} Find the multiplication table for a group with three elements and prove that it is unique.
+
+\problem{1.B} Find all essentially different possible multiplication tables for groups with four elements (which cannot be related by renaming elements).
+
+\problem{1.C} Show that the representation \er{1.135} of the permutation group is reducible.
+
+\problem{1.D} Suppose that $D_1$ and $D_2$ are equivalent, irreducible representations of a finite group $G$, such that
+\[
+D_2(g) = S\,D_1(g)\,S^{-1}\quad\forall g\in G
+\]
+What can you say about an operator $A$ that satisfies
+\[
+A\,D_1(g) = D_2(g)\,A\quad\forall g\in G?
+\]
+
+\problem{1.E} Find the group of all the discrete rotations that leave a regular tetrahedron invariant by labeling the four vertices and considering the rotations as permutations on the four vertices. This defines a four dimensional representation of a group. Find the conjugacy classes and the characters of the irreducible representations of this group.
+
+\problem{*1.F} Analyze the normal modes of the system of four blocks sliding on a frictionless plane, connected by springs as shown below:
+\[
+\diagram{fig1-F}
+\]
+% Source PDF 61
+\origpage{42}%
+just as we did for the triangle, but using the 8-element symmetry group of the square. Assume that the springs are rigidly attached to the masses (rather than pivoted, for example), so that the square has some rigidity.

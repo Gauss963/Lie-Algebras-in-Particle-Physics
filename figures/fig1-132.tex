@@ -1,0 +1,5 @@
+% The 7 vertices joined in steps of 3 (rotations by 3 x 2pi/7).
+\begin{tikzpicture}
+  \foreach \k in {0,...,6} \draw[line width=.7pt] ({360*\k/7}:1.16) -- ({360*(\k+3)/7}:1.16);
+  \foreach \k in {0,...,6} \node[vertex] at ({360*\k/7}:1.16) {};
+\end{tikzpicture}

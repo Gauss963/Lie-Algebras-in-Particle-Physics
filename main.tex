@@ -15,11 +15,17 @@
 \usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,positioning}
 \definecolor{Guide}{HTML}{586778}
 \tikzset{
-  mass/.style={circle,draw,fill=white,minimum size=6.4mm,inner sep=0pt,line width=.6pt},
-  spring/.style={line width=.6pt,decorate,decoration={coil,aspect=.6,segment length=2.55mm,amplitude=1.45mm}},
+  mass/.style={circle,draw,fill=white,minimum size=7.6mm,inner sep=0pt,line width=.7pt,font=\small},
+  spring/.style={line width=.7pt,line join=round},
   motion/.style={line width=.7pt,-{Latex[length=2mm]}},
   vertex/.style={circle,fill,minimum size=1.5mm,inner sep=0pt},
 }
+% \spring{start}{direction}{length}{loops}: a coil spring (prolate cycloid) whose
+% loops lie to the left of the direction of travel, as drawn in the book.
+\newcommand{\spring}[4]{%
+  \pgfmathtruncatemacro{\springsamples}{40*#4+1}%
+  \draw[spring,shift={(#1)},rotate=#2] plot[domain=0:360*#4,samples=\springsamples,variable=\t]
+    ({#3*\t/(360*#4)+.155*sin(\t)},{.195*(1-cos(\t))});}
 \usepackage{caption}
 \usepackage{array,booktabs}
 \usepackage{enumitem}
@@ -95,6 +101,28 @@
   \foreach \row [count=\r from 0] in {#1} {\foreach \t [count=\c from 0] in \row {%
     \draw (\c,\r) rectangle ++(1,1); \node[inner sep=0pt,font=\footnotesize] at (\c+.5,\r+.5) {$\t$};}}
   \end{tikzpicture}}
+
+% The same diagrams standing on a common base line, as in a row of tableaux.
+\newcommand{\youngrow}[1]{\begin{tikzpicture}[baseline={(current bounding box.south)},x=\ybox,y=-\ybox,line width=.4pt]
+  \foreach \n [count=\r from 0] in {#1} {\foreach \c in {1,...,\n} \draw (\c-1,\r) rectangle ++(1,1);}
+  \end{tikzpicture}}
+% A diagram set as (part of) a numbered display, as the book does.
+\newcommand{\diagram}[1]{\vcenter{\hbox{\input{figures/#1}}}}
+% Matrices whose entries are small fractions.
+\newenvironment{bigfracmatrix}{\renewcommand{\arraystretch}{1.4}\begin{pmatrix}}{\end{pmatrix}}
+% Character tables of S_3; the columns are its three conjugacy classes.
+\newcommand{\clstack}[1]{{\renewcommand{\arraystretch}{.8}\begin{array}[b]{@{}c@{}}#1\end{array}}}
+\newenvironment{classtable}
+  {\renewcommand{\arraystretch}{1.35}\begin{array}{c||c|c|c|}
+   & e & \clstack{a_1\\a_2} & \clstack{a_3\\a_4\\a_5}\\ \hline\hline}
+  {\end{array}}
+% \conjugation{p1}{perm}{p2}{p3}{result}: conjugation by (12), step by step.
+\newcommand{\conjugation}[5]{%
+  \renewcommand{\arraystretch}{.95}
+  \begin{array}{c@{\qquad}c}
+  1234\\ \downarrow & (12)(3)(4)\\ #1\\ \downarrow & \textbf{#2}\\ #3\\ \downarrow & (12)(3)(4)\\ #4\\[.4ex]
+  \multicolumn{2}{c}{=}\\[.4ex] 1234\\ \downarrow & \textbf{#5}\\ #4
+  \end{array}}
 
 \newcommand{\fn}[1]{\footnote{#1}}
 % Keep editorial notes distinct from the book's own footnotes.
