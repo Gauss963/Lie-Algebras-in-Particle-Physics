@@ -1,0 +1,25 @@
+% 3bar x 3bar: first the a, then the b
+% unit = one box; crossed-out tableaux carry a slash through their corners
+\begin{tikzpicture}[x=1.15\ybox,y=-1.15\ybox,line width=.4pt]
+  \begin{scope}[shift={(0,0)}]\youngcells{{{}},{{}}}\end{scope}
+  \node[inner sep=0pt] at (2,0.5) {$\otimes$};
+  \begin{scope}[shift={(3,0)}]\youngcells{{a},{b}}\end{scope}
+  \node[inner sep=0pt] at (5,0.5) {$=$};
+  \begin{scope}[shift={(6,0)}]\youngcells{{{}},{{}},{a}}\end{scope}
+  \node[inner sep=0pt] at (8,0.5) {$\oplus$};
+  \begin{scope}[shift={(9,0)}]\youngcells{{{},a},{{}}}\end{scope}
+  \begin{scope}[shift={(0,6)}]\youngcells{{{}},{{}},{a},{b}} \draw[line width=.6pt] (-.2,4.2) -- (1.2,-.2);\end{scope}
+  \node[inner sep=0pt] at (2,6.5) {$\oplus$};
+  \begin{scope}[shift={(3,6)}]\youngcells{{{},b},{{}},{a}} \draw[line width=.6pt] (-.2,3.2) -- (2.2,-.2);\end{scope}
+  \node[inner sep=0pt] at (6,6.5) {$\oplus$};
+  \begin{scope}[shift={(7,6)}]\youngcells{{{},a,b},{{}}} \draw[line width=.6pt] (-.2,2.2) -- (3.2,-.2);\end{scope}
+  \node[inner sep=0pt] at (11,6.5) {$\oplus$};
+  \begin{scope}[shift={(12,6)}]\youngcells{{{},a},{{},b}}\end{scope}
+  \node[inner sep=0pt] at (15,6.5) {$\oplus$};
+  \begin{scope}[shift={(16,6)}]\youngcells{{{},a},{{}},{b}}\end{scope}
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (6.5,3.5) -- (0.5,5.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (6.5,3.5) -- (4.5,5.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (10,2.5) -- (8.5,5.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (10,2.5) -- (13,5.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (10,2.5) -- (16.5,5.5);
+\end{tikzpicture}%

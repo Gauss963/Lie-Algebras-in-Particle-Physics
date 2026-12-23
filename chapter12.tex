@@ -1,0 +1,228 @@
+% Georgi, Lie Algebras in Particle Physics, 2nd ed.
+% Chapter 12 (book pages 178--186, source PDF 197--205)
+% \chtwelvex{rows}: a crossed-out tableau; the slash runs a little beyond its corners, as printed.
+\providecommand{\chtwelvex}[1]{\begin{tikzpicture}[baseline={(0,-.5\ybox-.6ex)},x=\ybox,y=-\ybox,line width=.4pt]\youngcells{#1}
+  \draw[line width=.6pt] ([shift={(-.2,.2)}]current bounding box.south west) -- ([shift={(.2,-.2)}]current bounding box.north east);\end{tikzpicture}}
+% The trivial tableau, with no boxes.
+\providecommand{\chtwelvedot}{\mathord{\vcenter{\hbox{$\scriptstyle\bullet$}}}}
+% \chtwelvepair{first}{second}: an ordered pair of tableaux in parentheses.
+\providecommand{\chtwelvepair}[2]{\left(\,#1\quad#2\,\right)}
+% Source PDF 197
+\chapter{Young Tableaux}
+\origpage{178}%
+
+We discussed Young tableaux in connection with the irreducible representations of the symmetric groups. We will now see that they are useful for dealing with irreducible representations of Lie groups. We will begin by discussing this for $SU(3)$, but the real advantage is that it generalizes to $SU(n)$.
+
+\section{Raising the indices}
+
+The crucial observation is that the $\overline{3}$ representation is an antisymmetric combination of two 3s, so we really do not need the second fundamental representation to construct higher representations. We can write an arbitrary representation as a tensor product of 3s with appropriate symmetry. In fact, as we have seen, Young tableaux correspond to irreducible representations of the permutation group, and the connection with the irreducible representations of $SU(3)$ (and $SU(N)$, as we will see later) is that the irreducible representations of $SU(3)$ transform irreducibly under permutation of the labels of the indices.
+
+Consider a general representation, $(n,m)$. It is a tensor (in the old language) with components
+\begin{equation}
+A^{i_1\cdots i_n}_{j_1\cdots j_m}
+\eqn{12.1}
+\end{equation}
+separately symmetric in upper and lower indices, and traceless. We can raise all the lower indices with $\epsilon$ tensors to get
+\begin{equation}
+\begin{aligned}
+&a^{i_1\cdots i_nk_1\ell_1\cdots k_m\ell_m}\\
+&{=}\ \epsilon^{j_1k_1\ell_1}\ldots\epsilon^{j_mk_m\ell_m}A^{i_1\cdots i_n}_{j_1\cdots j_m}
+\end{aligned}
+\eqn{12.2}
+\end{equation}
+Clearly, it is antisymmetric in each pair, $k_i\leftrightarrow\ell_i$, and symmetric in the exchange of pairs $k_i,\ell_i\leftrightarrow k_j\ell_j$.
+
+% Source PDF 198
+\origpage{179}%
+Now for each such tensor, we can associate a Young tableau:
+\begin{equation}
+\diagram{fig12-3}
+\eqn{12.3}
+\end{equation}
+What we would like to do is to find a rule that associates with the Young tableau the specific symmetry of the tensor \er{12.2}. We can do that by thinking about the highest weight of the representation, $(n,m)$. Because the lowering operators preserve the symmetry, if we find the symmetry of the tensor components describing the highest weight, all the states will have that symmetry. The highest weight is associated with the components in which all the $i$s are 1, and all the $k,\ell$ pairs are 1,3. All of these can be obtained by antisymmetrizing the $k,\ell$ pairs from the component in which all the $k$s are 1, and all the $\ell$s are 3. But this one component is symmetric under arbitrary permutations of the $i$s and $k$s, and separately symmetric under permutations of the $\ell$s. Thus we will obtain a tensor with the right symmetry if we start with an arbitrary tensor with $n+2m$ components, and first symmetrize all the $i$s and $k$s, and separately the $\ell$s, and then antisymmetrize in every $k,\ell$ pair. In the Young tableau language, this is very easy to state. We first symmetrize in the components in the rows, then antisymmetrize in the components in the columns. The result is symmetric in the $i$s and in the $k,\ell$ pairs as \er{12.2} must be. But it also has a property that is the analog of tracelessness. Because we have raised the indices with $\epsilon$s, the condition of tracelessness becomes
+\begin{equation}
+\epsilon_{i_1k_1\ell_1}\,a^{i_1\cdots i_nk_1\ell_1\cdots k_m\ell_m} = 0
+\eqn{12.4}
+\end{equation}
+This vanishes for a tensor with the symmetry properties just described because of the symmetrization of the components in the rows.
+
+Thus a Young tableau like the one above is a rule for symmetrizing a tensor to project out a specific irreducible representation. For example, if $a^{j_1j_2k_1}$ is a general tensor with three upper indices, but no special symmetry property, the Young diagram
+\begin{equation}
+\diagram{fig12-5}
+\eqn{12.5}
+\end{equation}
+produces the tensor
+\begin{equation}
+\begin{gathered}
+a^{j_1j_2k_1}+a^{j_2j_1k_1}\\
+{-}a^{k_1j_2j_1}-a^{j_2k_1j_1}
+\end{gathered}
+\eqn{12.6}
+\end{equation}
+which transforms according to the (1,1) (or adjoint) representation.
+
+% Source PDF 199
+\origpage{180}%
+We can generalize the concept to Young tableau with more rows. The general rule is the same. Put indices in the boxes. Symmetrize in the indices in the rows. Then antisymmetrize in the indices in the columns.
+
+In $SU(3)$, the tensors corresponding to Young tableaux with more than three boxes in any column vanish because no tensor can be completely antisymmetric in four or more indices which take on only three values. Any column with three boxes corresponds to a factor of $\epsilon$ in the three indices ---
+\begin{equation}
+\epsilon^{ijk}\qquad = \qquad\diagram{fig12-7}
+\eqn{12.7}
+\end{equation}
+So tableaux of the form
+\begin{equation}
+\diagram{fig12-8}
+\eqn{12.8}
+\end{equation}
+describe the same representation as \er{12.3}.
+
+\section{Clebsch-Gordan decomposition}
+
+We can now give, without proof, an algorithm for the Clebsch-Gordan decomposition of a tensor product. To decompose the tensor product of irreducible representations $\alpha$ and $\beta$ corresponding to tableaux $A$ and $B$, you build onto $A$ using the boxes of $B$ in the following way. Begin by putting $a$s in the top row of $B$ and $b$s in the second row. Take the boxes from the top row of $B$ and put them on $A$, building to the right and/or down, to form legal tableau (that is collections of boxes in which the numbers of boxes in the rows are not increasing as you go down, and the numbers of boxes in the columns are not increasing as you go the right), with no two $a$s in the same column. Then take the second row and add the boxes to each of the resulting tableau to form legal tableaux with one further condition. Reading along the rows from right to left from the top row down to the bottom row, the number of $a$s must be greater than or equal to the number of $b$s. This avoids double counting. The tableaux produced by this construction correspond to the irreducible representations in $\alpha\otimes\beta$.
+
+Examples:
+% Source PDF 200
+\origpage{181}%
+\begin{gather}
+\begin{gathered}[t]
+\youngt{{{}}}\ \otimes\ \youngt{{a}}\ =\ \youngt{{{},a}}\ \oplus\ \youngt{{{}},{a}}\\[1ex]
+3\otimes3 = 6\oplus\overline{3}
+\end{gathered}
+\eqn{12.9}\\[2ex]
+\begin{gathered}[t]
+\youngt{{{}},{{}}}\ \otimes\ \youngt{{a}}\ =\ \youngt{{{},a},{{}}}\ \oplus\ \youngt{{{}},{{}},{a}}\\[1ex]
+\overline{3}\otimes3 = 8\oplus1
+\end{gathered}
+\eqn{12.10}
+\end{gather}
+
+It is less trivial to do this one the other way.
+\begin{equation}
+\diagram{fig12-11}
+\eqn{12.11}
+\end{equation}
+The tableaux that are crossed out do not satisfy the constraint that the number of $a$s is greater than or equal to the number of $b$s. Needless to say, it is easier to do it the other way, because you have fewer boxes to move around.
+
+Sometimes the tableaux that are produced in the first stage are useless, because there is no possible second state. Here's an example:
+\begin{equation}
+\diagram{fig12-12}
+\eqn{12.12}
+\end{equation}
+Of course we would actually never do it this way. This is the decomposition of $\overline{3}\otimes\overline{3} = \overline{6}\oplus3$. This is just the complex conjugate of $3\otimes3 = 6\oplus\overline{3}$ which we have already done, and which was much easier because it involved fewer boxes. That's a useful lesson.
+
+% Source PDF 201
+\origpage{182}%
+Finally, here is a useful example which illustrates all of the rules --- $8\otimes8$
+\begin{equation}
+\begin{aligned}[t]
+&\youngt{{{},{}},{{}}}\ \otimes\ \youngt{{a,a},{b}}\ =\\[1.6ex]
+&\youngt{{{},{},a,a},{{}}}\ \to\ \chtwelvex{{{},{},a,a,b},{{}}}\ \oplus\ \youngt{{{},{},a,a},{{},b}}\ \oplus\ \youngt{{{},{},a,a},{{}},{b}}\\[1.6ex]
+&\youngt{{{},{},a},{{},a}}\ \to\ \chtwelvex{{{},{},a,b},{{},a}}\ \oplus\ \youngt{{{},{},a},{{},a,b}}\ \oplus\ \youngt{{{},{},a},{{},a},{b}}\\[1.6ex]
+&\youngt{{{},{},a},{{}},{a}}\ \to\ \chtwelvex{{{},{},a,b},{{}},{a}}\ \oplus\ \youngt{{{},{},a},{{},b},{a}}\ \oplus\ \chtwelvex{{{},{},a},{{}},{a},{b}}\\[1.6ex]
+&\youngt{{{},{}},{{},a},{a}}\ \to\ \chtwelvex{{{},{},b},{{},a},{a}}\ \oplus\ \youngt{{{},{}},{{},a},{a,b}}\ \oplus\ \chtwelvex{{{},{}},{{},a},{a},{b}}\\[1.6ex]
+&\chtwelvex{{{},{}},{{}},{a},{a}}
+\end{aligned}
+\eqn{12.13}
+\end{equation}
+or
+\begin{equation}
+\begin{aligned}[t]
+&\begin{array}[t]{@{}c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{}}
+\youngt{{{},{}},{{}}}&\otimes&\youngt{{a,a},{b}}&=&\youngt{{{},{},a,a},{{},b}}&\oplus&\youngt{{{},{},a,a},{{}},{b}}\\[1ex]
+&&&&27&&10
+\end{array}\\[2.4ex]
+&\begin{array}[t]{@{}c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{\ }c@{}}
+\oplus&\youngt{{{},{},a},{{},a,b}}&\oplus&\youngt{{{},{},a},{{},a},{b}}&\oplus&\youngt{{{},{},a},{{},b},{a}}&\oplus&\youngt{{{},{}},{{},a},{a,b}}\\[1ex]
+&\overline{10}&&8&&8&&1
+\end{array}
+\end{aligned}
+\eqn{12.14}
+\end{equation}
+This analysis not only illustrates all the rules, it suggests one possible systematic way of ordering the calculation, in this case by putting things as far
+% Source PDF 202
+\origpage{183}%
+to the right as possible to start with, and then working to the left. It is important to have some such rule for your own calculations, so that you don't miss possibilities.
+
+\section{\texorpdfstring{$SU(3)\to SU(2)\times U(1)$}{SU(3) -> SU(2) x U(1)}}
+
+Young tableaux can do many other useful things for us. One that we can already explore in $SU(3)$ is to help us understand how a representation of $SU(3)$ decomposes into representations of its subgroups. An example of this which has some phenomenological importance is the decomposition of $SU(3)$ representations into their representations of $SU(2)\times U(1)$, and particularly, of isospin and hypercharge ($T_8$, remember, is just $\sqrt3\,Y/2$).
+
+The three components of the defining representation, the 3, decompose into a doublet with hypercharge 1/3 and a singlet with hypercharge $-2/3$. In general, consider a Young tableau with $n$ boxes and look at the components in which $j$ indices transform like doublets and $n-j$ transform like singlets. The total hypercharge will be
+\begin{equation}
+\frac{j}{3}-\frac{2(n-j)}{3} = -\frac{2n}{3}+j
+\eqn{12.15}
+\end{equation}
+We will denote the $n-j$ singlet components by a Young tableau of $n-j$ boxes in one row. This is the only valid Young tableau that we can build for these, because they all have the same index, and thus cannot appear in the same column.
+
+The $SU(2)$ representations that these components transform under will be some subset of the representations that can be built out of $j$ boxes. Now here is the point. To determine whether a given $SU(2)$ representations, $\alpha$, actually appears, what we do is to compute the tensor product of $\alpha$ with the $n-j$ horizontal boxes. Then the number of times the original representation of $SU(3)$ appears in the tensor product is the number of times $\alpha$ appears in the decomposition. We will give a justification of this procedure later, when we generalize it. But now let us work out some examples. We will use a notation in which we refer to the $SU(2)$ representation by their dimension, and put a subscript to indicate the hypercharge. Thus $(2I+1)_y$ stands for an isospin $I$ representation with hypercharge $y$.
+
+First consider the 6. The result is illustrated in the following figure
+% Source PDF 203
+\origpage{184}%
+(where the $\chtwelvedot$ represents the trivial tableau, with no boxes).
+\begin{equation}
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+\youngd{2}\ \to&\\[1.4ex]
+\chtwelvepair{\youngd{2}}{\chtwelvedot}&3_{2/3}\\[1.4ex]
+\chtwelvepair{\youngd{1}}{\youngd{1}}&2_{-1/3}\\[1.4ex]
+\chtwelvepair{\chtwelvedot}{\youngd{2}}&1_{-4/3}
+\end{array}
+\eqn{12.16}
+\end{equation}
+Each representation appears once.
+
+Now look at the $\overline{3}$. The answer here is obvious, because this is the complex conjugate of the 3. but let us see what it looks like in this language.
+\begin{equation}
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+\youngd{1,1}\ \to&\\[2.2ex]
+\chtwelvepair{\youngd{1,1}}{\chtwelvedot}&1_{2/3}\\[2.2ex]
+\chtwelvepair{\youngd{1}}{\youngd{1}}&2_{-1/3}
+\end{array}
+\eqn{12.17}
+\end{equation}
+Again, each representation appears once. Note that we cannot have a column of boxes on the right hand side of the ordered pairs, because this would represent an antisymmetric combination of states with only one index, which vanishes.
+
+Next consider the adjoint representation, where we already know the answer.
+\begin{equation}
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+\youngd{2,1}\ \to&\\[2.2ex]
+\chtwelvepair{\youngd{2,1}}{\chtwelvedot}&2_{1}\\[2.2ex]
+\chtwelvepair{\youngd{1,1}}{\youngd{1}}&1_{0}\\[2.2ex]
+\chtwelvepair{\youngd{2}}{\youngd{1}}&3_{0}\\[1.4ex]
+\chtwelvepair{\youngd{1}}{\youngd{2}}&2_{-1}
+\end{array}
+\eqn{12.18}
+\end{equation}
+% Source PDF 204
+\origpage{185}%
+Each representation appears once.
+
+Now let's do a less trivial one, for the 27 ---
+\begin{equation}
+\begin{array}[t]{@{}l@{\qquad}l@{}}
+\youngd{4,2}\ \to&\\[2.2ex]
+\chtwelvepair{\youngd{4,2}}{\chtwelvedot}&3_{2}\\[2.2ex]
+\chtwelvepair{\youngd{3,2}}{\youngd{1}}&2_{1}\\[2.2ex]
+\chtwelvepair{\youngd{4,1}}{\youngd{1}}&4_{1}\\[2.2ex]
+\chtwelvepair{\youngd{2,2}}{\youngd{2}}&1_{0}\\[2.2ex]
+\chtwelvepair{\youngd{3,1}}{\youngd{2}}&3_{0}\\[2.2ex]
+\chtwelvepair{\youngd{4}}{\youngd{2}}&5_{0}\\[2.2ex]
+\chtwelvepair{\youngd{2,1}}{\youngd{3}}&2_{-1}\\[2.2ex]
+\chtwelvepair{\youngd{3}}{\youngd{3}}&4_{-1}\\[1.4ex]
+\chtwelvepair{\youngd{2}}{\youngd{4}}&3_{-2}
+\end{array}
+\eqn{12.19}
+\end{equation}
+Again, each representation appears once.
+
+\problems
+
+\problem{12.A} Find $(2,1)\otimes(2,1)$. Can you determine which representations appear antisymmetrically in the tensor product, and which appear symmetrically.
+
+\problem{12.B} Find $10\otimes8$.
+
+\problem{12.C} For any Lie group, the tensor product of the adjoint representation with any arbitrary nontrivial representation $D$ must contain $D$ (think about
+% Source PDF 205
+\origpage{186}%
+the action of the generators on the states of $D$ and see if you can figure out why this is so). In particular, you know that for any nontrivial $SU(3)$ representation $D$, $D\otimes8$ must contain $D$. How can you see this using Young Tableaux?

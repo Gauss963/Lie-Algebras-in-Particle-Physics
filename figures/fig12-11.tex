@@ -1,0 +1,21 @@
+% 3 x 3bar done the other way: first the a, then the b
+% unit = one box; crossed-out tableaux carry a slash through their corners
+\begin{tikzpicture}[x=1.15\ybox,y=-1.15\ybox,line width=.4pt]
+  \begin{scope}[shift={(0,0)}]\youngcells{{{}}}\end{scope}
+  \node[inner sep=0pt] at (2,0.5) {$\otimes$};
+  \begin{scope}[shift={(3,0)}]\youngcells{{a},{b}}\end{scope}
+  \node[inner sep=0pt] at (5,0.5) {$=$};
+  \begin{scope}[shift={(6,0)}]\youngcells{{{},a}}\end{scope}
+  \begin{scope}[shift={(10,0)}]\youngcells{{{}},{a}}\end{scope}
+  \begin{scope}[shift={(1,5)}]\youngcells{{{},a,b}} \draw[line width=.6pt] (-.2,1.2) -- (3.2,-.2);\end{scope}
+  \node[inner sep=0pt] at (5,5.5) {$\oplus$};
+  \begin{scope}[shift={(6,5)}]\youngcells{{{},a},{b}}\end{scope}
+  \node[inner sep=0pt] at (9,5.5) {$\oplus$};
+  \begin{scope}[shift={(10,5)}]\youngcells{{{},b},{a}} \draw[line width=.6pt] (-.2,2.2) -- (2.2,-.2);\end{scope}
+  \node[inner sep=0pt] at (13,5.5) {$\oplus$};
+  \begin{scope}[shift={(14,5)}]\youngcells{{{}},{a},{b}}\end{scope}
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (7,1.5) -- (2.5,4.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (7,1.5) -- (7,4.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (10.5,2.5) -- (11,4.5);
+  \draw[line width=.6pt,-{Straight Barb[length=2.2mm,width=1.5mm]}] (10.5,2.5) -- (14.5,4.5);
+\end{tikzpicture}%
